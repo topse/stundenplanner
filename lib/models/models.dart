@@ -1,0 +1,52 @@
+export 'project_settings.dart';
+export 'fach.dart';
+export 'lehrer.dart';
+export 'klasse.dart';
+export 'stunde.dart';
+export 'raum.dart';
+export 'attribute_category.dart';
+export 'attribute.dart';
+export 'user_wall_layout.dart';
+export 'user_plan_settings.dart';
+export 'user_settings.dart';
+export 'llm_settings.dart';
+export 'preplan_blueprint.dart';
+export 'plan_constraint_doc.dart';
+export 'plan_preset_doc.dart';
+
+import 'project_settings.dart';
+import 'fach.dart';
+import 'lehrer.dart';
+import 'klasse.dart';
+import 'stunde.dart';
+import 'raum.dart';
+import 'attribute_category.dart';
+import 'attribute.dart';
+import 'user_wall_layout.dart';
+import 'user_plan_settings.dart';
+import 'user_settings.dart';
+import 'llm_settings.dart';
+import 'preplan_blueprint.dart';
+import 'plan_constraint_doc.dart';
+import 'plan_preset_doc.dart';
+
+void initializeMappers() {
+  ProjectSettingsMapper.ensureInitialized();
+  FachMapper.ensureInitialized();
+  LehrerMapper.ensureInitialized();
+  KlasseMapper.ensureInitialized();
+  StundeMapper.ensureInitialized();
+  RaumMapper.ensureInitialized();
+  AttributeCategoryMapper.ensureInitialized();
+  AttributeMapper.ensureInitialized();
+  AnchorRefMapper.ensureInitialized();
+  UserWallLayoutMapper.ensureInitialized();
+  UserPlanSettingsMapper.ensureInitialized();
+  UserSettingsMapper.ensureInitialized();
+  LlmSettingsMapper.ensureInitialized();
+  BlueprintMemberMapper.ensureInitialized();
+  PreplanBlueprintMapper.ensureInitialized();
+  PlanConstraintDocMapper.ensureInitialized();
+  PresetConstraintMapper.ensureInitialized();
+  PlanPresetDocMapper.ensureInitialized();
+}

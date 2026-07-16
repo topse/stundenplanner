@@ -1,0 +1,81 @@
+# Rendered from this template at container start by the nginx image's
+# envsubst step (see Dockerfile: copied to /etc/nginx/templates/). Only
+# ${OLLAMA_API_KEY} is substituted (NGINX_ENVSUBST_FILTER in docker-compose.yml);
+# nginx's own $uri / $http_authorization / $1 / … are left untouched.
+
+# Gate for the /ollama endpoint: the app sends "Authorization: Bearer <key>"
+# (Plan-KI settings, schulweit geteilter Schlüssel). Only the exact configured
+# key is authorized; anything else -> 401. map lives in http context, which is
+# where conf.d/*.conf is included.
+map $http_authorization $ollama_authorized {
+    default                       0;
+    "Bearer ${OLLAMA_API_KEY}"    1;
+}
+
+server {
+    root /usr/share/nginx/html;
+
+    index index.html;
+    gzip_types text/plain application/javascript application/x-javascript text/javascript text/xml text/css application/json;
+    gzip on;
+
+    # static site html/css/javascript content
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # nginx's stock mime.types has no entry for .mjs/.wasm (both newer than
+    # the table), so they fall through to the image's `default_type
+    # application/octet-stream` from the base nginx.conf. Browsers enforce a
+    # strict MIME check on module scripts, so the wasm build's main.dart.mjs
+    # (loaded as <script type="module">) fails to load without this. Regex
+    # locations are matched ahead of the prefix location above regardless of
+    # declaration order, so these take effect for every .mjs/.wasm request.
+    location ~ \.mjs$ {
+        default_type application/javascript;
+    }
+    location ~ \.wasm$ {
+        default_type application/wasm;
+    }
+
+    # /db without trailing slash would hit CouchDB's own trailing-slash
+    # redirect (Location: /_utils/) which loses the /db prefix on the way
+    # back through the proxy. Redirect at the nginx layer instead so the
+    # browser never sees CouchDB's broken-when-proxied Location header.
+    location = /db { return 301 /db/; }
+    location = /db/_utils { return 301 /db/_utils/; }
+
+    # reverse proxy for couchdb
+    location /db/ {
+        rewrite /db/(.*) /$1 break;
+        proxy_pass http://db:5984/;
+        # Rewrite any upstream Location header that still starts with "/" to
+        # carry the /db/ prefix, so Fauxton's other redirects survive.
+        proxy_redirect ~^/(.*)$ /db/$1;
+        proxy_buffering off;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        client_max_body_size 500M;
+    }
+
+    # reverse proxy for the local LLM (Ollama, OpenAI-compatible API).
+    # The app's Plan-KI base URL is "/ollama"; the provider appends "/v1" ->
+    # requests hit /ollama/v1/chat/completions, which we rewrite to
+    # /v1/chat/completions on the ollama container.
+    location = /ollama { return 301 /ollama/; }
+    location /ollama/ {
+        # Hard-coded API-key gate (see the map above). Reject before proxying.
+        if ($ollama_authorized = 0) { return 401; }
+
+        rewrite /ollama/(.*) /$1 break;
+        proxy_pass http://ollama:11434/;
+        # SSE streaming (live Q&A / narration) must not be buffered.
+        proxy_buffering off;
+        proxy_set_header Host $http_host;
+        # LLM generation on CPU can be slow — give it room before timing out.
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        client_max_body_size 20M;
+    }
+}

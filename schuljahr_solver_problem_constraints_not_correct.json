@@ -1,0 +1,4772 @@
+{
+  "version": 1,
+  "created": "2026-07-09T17:31:04.530413",
+  "dbname": "schuljahr_import",
+  "docs": [
+    {
+      "_id": "!migration_document",
+      "_rev": "11-f5636349572671a051179b2210948f07",
+      "version": 10,
+      "!doc_type": "!migration_document"
+    },
+    {
+      "_id": "00826f6f-6aa1-4774-be9d-919a57abf56d",
+      "_rev": "1-8d749e8b7373d2dcbf41f0fe35bddb4b",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "00adee3f-1e85-4aa3-a108-c675582b8784",
+      "_rev": "1-742acb52d186c201cc6bf3b50f39c997",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "_rev": "1-8ad9193834d89f4fba66adc8835f61a5",
+      "name": "Ca",
+      "vorname": "Ca",
+      "shortName": "CA",
+      "color": 4280723098,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+        "e506c289-ec56-4097-8ced-f1a8d421e9dd"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "00f253ce-5732-40c0-a1e2-994763beaf8c",
+      "_rev": "1-3ba173921e55388c1fb9b65a28357243",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "026d2732-0cfc-455e-92bf-4ecfcc49c013",
+      "_rev": "1-7211da255a6be0de7c8ff5febf35fbf7",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "02752711-1bee-4b19-a113-6cc7a9a29cd5",
+      "_rev": "1-ecbdaad7d4362340786e0c7a4109aa9f",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "028c4d13-beea-4226-a55f-615e4da24c98",
+      "_rev": "1-7be889d886a3444922efd1d390931dcb",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "02b9e60e-5d15-4e52-9f6a-ca875d5c089e",
+      "_rev": "1-c333976106eca077d9346587972633d1",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "046bd210-559b-4824-bfe0-d4fe92a28065",
+      "_rev": "1-4199d20e16fc92629b78a696602551dc",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "04f2141f-e051-4f5d-9bb9-320a2b9a84e1",
+      "_rev": "1-a31d0e835dfbc8aa30db38b36d03c2b4",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "056f8558-fc1c-4741-bdcf-f600fc1ed9e0",
+      "_rev": "1-467593665aeb62a67c4c7c557aa0b1f3",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "058520e6-6509-40c5-bfb4-47ca824579e9",
+      "_rev": "1-f38c22cf65bbe990a43bf61a3c03895e",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "079c23e1-3f3e-4834-81bf-4a1fa3f85dff",
+      "_rev": "1-49184cd446ca6a0c297ca3977299731a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0936e4c9-8878-4e74-92e5-a3ee16e0eb6d",
+      "_rev": "1-95a5fdf390f86100097ee87880dedc5a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0a85869b-bfad-4859-904d-250f66e6a41b",
+      "_rev": "1-e79f5ff2ad2cd85a60f6c6e34fb3de99",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0b8b0d92-e8af-4a6e-9c06-3400d1af000c",
+      "_rev": "1-710840af5a90e4bf1359fc593253ef35",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+      "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0c500115-76c9-49be-bd9d-c4da4a0b75b2",
+      "_rev": "1-f51613dbd4ce6f43860a8e8bb7c7fa38",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0c6c23fb-adbc-42e0-b1c9-0e0471bc1db6",
+      "_rev": "1-b337af8bc7b183d4cdbb2ef6db9fcdf5",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0c9a0956-9c8e-4845-9dea-8608457e68ee",
+      "_rev": "1-eec2c1aeba00d7524681fccd9256182e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0e31999e-4d8a-49c4-ba1b-10fe9fc04f18",
+      "_rev": "1-20242fa7bbf76111a260557747bf1ed8",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0ec44e86-d05f-4411-9633-eeac47d3b1c7",
+      "_rev": "1-b4b21a17ee94fd4795b188985ddd0a75",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "0ef5dd24-6ca8-468b-9cb6-545e22bf0897",
+      "_rev": "1-c513c2b44414580b14a5b386260cef0d",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "paired",
+      "members": [
+        {
+          "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        },
+        {
+          "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "0f4a0eb5-b937-49be-9a3f-ef55752f29a2",
+      "_rev": "1-9c641cdfd529b440bfa2cdd003db3c19",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+          "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+          "fachId": null,
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "11d259d0-9c27-4ddf-bf7d-91790dcf053d",
+      "_rev": "1-100595658ec55d550f960bdac0b46d15",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1206f7b6-61b7-444a-863a-86ddc109b4d6",
+      "_rev": "1-c9388585a9dac565664ecb0659f60b4c",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1254c2f0-366e-435b-a6c9-065e04956b2a",
+      "_rev": "1-60e14c02629daee054420a141fc17df5",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "128af214-6e7a-444a-9209-d2b9c709b709",
+      "_rev": "1-12ccc0eef1fccf04954e554bd91488ce",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1299821c-a9dc-4754-86a3-005039b9036d",
+      "_rev": "1-487fba8b2c414448765e9c3a8551f1d1",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "12cfc96d-2407-4766-ae96-d94b83b7a502",
+      "_rev": "1-2a2e8a4499d7a93dbdf791c22dc5b580",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "12e66a02-492c-488a-ba34-f7148a7d96be",
+      "_rev": "1-900cb6f273bd2027614327c5fd8b5f44",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "12f6e854-6d80-4375-8052-d86197781a7f",
+      "_rev": "1-101b6ac7bd5b4204537bbec78dffcff3",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "14306c4a-fe84-47b4-8036-1e9f9f35bcca",
+      "_rev": "1-8676f46e7d3b46a56b9ade6759625214",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "combined",
+      "members": [
+        {
+          "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+          "raumId": null,
+          "attributeIds": []
+        },
+        {
+          "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+          "raumId": null,
+          "attributeIds": []
+        }
+      ],
+      "count": 4,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "15b58378-2924-4435-a46d-bde46cd56b37",
+      "_rev": "1-5d150c2298c4446e5c1b4d10760143f7",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "15dc1df7-bfd9-4b44-92e6-44185951795a",
+      "_rev": "1-7804c805510b650110714f72c45783be",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "15f718b3-de84-4680-8d96-2d1bb940e2cd",
+      "_rev": "1-fe2fc2d2fda397c1a239a5d59967c347",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "172b37f6-22ec-486f-8266-40ffa6a44dcf",
+      "_rev": "1-d82912315bf321a3d1e4c4a33adcc82a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "17dc2b49-14e0-4026-bf21-8840e0b7ef3a",
+      "_rev": "1-1230f9188fce0b9d449a67a87c6a10ba",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "183c186a-3a22-4324-a08b-a7c03d5c5d4a",
+      "_rev": "1-dc283f6b305f541156ace73cb3cbc83a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1855a1d9-088b-4a49-ad42-ee6f397bacfd",
+      "_rev": "1-da94033819f8e9f13ee9345e8e58f03a",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1a7a37fe-9a5e-46bc-b633-8252f0236ef2",
+      "_rev": "1-0bc03bf66a6fda5bbc3049c3eb2ab627",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1aa50010-608b-403b-ac5a-26070501a65a",
+      "_rev": "1-c37c0fbc59394221ad996008cdf0c581",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1b5eccfd-63d1-4a2c-87f3-36dd92110141",
+      "_rev": "1-1ed40242c47301468283847145553047",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1cadb8c1-0cc8-4f25-aa1b-66c5f133b811",
+      "_rev": "1-becc0833a986f1557b1423841604887f",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1db4547d-df14-4ef6-b3ce-2378df23f354",
+      "_rev": "1-6fd4044fcd413c6c41854f55500cef21",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1e660109-8094-4869-8080-6893a12218de",
+      "_rev": "1-3ff50d195f5312ec9073063f8ea661b4",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "1f49dce9-edd3-4add-812a-61af4a1f3ddd",
+      "_rev": "1-3f9d1e3cb171bfd745b37bd0bb5e748c",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "2082ceb9-4d4d-47fe-820b-9d45dcc0e305",
+      "_rev": "1-e0a94fef58b68a93153ccf38f97d1f58",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "21470caa-826f-4d1e-a5e1-9e92299ebe7f",
+      "_rev": "1-abad5cc20fce8918fc653aa1f01aef37",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "_rev": "1-eb91797a4c02fe981b3f1ccddbef8b6a",
+      "name": "St",
+      "vorname": "St",
+      "shortName": "ST",
+      "color": 4280723098,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+        "3bc9c9a0-0623-479e-9409-e21582c99b6b"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "21e5e395-557e-426f-b5a1-8659224d716b",
+      "_rev": "1-c83d6328f76e2291f3b79d5fafa81333",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "23250afd-6a5f-4035-9eaf-df640349770c",
+      "_rev": "1-1ef95e084c3b9d98a571145a64b8af40",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "23377b04-f85d-4f03-9ac8-6db8d9698641",
+      "_rev": "1-23f1e1628e67f52c72d44da76e4bd70f",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "_rev": "1-80e6a76d3252acc9593dcf6ccbd78006",
+      "name": "Ka",
+      "vorname": "Ka",
+      "shortName": "KA",
+      "color": 4282557941,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "e506c289-ec56-4097-8ced-f1a8d421e9dd"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "23544ba3-0f5a-4eda-8803-720df2dd7b8a",
+      "_rev": "1-042f54bb7c8eefe9a7ee6d2156d49802",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "23e204a7-86d4-41fb-b712-012d43293f65",
+      "_rev": "1-ed66f5fb7a1dcfdf23760ab8967482ed",
+      "name": "Bi",
+      "vorname": "Bi",
+      "shortName": "BI",
+      "color": 4294967295,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "243fca4e-0821-4d08-8681-5bc29fef0cf0",
+      "_rev": "1-7e42933af534efa3c88367aa12deda7f",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "f7fa0a1b-6968-4b32-aa3a-9535ab491fa2",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "246171b3-44bc-4d44-aa28-716f3ea60840",
+      "_rev": "1-49ad849b50f3d7e0229fb713b3b2968d",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "25a7bb1a-0347-462d-a989-253bd2458d20",
+      "_rev": "1-68f41b01d49dc9bdb75d6001deda7ebf",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "26943822-4d19-451d-991a-a46d34820e4f",
+      "_rev": "1-6f6a60e06628c395df363dccca628870",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "26ff6e75-019e-4143-9a34-c85301773f31",
+      "_rev": "1-dcdc4b1d8ccccd11a3e8d000c0be4533",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "27a36219-b669-4907-b814-f9404e4fb2fb",
+      "_rev": "1-c7d526dbb60e08d44dad3ed77a0b5b53",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "283e4a69-1e0c-4850-b506-5bd35fe2d091",
+      "_rev": "1-e025346b5f55acfbb1c0cc7cb18c6e76",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "298beeac-f6af-45db-a618-904f1b90a2e3",
+      "_rev": "1-96616caf608bc2d8085721109e4772d9",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "2c4aeb14-2f91-440a-8c3a-fb8dcb2af483",
+      "_rev": "1-245e9435f40580fb0cf7ac6d379b6d81",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "2c679a5d-8008-4a88-a43c-0cafe745a57e",
+      "_rev": "1-2ce29eba727970226a8b07aa5985b7fe",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "2d737023-a678-47fb-b541-37d2cf5f8a8f",
+      "_rev": "1-d29e7d7bda6e9d6164b90596eb24b847",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "d54a0e64-7482-44db-b802-6e3b9431d434",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "2f763289-b973-46c5-966a-64d051180b6f",
+      "_rev": "1-4dbae7bfaf88198b2dc4e3509bd8b227",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "2f957c48-1e82-476c-b833-5dd2b84a0e44",
+      "_rev": "1-c7e663e821e2030f89ae9bb26f2f085f",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "30cc16ee-7b99-4d1e-8dd6-81b9376d7986",
+      "_rev": "1-275d541b90fc9065cfcfb9bab533ccf7",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "316715f7-d3e2-44d3-8240-640b3e4109c4",
+      "_rev": "1-79b5e1435bed24bcee894e4d09423a5d",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "3185b5d2-0f07-48de-bb5e-2fcd00d3e376",
+      "_rev": "1-ea129f5633b18c16bd3dcbfbb40f5001",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "32e2554a-2673-41a9-b33e-17b722d1bfbd",
+      "_rev": "1-5a97ef470945765c36b1dd0692a44af7",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "5e938ce7-c50f-4fc2-b0f7-59bf0b504053",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "345ea34e-9040-4ecd-b721-bfdbbf8236c4",
+      "_rev": "1-bf7d2cbaf5b587c84e7884ffa1fa5e03",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "cc043864-1d2b-4d73-b490-49a207125614",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "364e5c55-1b1a-4417-a92f-9dfefd699ddd",
+      "_rev": "1-c653eab236efa39eb1830a8d901b7e06",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "368edbc3-4534-4988-938d-47865f0c89b5",
+      "_rev": "1-972e4a525195ec3cdff75cd24dd95551",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "3818ec63-bab3-492e-895a-4e07d08ed1a7",
+      "_rev": "1-89bb5fb5cfbc0cc8d78b4b3fdea965b2",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "390d69a0-01cf-4e40-a1f3-8582e0016067",
+      "_rev": "1-9ce9824236a3927c54f6f964b0d28b64",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "393f2046-558a-4a7d-a2da-eb69f0acbd88",
+      "_rev": "1-5b4cb3a81099c62929f7402dd65ab041",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "3afa257c-6bbc-4d38-b762-9407a682e0b7",
+      "_rev": "1-1a0d6a736ebce77b449f79455010781b",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "_rev": "1-592378d250da8496cb41189eeceab401",
+      "name": "Elektrotechnik",
+      "shortName": "FE",
+      "!doc_type": "fach"
+    },
+    {
+      "_id": "3c87fe51-d087-4e55-a524-e0fb35a14f50",
+      "_rev": "1-31864c19ec2db865ccd4bb2b3f805030",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "3d7a73c6-064d-4a10-8bad-359724b8c4f9",
+      "_rev": "1-d7626fb3d98b22ec66c1b35b4fb72144",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 6,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "3f5770e5-0c5b-402b-aa7d-80a5c7d2ebfb",
+      "_rev": "1-e512f42b82d4e5fcdf41ff91ff2f8d83",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "3f890c81-bd79-447b-9754-e1868b13e6e5",
+      "_rev": "1-7f787f45a44cae3f26b3932cf1f97c84",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "combined",
+      "members": [
+        {
+          "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        },
+        {
+          "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "3fcf5baa-963a-4f02-9beb-6712dae104b8",
+      "_rev": "1-d3cc4e4e20efccd4c145b187587f9485",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4095aa9b-1332-43d1-ac3f-7bf5b1cf2247",
+      "_rev": "1-d0aca296de09ae56999fcea025cb5b1c",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "24ce98ec-7028-4e1d-8df7-3e32b85803d2",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "41793970-74f1-478e-9d62-29d55bb645ad",
+      "_rev": "1-8bff2f4b4df3d897917fa568ca5b9fad",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "42b313fd-4c0c-4cd8-a7b7-e2c77ed8fe60",
+      "_rev": "1-512f70c43384d1f751cdb4cc71f659b0",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "44738d3e-38b6-4c29-9279-4d3b7487b8b4",
+      "_rev": "1-fce39b07e7b55db010b125dd87c02368",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "44ab5349-3fc9-4b7a-b374-4f9183907bd6",
+      "_rev": "1-a80a638be78541b2c6c297bbf2b4ac0b",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4521cad9-300b-4433-9225-8932e84f736f",
+      "_rev": "1-c16ac1f08794ea080dcf73618f3df15a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4521f959-bd60-46e7-94e5-88ccb24a3ddd",
+      "_rev": "1-be46f023a00e74d6c35122359478166c",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "45a0007a-099b-433d-b053-8f4798ccbf4f",
+      "_rev": "1-e4460c12d9ae90b58022c01e8dc7b93e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "_rev": "1-f092d4dbedf639b39a4c3753487d742f",
+      "name": "BG",
+      "color": 4294967295,
+      "lehrerStundenFaktor": 1,
+      "!doc_type": "klasse"
+    },
+    {
+      "_id": "48124216-9107-4cf2-ae32-e7be7d33e66d",
+      "_rev": "1-1acc97ad11bdefb871a9a4980190428c",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null,
+          "attributeIds": []
+        }
+      ],
+      "count": 4,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "49923999-9c58-4110-9f46-19cee946daf2",
+      "_rev": "1-793de7fba14683a49954670ce5f9e0fa",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "_rev": "1-94fcadfd3995040f3b5fb24580b825a7",
+      "name": "Kl",
+      "vorname": "Kl",
+      "shortName": "KL",
+      "color": 4280723098,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+        "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+        "a235694e-4678-41f1-b3a3-e92c63cb58e9"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "4ae1e70a-8e86-4620-a067-3dbb204e3298",
+      "_rev": "1-d0b8fd5ffd0963923d064c5ef86e9fa0",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4c157f34-70ae-47fd-878d-21bc42a88d20",
+      "_rev": "1-b08a2929fe5252a4a565b62e48df7994",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4e18809c-c67b-4b72-bbd8-7349b488bfc0",
+      "_rev": "1-2ac2e2a4d83f9c665f6c18a4d57b62d0",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4e1c31ff-38fb-4720-93fd-c1d805c5f554",
+      "_rev": "1-2b55e67899806843107767246e7da47c",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4e7f750b-65d3-4ead-b372-f500ef4fd402",
+      "_rev": "1-744686aa3c6ac29eee42cee02bd86582",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4e9e2649-9460-4881-bc2a-84e04e390f76",
+      "_rev": "1-d27c4d5d882419af4321a5601052d57e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4edf40ee-98b6-4b60-8e22-4086fb01a761",
+      "_rev": "1-0a99b187161bcae1030f5d18386c70a5",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "4f073718-ada6-448c-855f-bcbe2f044061",
+      "_rev": "1-734317cedfeeadd6010bd4a7727f24fb",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5124b645-998a-4727-8778-b0615a98cd3d",
+      "_rev": "1-a2447542b029476b72ef4a710687d4f8",
+      "name": "C103",
+      "!doc_type": "raum"
+    },
+    {
+      "_id": "516f89fc-03a7-41cf-8199-aca074465c56",
+      "_rev": "1-943a1cc01fffe08e2610460cbe59a82a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "51b89285-5ecc-4d51-842b-d9f6cbd51c8f",
+      "_rev": "1-0b8f074c58d3f279273cf14c62dcf21e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "523d9d42-919c-4778-a22c-d8df4618de13",
+      "_rev": "1-bfdeee948f9bbafbca87d8c5f4c33ca7",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "52c14a67-0198-4d76-90b9-9f9ccee87613",
+      "_rev": "1-6ee48f092a46fa44484505975e07c13e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "547aa9af-e462-45f8-8b70-41957d606520",
+      "_rev": "1-364ea359f37174dc8cc2ad9ace1f0200",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "54d3a855-4f34-4631-94c2-cf75c76c47bc",
+      "_rev": "1-1f997ed44d75f3e97e355a0f5bab59a7",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "550f098b-ec67-4a31-a90d-487ec5e8a29e",
+      "_rev": "1-1052d71ff81501fc279a7f515036c7cf",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "55971c69-825f-4272-aa93-ca0636306268",
+      "_rev": "1-1f96a6d7dbcf973982d5454b1f746796",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "560849a6-a2a5-402c-8fb2-1a4daaa8a05a",
+      "_rev": "1-d71c7d5153ca7282cfa1c269f5806edd",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "56dce0b0-fc15-4f0e-959b-efc1c3b7db18",
+      "_rev": "1-b2d798b78c2854493b213331ddb95e11",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "56e39948-0c26-47b6-95b9-ec226d088b51",
+      "_rev": "1-87338a408af8ba89af7a833b3d49f663",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "576c918c-d98f-4b97-a3ff-32642f9c93ca",
+      "_rev": "1-8dacd5f7e148c50819ca6e0bd8e95b08",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5770ba1c-317d-4ff7-a632-1ed2bb38b1dc",
+      "_rev": "1-b07bd2288c8a2c7f0a9231bc2a4de342",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "58c7f4c1-ff52-4d9a-90cb-9b929722c3b9",
+      "_rev": "1-d1b74c30187d98d895f0d7a2133a4498",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5971c9ee-256a-4536-9414-ca5689df583f",
+      "_rev": "1-68df1600bb6aecbb5b6594a95260caf1",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5a18c851-843f-454f-ba6d-7777c1c12ec9",
+      "_rev": "1-329c33250c5d43852aae15b8efdb4a8c",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5b3c39df-aa64-4de2-a910-36cf6a42f568",
+      "_rev": "1-4c6d44d0b8300500121aef8d78255692",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5c5cd858-ffa4-4a9e-96bf-7dab78108274",
+      "_rev": "1-c909942649758061ce6b43a2ba31b68e",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5cb9bd88-69f2-43d4-a4d3-06ed59704ddf",
+      "_rev": "1-1fcc62937cb556da84bf5dacf0027b0d",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5d380049-da38-4c21-85e2-63b3f0a69854",
+      "_rev": "1-16258c9a8e37a18c0f988b22e61dc7a7",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5d4c6f2c-2c06-4cb0-92c0-82b23970c430",
+      "_rev": "1-d2e0b743eda23df24c8720b10b2d260f",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5dfbeb27-d37a-4645-bca1-2c3f0b4ef039",
+      "_rev": "1-a70ac09cdedc30e886a65f1dc1184e2a",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "cc043864-1d2b-4d73-b490-49a207125614",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5e2e33da-002b-4d35-a7ee-0b7db1e931d5",
+      "_rev": "1-9abc1f71e30f8e91fe6279da674761cc",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5e6e0ae5-72c9-437f-be8d-deeee5d48cd0",
+      "_rev": "1-fa44085cf257a19e59c4f2d4954af9d9",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5ec42584-2937-4ac4-a52b-e122b502d39d",
+      "_rev": "1-231e47b760fc8bc8d16714bc6603e28e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5ef01e28-e531-40f4-9a79-2f297ec213b9",
+      "_rev": "1-bcf5fc903b7ce268f7f6507755e83401",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "5efece1f-3671-4c20-a519-a3ace61c7976",
+      "_rev": "1-7d351a999dd2bccf9d81f636579b12bf",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "60594ff8-ddfa-4774-8668-c4e751948b3a",
+      "_rev": "1-6fd051c11f60e989c6e3cc80aacd497f",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "609e5ed6-dc26-4b8f-b8b4-3dfab3c6a4e0",
+      "_rev": "1-7819fa18b8ccc9509cbcd5fe67ad59c7",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "60efae74-9688-47dd-9ec3-ca4dbbb00b02",
+      "_rev": "1-d27ecd9b47e9b4678b7e2cb77bb374c0",
+      "name": "Pr",
+      "vorname": "Pr",
+      "shortName": "PR",
+      "color": 4282557941,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "_rev": "1-c8ae16994c110f5700db9942965b147b",
+      "name": "Deutsch",
+      "shortName": "DE",
+      "!doc_type": "fach"
+    },
+    {
+      "_id": "62e0b5f0-9ee8-4a4d-acbf-9ff66e0208db",
+      "_rev": "1-4a90cdcda32018d9c9098bc82bb4ebe7",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "635897f3-bffa-4ef8-8d11-3b578ea7bfc5",
+      "_rev": "1-efd67c0b222ed39c0b44cf068e186631",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "668fa38f-44e3-46c7-ba18-ca09d81d0746",
+      "_rev": "1-0dc7a813ad7402d6047815895ddd8c75",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "682197ba-ba4f-42c4-bba1-f3239528962e",
+      "_rev": "1-248fe4ce805c3cbe2caae0dbc71dbd73",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "683dfa1f-21a5-4533-b49d-841d3f4f28de",
+      "_rev": "1-8879f7c68bfd2425507164f9fa418f7b",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "687aff00-f8cf-4997-be51-6c38068fe0fa",
+      "_rev": "1-c2439a9e58a505eb8ced3c273f423bcb",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "68c6176e-afff-461b-b807-0c4c07c24fd2",
+      "_rev": "1-5ffac522b9999823ee191025d67162b4",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "69b58b0f-b2ac-4021-9139-07654e50b57c",
+      "_rev": "1-540c8af1f8cb5bf31061dd7c82abb5b7",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "69b7965e-e071-407e-9e86-12802a3ec442",
+      "_rev": "1-b6b8b41ef04ba96f1d10f892fb6dc739",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "69ebf5f3-92e1-4c19-98fa-ebfd7e11f9d9",
+      "_rev": "2-59acb2f6031bdec2a56d8ca1672ce818",
+      "name": "E-Technik",
+      "constraints": [
+        {
+          "spec": {
+            "type": "startsAtFirstSlot"
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "noGaps"
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "spreadEvenly",
+            "weight": 1
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "maxGapsPerDay",
+            "maxGaps": 2
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "doppelstunden"
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "minPerDay",
+            "min": 4
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "onlyDays",
+            "resource": "f7fa0a1b-6968-4b32-aa3a-9535ab491fa2",
+            "days": [
+              2
+            ]
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "dayOff",
+            "resource": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+            "day": 0
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "roomAvailability",
+            "room": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+            "days": [
+              0
+            ],
+            "slots": [
+              0,
+              1
+            ]
+          },
+          "enabled": true
+        },
+        {
+          "spec": {
+            "type": "roomAvailability",
+            "room": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+            "days": [
+              1
+            ],
+            "slots": [
+              2,
+              3
+            ]
+          },
+          "enabled": true
+        }
+      ],
+      "klasseIds": [
+        "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+        "86e254b7-df62-4bad-a140-3a4e7afcb785",
+        "edd897df-3035-49f1-a36f-eaf00eca2449"
+      ],
+      "autosave": true,
+      "mode": "replace",
+      "!doc_type": "planPreset"
+    },
+    {
+      "_id": "6a41f331-cf51-4c66-ad5f-c7632bb1c88d",
+      "_rev": "1-7ae2d7ab4b8fb8021adced0c33773f64",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "6a8c3823-075c-4e54-810e-d7bea1114310",
+      "_rev": "1-3d32f1bad0fc940fbec8a45acf2337e4",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "_rev": "1-a9d191ee6ff59a14bc53764416a3abdc",
+      "name": "EBT",
+      "color": 4280723098,
+      "klassenRaumId": "ff83489b-7492-4afb-a122-67470e591a9d",
+      "lehrerStundenFaktor": 0.95,
+      "!doc_type": "klasse"
+    },
+    {
+      "_id": "6c911799-fe9f-4d8b-b7b9-5072ee5a802f",
+      "_rev": "1-86406ef9ca155bbca89adfcb1b8319e3",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "6f356705-1a93-431e-96cc-237bd5ba7035",
+      "_rev": "1-a777fad128d000f50cadf9e88f0e4575",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "6f96f3a1-745c-4d77-91d6-f68ea70acafc",
+      "_rev": "1-d81926950f6c1bae0c24d5de64cd5ecd",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "70afa81e-0c28-46ba-9567-dd478a338548",
+      "_rev": "1-132ed04fe3a17dd8023897da545f1565",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7104a1c0-ab63-4d3d-9283-38e432686219",
+      "_rev": "1-3db634f9a56402cc505dbc27e41d7815",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "71f7b0f3-8126-4213-a474-e88747952313",
+      "_rev": "1-7c6202339d33c0e087557ce08fd5c9dc",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "71fba728-466b-4918-8384-10c803b84729",
+      "_rev": "1-e1812caa7047fe636c76dda3847314bb",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "combined",
+      "members": [
+        {
+          "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+          "raumId": null
+        },
+        {
+          "teacherId": "f7fa0a1b-6968-4b32-aa3a-9535ab491fa2",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": null,
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "7297056b-3d7f-4b85-88ca-a97196550c9d",
+      "_rev": "1-3e4c28fa5cddde06b16bfdc5bde5b36f",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "731ac75e-62e0-4364-b769-3fde4485b0bf",
+      "_rev": "1-1b630febf0e9306e10afc345f9139328",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7338c813-54fc-4ec7-b996-86e0636bfe74",
+      "_rev": "1-fa6cb79d2e6b9eeefa7be4bd1ba96be3",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "73544d00-775e-4e81-b0e0-a2ccaa24d357",
+      "_rev": "1-65f64cae876e069d122a5869fb5477c3",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "b3d3ec9b-9f2b-4b0f-9d43-5aa62ffcbcfe",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "73758a57-20d3-4a60-ac22-78499e4be5ab",
+      "_rev": "1-77d367a36de33d5b16243a8cde6022d8",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7391876c-ec22-410f-8154-020813aad0a2",
+      "_rev": "1-7be43cca5530a8a04d386c6fd47dff63",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null,
+          "attributeIds": []
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "7429cb4f-ba5e-4482-a088-459b14b9ec39",
+      "_rev": "1-abb22a57f57be115a89454884debba75",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "74429931-f9f3-4a3d-8a82-1d1df5f4ceba",
+      "_rev": "1-3f423566145fc7546c8251b86cf78124",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7607e799-a384-43a3-954d-fb9ac0531f73",
+      "_rev": "1-4dbdb537662af5f03314b850716e9a94",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "763295bc-c8aa-4ba4-92cf-066b18c402bf",
+      "_rev": "1-5d2b5650f4280d3e0e25b31ae5d67242",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "764d6c88-54c3-4dcc-9795-6e1f7b146675",
+      "_rev": "1-20ade05bb5f11e4cb4091b0f8b7492e3",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7879fd27-050b-424f-b558-191a1ac50c60",
+      "_rev": "1-f6487116244767616e70433db7192e1b",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "795c667f-5471-4ac3-95de-38eadbef145f",
+      "_rev": "1-e7e282b79c1ca3e445d6665ae7643cdf",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "_rev": "1-f58308affd1f9b569523563f3d6a388d",
+      "name": "Politik",
+      "shortName": "PO",
+      "!doc_type": "fach"
+    },
+    {
+      "_id": "7a1a8774-1a6e-4b97-9e2a-7d573a8280ee",
+      "_rev": "1-a4ec9c6d85a1ae768d8793eacc78cc27",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7af16c7b-e782-4704-b8c1-4bf8cf0408eb",
+      "_rev": "1-4e9889cb48841451b593c76d60b5003e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7b7c172d-fc78-45c0-951a-5d23a1d18e7f",
+      "_rev": "1-bf62ef934f10a3536e948922076d1641",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7bf748d3-17d8-40fc-85bc-4d47429c8139",
+      "_rev": "1-0b767e8b84df052d42a182d042aa0eba",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "b3d3ec9b-9f2b-4b0f-9d43-5aa62ffcbcfe",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7c42ebe9-9c73-4a86-8152-f7477a917ff9",
+      "_rev": "1-66e799a2d3787fd0eea662464bceb63d",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "_rev": "1-3ff174c809b24d6ba41213fbbd1a88b0",
+      "name": "Sc",
+      "vorname": "Sc",
+      "shortName": "SC",
+      "color": 4280723098,
+      "weeklyHours": 27.5,
+      "fachIds": [
+        "cd3b263a-b85e-4e63-a502-9a759a9003ac"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "7e317d49-f76b-4527-b1b6-45bcfd01a7c1",
+      "_rev": "1-05994093f692250df5cb18075b91a67e",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7f558a45-ca2e-420e-9cc1-7b05622880ea",
+      "_rev": "1-cc37ef42ac006f5ce431a1c51f1188c3",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "7ff43a76-57aa-4424-8b82-9dd82fc2e91e",
+      "_rev": "1-c255606d2c36c15c1c298236b6b9cdb1",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "802b25b2-bcde-4d13-afbc-094862b637b9",
+      "_rev": "1-ab6f0995f533ef4a7bdb6bfdd00e04eb",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "80460b8b-2dd3-418a-893d-aef575419f80",
+      "_rev": "1-4ec207d35e380da92808de175279cd76",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "8118080e-d803-445c-9a07-8fb128bddb86",
+      "_rev": "1-5abaf38d7351dfd6a0c17689e5d4f107",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+      "_rev": "1-0b64e5dc7a7a573f43a5aba5428c0113",
+      "name": "Sporthalle",
+      "!doc_type": "raum"
+    },
+    {
+      "_id": "8129a120-413a-4811-8384-b3875a590f70",
+      "_rev": "1-4cb8cec05c8494abc79a80d439cd12fe",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "812e59c5-dbb4-4fe5-91d2-12c125b28b74",
+      "_rev": "1-cd3ac02285cd4b82880cc1e953d61ed2",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "81783ee8-0f13-4f81-8253-79170c9e2c42",
+      "_rev": "1-fbc4beaef85c4aa855e9adbb7292e90b",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "819862c9-3f6a-4f18-8a9d-14532c45501a",
+      "_rev": "1-a55b166298bf25d4a0425fcfc1e91524",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "81ab4787-a461-4d3f-8082-42763387b90e",
+      "_rev": "1-83afe1c3f06cd6bb59354890b0e93df4",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "81d7d400-9833-4ff5-b5e3-7cfe2285cf72",
+      "_rev": "1-98b8c2d37f5496c71e4edae9abff6ca8",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "_rev": "1-0c16983cf7c5e663edb7de976bb01c51",
+      "name": "Sa",
+      "vorname": "Sa",
+      "shortName": "SA",
+      "color": 4280723098,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+        "79c9c633-f983-4c17-afe0-1813f69f4996"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "8408370b-8a28-4fee-9d8e-a778bb369b9a",
+      "_rev": "1-9bb1b498a761be5cfebc1fdde63bbc01",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "84e72def-e2b4-4070-9da1-3a50d61d54ef",
+      "_rev": "1-ae9ceb306800927a6c96bfaf93c959d4",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "84f4a2d4-6a8f-49f8-8729-d2217fd68f64",
+      "_rev": "1-0974a82fc9115f116346463b2ec33f52",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "84fb3dd2-75e6-41fc-be3f-12f9428ac93f",
+      "_rev": "1-1cd062f1dd7e76378f3d24f6beb7307c",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "853850c8-68d1-4e66-ac2b-3ff2474451dc",
+      "_rev": "1-8b345876b9f8969fdb4be51deedc7aaa",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "85535eff-9271-426d-aac7-56208113c4be",
+      "_rev": "1-37b81160996449b32f46c2b2c3be482a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "8581ebd4-65ee-434e-906b-64beab072836",
+      "_rev": "1-3521cd44baea47e7a9bbb135e885ce84",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "f7fa0a1b-6968-4b32-aa3a-9535ab491fa2",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "865c4061-b7d1-4cf4-a49b-0323bdcf9fec",
+      "_rev": "1-cc1d62b42c01d1dc0a3601479daa3df8",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 6,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "869be0de-5474-44c8-ab95-3c4accbf37fc",
+      "_rev": "1-e765a236ec91e52ab9abda87d8f20204",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+          "raumId": null
+        }
+      ],
+      "count": 4,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "86ba7a48-5bee-47e6-a989-5244021be4b5",
+      "_rev": "1-37629f9824ccc443622599550904ac01",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "_rev": "1-ed9965e70b209bd57640674ba4b5dfc1",
+      "name": "EEG",
+      "color": 4280723098,
+      "klassenRaumId": "afb4ab3f-b335-40f5-879c-1a2a4793a902",
+      "lehrerStundenFaktor": 0.95,
+      "!doc_type": "klasse"
+    },
+    {
+      "_id": "87e11cb6-7e01-4bc7-a5d3-ca2409cdf6db",
+      "_rev": "1-f34dd606d46eaa9a58125ef5527a0d68",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "88b3c37c-5092-4612-8a7e-a8944be67524",
+      "_rev": "1-fe6e1b69b03662da511e548a85fb234e",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "88d6db35-bdfb-47ab-8676-4e37951f6086",
+      "_rev": "1-0b5a9448b39697b8500e62af2850174e",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "89294676-d968-4dcf-be17-dc8a80a5fbc3",
+      "_rev": "1-f7e35f5313946f00740c29be6bf6fc80",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "89c201d5-92e3-49d2-a307-c0fe3f842e96",
+      "_rev": "1-18f51f7ad091572df9946543bb95bc80",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "8d5a211a-fb4c-4e56-9d11-fb3543325d93",
+      "_rev": "1-5a66ea9c7d46728640d756305542c10b",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "8dbc0267-40a6-47d2-ac1f-989b9ab67ae8",
+      "_rev": "1-3e343013a3eeaf568b9b4838b34adf0e",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "paired",
+      "members": [
+        {
+          "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        },
+        {
+          "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "8e35fb7f-3b04-4aba-bb80-ed0a1590f444",
+      "_rev": "1-0927068f084a8a416d27607369aff78d",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "8f94688c-1ccf-4423-86e9-964e4599aba4",
+      "_rev": "1-a53f9f19f058c1675709f1b5a3bf5d82",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "906b8b4d-1468-436c-94af-91b520005da5",
+      "_rev": "1-799528482893480d0a65c53947492332",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "f7fa0a1b-6968-4b32-aa3a-9535ab491fa2",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "90794a9d-383d-4f31-8f97-7f5061b86269",
+      "_rev": "1-74fab348a2db4fa6a463d16b277c88c4",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "90a83d4d-12a6-4b33-a4eb-4ba164651714",
+      "_rev": "1-4152428c81bef62372d0b5dfbfbae1d0",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "91498246-443e-410b-8aa7-61c7a117c7f5",
+      "_rev": "1-d7ec414bf5ac3ad386b9d8a10241ac38",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "_rev": "1-2a285d70af699ff54b8226987e08430c",
+      "name": "Fa",
+      "vorname": "Fa",
+      "shortName": "FA",
+      "color": 4294967295,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "e506c289-ec56-4097-8ced-f1a8d421e9dd"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "92038be6-8859-48b6-9377-41daed344e84",
+      "_rev": "1-983e83bd4bf11888bf03adf5d6307060",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "92338d01-a5ba-4b6e-971f-e774ec100ecb",
+      "_rev": "1-094d1d3d22a9c2b3271fe9707dc486ca",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "92c3147b-5432-4066-816e-d8e3c32a195f",
+      "_rev": "1-1cae9417f89d5116317d5dff6678d0fa",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "92c5ed76-6c29-41a5-beac-ed15e839d901",
+      "_rev": "1-732b7b68b9d18c91fe5698c119c43a6b",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "933e22bc-0378-4815-a522-4dc14c667d02",
+      "_rev": "1-7fbfb3e74edd0ba7c7355dba1aa7fa41",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "937c8a6d-62bb-45d0-8a0f-85e466b2cb77",
+      "_rev": "1-40ca4d7b2da0c9b9290e037783aff593",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "94098679-3405-4964-95a3-d315c221082e",
+      "_rev": "1-0a6836ff895da2c3c6eac0b4cfef25cc",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "96888aa6-a80a-4a1c-8a3e-46fef8bd8ff7",
+      "_rev": "1-0917f57338ddf042a6496e23f5fcdecc",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "96ab52e4-1df1-4bd8-afbb-db1f89328822",
+      "_rev": "1-6819f9ffae515975eac22eba5b46bf43",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "41b9deea-6384-4e2c-bfc6-07e135aad43d",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "96aca873-b03c-4572-a1bf-ee039edf5db4",
+      "_rev": "1-03b5a04c6708767506772d2a0299fd78",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "_rev": "1-649bbb53de3867a60efa6ed0879af285",
+      "name": "Kr",
+      "vorname": "Kr",
+      "shortName": "KR",
+      "color": 4294967295,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+        "e506c289-ec56-4097-8ced-f1a8d421e9dd"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "98a8512c-685f-4d7d-b60f-4f396cd1dc2b",
+      "_rev": "1-9fe8c027c867f16237a5bd43dde055f4",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "combined",
+      "members": [
+        {
+          "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        },
+        {
+          "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+          "raumId": null
+        }
+      ],
+      "count": 4,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "98ee7523-d1e9-426f-8389-8f24308fb108",
+      "_rev": "1-c678d4c2026c150b6a5bb225c6a05bdf",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "99c7f9d4-70c0-410d-987d-f48ed15a756a",
+      "_rev": "1-c1cc38cc0e319b2347e77c6cacfbcd8b",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "9d599255-a8ba-437b-94c4-655b8dc8ffdd",
+      "_rev": "1-1d58491203eb017692452d55da18164d",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "9db161b5-4dfb-414c-9f32-ab0facceea83",
+      "_rev": "1-d64de810f94c154b914a61265ede2565",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 4,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "_design/stundenplanner",
+      "_rev": "9-40c25bb7cc18af7ec30768efcaf2e318",
+      "views": {
+        "klassenByName": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'klasse') emit(doc.name, null); }"
+        },
+        "faecher": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'fach') emit(doc.shortName, null); }"
+        },
+        "lehrer": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'lehrer') emit(doc.shortName, null); }"
+        },
+        "stundenByKlasse": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'stunde') emit([doc.klasseId, doc.day, doc.slot], null); }"
+        },
+        "stundenByTeacherSlot": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'stunde') emit([doc.teacherId, doc.day, doc.slot], doc.klasseId); }"
+        },
+        "stundenByCouplingGroup": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'stunde' && doc.couplingGroupId) emit(doc.couplingGroupId, null); }"
+        },
+        "raeume": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'raum') emit(doc.name, null); }"
+        },
+        "attributeCategoriesByOrder": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'attributeCategory') emit(doc.order, null); }"
+        },
+        "attributesByCategory": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'attribute') emit([doc.categoryId, doc.order], null); }"
+        },
+        "userWallLayoutByUsername": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'userWallLayout') emit(doc.username, null); }"
+        },
+        "blueprintsByKlasse": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'preplanBlueprint') { var seen = {}; (doc.members || []).forEach(function(m) { if (m.klasseId && !seen[m.klasseId]) { seen[m.klasseId] = 1; emit([m.klasseId, doc.order], null); } }); } }"
+        },
+        "blueprintsByTeacherKlasse": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'preplanBlueprint') { (doc.members || []).forEach(function(m) { emit([m.klasseId, m.teacherId], doc.count); }); } }"
+        },
+        "planConstraints": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'planConstraint') emit(doc.createdAt || '', null); }"
+        },
+        "planPresets": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'planPreset') emit(doc.name, null); }"
+        }
+      },
+      "language": "javascript"
+    },
+    {
+      "_id": "a0038047-e3c2-499a-b5d6-2c005a2f0171",
+      "_rev": "1-37e9b393598fab0572dc840f201739f1",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "a065ad46-c60d-40a8-9b41-0ac4bf980b42",
+      "_rev": "1-3b1546934e561877d79b6a92c55bdc06",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "a074e894-6c4e-48dd-af47-69aa6aa35816",
+      "_rev": "1-7df6409fd4244a2c804be07384f3135e",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "_rev": "1-095e9d71ae0aa732a1360617828ead02",
+      "name": "Englisch",
+      "shortName": "E",
+      "!doc_type": "fach"
+    },
+    {
+      "_id": "a2f7e32e-0caf-4ff0-9267-02cc989a33ba",
+      "_rev": "1-c5b9915df6ec071608e6d95756bfd313",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "a3e24957-4624-4f76-96f9-20f4a8b46d53",
+      "_rev": "1-43c31942e6d3278d2484801309f80433",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "a5e8da98-46eb-4835-9f79-f3247880062d",
+      "_rev": "1-a5c0ee55cc9df46120e114fd3d57dbe8",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+          "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+          "attributeIds": []
+        }
+      ],
+      "count": 2,
+      "order": 0.0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "a6af3e48-d283-4a9d-8f1e-cecbeeb6f5b1",
+      "_rev": "1-63925072860beedf3bee6b962936569f",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "a862b2d1-087c-4388-bb48-7dde68021579",
+      "_rev": "1-398fb5303849b711d564dc90dd18e3fe",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "a89e0afe-0743-4051-923f-4283ba8142db",
+      "_rev": "1-7443f573a843dd4198755433b1ef8983",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "aa73c4f6-7592-45e8-8a47-e41b02f277b1",
+      "_rev": "1-acf216e1ce3c5c92d56cce9199abf0f1",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+      "_rev": "1-bde68347bce620f2740f0d371c74d539",
+      "name": "Sport",
+      "shortName": "SP",
+      "!doc_type": "fach"
+    },
+    {
+      "_id": "aa90ee58-383a-4268-b8fb-9e0fc6231900",
+      "_rev": "1-7e29c93aca2436c785bab0118555d4eb",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "aace2ebb-bdfe-4dab-a65a-bae2f9c4c8a6",
+      "_rev": "1-11ef2824cee86541343eaac8b34bd62a",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "23e204a7-86d4-41fb-b712-012d43293f65",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+          "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+          "attributeIds": []
+        }
+      ],
+      "count": 2,
+      "order": 0.0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "ac898e11-47fb-474b-ba6a-f8afb5c69b31",
+      "_rev": "1-c1899cc1e05e395f060a18189fbbd14e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "acd7080b-74cc-4d08-98fe-6263910d3982",
+      "_rev": "1-644f6e99f7f6479889b3014057e874e7",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ace4059d-3ed8-4bb6-9ec7-83a81fcda3f6",
+      "_rev": "1-7010a56ace9f83e2f7c9acba1b8b6c78",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "23e204a7-86d4-41fb-b712-012d43293f65",
+      "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+      "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ace87f6c-2696-4568-a624-dd4f74bc1e30",
+      "_rev": "1-331461bf1ad5d272d78ba28bd881f454",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ad0e5b54-e5cc-448b-ad7b-be63d7a8fcd8",
+      "_rev": "1-6a28dc7f1137f6a76db5c822186b1af6",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "41b9deea-6384-4e2c-bfc6-07e135aad43d",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ad45a2fe-a3e4-478e-8250-f06f30e3ee93",
+      "_rev": "1-e7ba31d0dadb016372dc897449314447",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "adcb8aad-9f67-4729-a7ca-0c2bfb14b2cf",
+      "_rev": "1-f3616414881e5b95fa0786c87cc659ee",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ae3adf33-b31e-456b-82bd-8e7bacf80ced",
+      "_rev": "1-820fc0000ac297a5316541de69c1d2a9",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "af20fae5-334b-4e37-970c-454a2dc7fe07",
+      "_rev": "1-529854498d4d936dc41df6dfa26ea836",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "afb4ab3f-b335-40f5-879c-1a2a4793a902",
+      "_rev": "1-bf60361428a8c9420635e14852f19f7d",
+      "name": "F111A",
+      "!doc_type": "raum"
+    },
+    {
+      "_id": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "_rev": "1-b117592c4531905e99a4180a97fd4a15",
+      "name": "Ho",
+      "vorname": "Ho",
+      "shortName": "HO",
+      "color": 4280723098,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+        "79c9c633-f983-4c17-afe0-1813f69f4996"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "affeb49c-28c7-4e05-91bd-9ab197103008",
+      "_rev": "1-f4eeb7294eeefa6f862d6399e5cf838e",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "attr-ausbjahr-1",
+      "_rev": "2-0e51a0880301c206c01d96e56e95bea2",
+      "categoryId": "attrcat-ausbildungsjahr",
+      "name": "1",
+      "factor": 0.33,
+      "order": 1,
+      "!doc_type": "attribute"
+    },
+    {
+      "_id": "attr-ausbjahr-2",
+      "_rev": "2-a7de0815a83f91b18ee2733f7e823afd",
+      "categoryId": "attrcat-ausbildungsjahr",
+      "name": "2",
+      "factor": 0.33,
+      "order": 2,
+      "!doc_type": "attribute"
+    },
+    {
+      "_id": "attr-ausbjahr-3",
+      "_rev": "2-ae67269465b30643766ffbcdbc8bb8ff",
+      "categoryId": "attrcat-ausbildungsjahr",
+      "name": "3",
+      "factor": 0.33,
+      "order": 3,
+      "!doc_type": "attribute"
+    },
+    {
+      "_id": "attr-ausbjahr-4",
+      "_rev": "2-a3ce6a713dab2d87deb301829f2be0a3",
+      "categoryId": "attrcat-ausbildungsjahr",
+      "name": "4",
+      "factor": 0.15,
+      "order": 4,
+      "!doc_type": "attribute"
+    },
+    {
+      "_id": "attr-halbjahr-1",
+      "_rev": "2-a84cf2305a935b02cc5ed41c14bb3e3e",
+      "categoryId": "attrcat-halbjahr",
+      "name": "1.Hj",
+      "factor": 0.5,
+      "order": 1,
+      "!doc_type": "attribute"
+    },
+    {
+      "_id": "attr-halbjahr-2",
+      "_rev": "2-209b9d67d27b1c176da9e2a1e903fa58",
+      "categoryId": "attrcat-halbjahr",
+      "name": "2.Hj",
+      "factor": 0.5,
+      "order": 2,
+      "!doc_type": "attribute"
+    },
+    {
+      "_id": "attr-woche-a",
+      "_rev": "2-d120fdd95a4e777460a8135cd2a94505",
+      "categoryId": "attrcat-woche",
+      "name": "A-W",
+      "factor": 0.5,
+      "order": 1,
+      "!doc_type": "attribute"
+    },
+    {
+      "_id": "attr-woche-b",
+      "_rev": "2-88976db08ad134b2684aa962ce32e248",
+      "categoryId": "attrcat-woche",
+      "name": "B-W",
+      "factor": 0.5,
+      "order": 2,
+      "!doc_type": "attribute"
+    },
+    {
+      "_id": "attrcat-ausbildungsjahr",
+      "_rev": "2-64ce84c1b9bb61015655e9cb9f9d36cc",
+      "name": "Ausbildungsjahr",
+      "order": 3,
+      "!doc_type": "attributeCategory"
+    },
+    {
+      "_id": "attrcat-halbjahr",
+      "_rev": "2-f3a72f7c2760b06f1001314be89a410f",
+      "name": "Halbjahr",
+      "order": 1,
+      "!doc_type": "attributeCategory"
+    },
+    {
+      "_id": "attrcat-woche",
+      "_rev": "2-50cc6e21e8e62141a29aa649f1e0ac8d",
+      "name": "Woche",
+      "order": 2,
+      "!doc_type": "attributeCategory"
+    },
+    {
+      "_id": "b010a8f3-05db-4524-87e5-20b7febff920",
+      "_rev": "1-bdf64a3bd1c0bec3ee177549ccfa3385",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "b08034c7-ef97-450c-b13f-064b11b0742e",
+      "_rev": "1-cd4c20c204eb013f1c04ea2acb26df6c",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "b19832dc-8f08-4fa1-882f-2e2f45fd69e6",
+      "_rev": "1-bcbd04595b559298823c4671d9cdf06e",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "b4627c6c-2efc-43c2-92c1-5ddcb66a68b7",
+      "_rev": "1-9cbb615c19ec8346ab8753481746cd9e",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "b5097455-4b08-4838-b58d-f49a92596a2d",
+      "_rev": "1-19808f4442dc2f5d8e0fa708bd457eb3",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "b6562fb7-5406-4e9d-a6fe-2d4b3182ce83",
+      "_rev": "1-9532a65a1c7338a075e3a2513ba41df7",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "b7324eee-d467-4fdc-98b5-e6abb690e4a6",
+      "_rev": "1-5897cb95683bc9afd0ea22015312d06f",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "b822e77c-b84e-4d16-a018-744eaff8b317",
+      "_rev": "1-9471d3b9cd8829ccd66bdfdadd4c7974",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "b918157f-5e74-4fbb-89e8-6e7ec0084c62",
+      "_rev": "1-b31ca7c73720309883565ca8d0ec789e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "bacb3965-15ed-44cd-8164-04dabeb022c5",
+      "_rev": "1-0b6e4cb0e43ce8c66fb58bbe9747eb1c",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "bb7f64c9-ec2c-4c64-a08b-a3b3da908f0e",
+      "_rev": "1-9e4f254841ef57530dc24f3a45579ca8",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "_rev": "1-4225bdea369dbdf42b5641d014646724",
+      "name": "Do",
+      "vorname": "Do",
+      "shortName": "DO",
+      "color": 4294967295,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "628388dd-ef40-4cab-9d3f-84e487917495"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "bdb2d56a-2586-491d-8d4d-696c39de64ff",
+      "_rev": "1-ff2ce8b54088ee81786d9d8f2fa696b8",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "be7f176e-99ef-4f5c-9f7e-48346e7e1d9c",
+      "_rev": "1-3c139954572e7bcc1bda6a7c5f4ca442",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "be90f564-418f-4ed5-a22b-7df953ce5ec3",
+      "_rev": "1-326e400037468d353f6b3f5324e2e071",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "_rev": "1-8912fc8f20bc6b51b5433481953fdeb5",
+      "name": "Ar",
+      "vorname": "Ar",
+      "shortName": "AR",
+      "color": 4280723098,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "3bc9c9a0-0623-479e-9409-e21582c99b6b"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "bea60b1b-f0bc-42bd-ad47-dfeac91af72c",
+      "_rev": "1-f074ad7e689190f4d22be8b253cdb737",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "24ce98ec-7028-4e1d-8df7-3e32b85803d2",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "bfecbb90-8dc7-4f33-8be5-995bbbb8e7cd",
+      "_rev": "1-6f4c617b67b5da4393e4ed2aa1706995",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c15afcd4-3730-4d29-98fd-59adad03fa3b",
+      "_rev": "1-76f98434897c86bcaea2afaca161502b",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c3934dee-eee7-4b0b-a782-98b209ab7fb1",
+      "_rev": "1-a468c4a2a5078347eb633c1230bc3a06",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c3c1161d-7ced-4242-9906-4151c071ce49",
+      "_rev": "1-23fcad243ae804c9f2cddffea62f1129",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c658b6eb-84bc-4d4d-a7e2-c094d0a6148b",
+      "_rev": "1-1a12996f2176885faef06faa2b8239c4",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c69fff13-24e4-465a-be57-31d4cbb189b7",
+      "_rev": "1-01098a2fde0bb82f8c3fbe6e2ce04bd7",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c6bfe09a-35a2-46e9-9f7f-4bca87570b4b",
+      "_rev": "1-874e23050cf43cf3141624422f8a5fd1",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c7153979-b92b-4a93-a793-ba33fab9e199",
+      "_rev": "1-25ad483e7df833f268522cb9f53ef8bb",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c7192a83-0b07-451b-b50c-13fe8a0663d8",
+      "_rev": "1-183eca800faec11e62e1ac0d7834fdd7",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c73289e4-ad6d-478b-9af7-6dbee570421f",
+      "_rev": "1-48a3ad44555995bcaf747cc1a5db6922",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c7646545-bbdd-4f17-a2af-2340e976e83c",
+      "_rev": "1-9376ad8ad9e074714ddb2772d2b94433",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c79be5eb-27e8-4389-8bff-2132b017031e",
+      "_rev": "1-e1eed5d5f9e10b8dfa2348ed6cb19e7c",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c7bedcb9-244d-4933-96f1-f6bcfa5ab2cf",
+      "_rev": "1-11b773ede7be4f92cd9736bdd9fe2462",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c80db6ec-2705-4b90-aa96-892553d5316e",
+      "_rev": "1-be4bd6b6a312a5fc216fb16df738807f",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "_rev": "1-97927b0b7671b79703d7c7e5120b284c",
+      "name": "Sco",
+      "vorname": "Sco",
+      "shortName": "SCO",
+      "color": 4294967295,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "79c9c633-f983-4c17-afe0-1813f69f4996"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "c8b096f9-20b2-430e-aba2-9d163734515a",
+      "_rev": "1-69cc1b216f1b9fc1796bd1a8e20a182d",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "c94f7254-0057-4c9c-881a-9816755a24c4",
+      "_rev": "1-9d1aae62267695eae63a9cde2b9638ef",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "cabca58a-9464-4bf3-b355-5be6ee989ce8",
+      "_rev": "1-91da748055892c4228544a077b243be5",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "_rev": "1-51af32aab6950a998ff091d6362170d1",
+      "name": "Fachpraxis",
+      "shortName": "FP",
+      "!doc_type": "fach"
+    },
+    {
+      "_id": "cd4741e0-e89f-4c81-8098-e02ce42c8b96",
+      "_rev": "1-c8cd4530c60a5ad7737e205ef59bebb2",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "cec8bf80-ac0e-4247-b0ba-09b513928c47",
+      "_rev": "1-3a9d261ceba6c746c627f5dbb1f4a490",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "_rev": "1-058a93cfceda5d918dfa01a9fbcdb29f",
+      "name": "Sa",
+      "vorname": "Sa",
+      "shortName": "SA",
+      "color": 4294967295,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "628388dd-ef40-4cab-9d3f-84e487917495"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "ceff577c-89a6-4b02-9cec-e36ca8be35fa",
+      "_rev": "1-130ba5489650fc24df96796f49470281",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "cf733bde-794d-4754-aea9-6bc193496109",
+      "_rev": "1-2352615cfb023cc07e61b1deac331169",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "cf97e104-c73b-4f06-b159-76791c77b2a2",
+      "_rev": "1-3f11fa636285c85d3e6d08d20e92beb4",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "5e938ce7-c50f-4fc2-b0f7-59bf0b504053",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "cfaeea28-7ca7-4bec-aae1-00a7a4245d2d",
+      "_rev": "1-068488be6683455b3e48e947fccd1f7a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "d0fbb12a-dd08-431f-87ba-74d38d3a2742",
+      "_rev": "1-a124bf984e0fa9962c4c12f36a5d8f52",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "d24d786a-6002-4a12-abcf-70f018fde3a1",
+      "_rev": "1-eb3674eb0acd548fd9f33c90d12bb408",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "d55975e8-600b-41f7-967c-4444da260376",
+      "_rev": "1-8cf92b1dfd27e90a10d0d98b23be7b37",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+          "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+          "attributeIds": []
+        }
+      ],
+      "count": 2,
+      "order": 0.0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "d5e5443c-0f92-4db9-8f53-0d76a5eb8413",
+      "_rev": "1-3dda19e7a641c5dc3d53f8d2aebd1e66",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+          "raumId": null
+        }
+      ],
+      "count": 4,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "d606fdee-1106-483c-adad-0204b4447087",
+      "_rev": "1-ff4daadcda1a09d7fb579eb97289cd98",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "d648cf4a-cd50-4f71-acfb-e144ae181900",
+      "_rev": "1-4f26c871a55f328927178d07ab3cbc74",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "f7fa0a1b-6968-4b32-aa3a-9535ab491fa2",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "d774d85f-250c-45d4-a549-30cb75dc664e",
+      "_rev": "1-c3411037c7ce1484c93b11fed06a86e4",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "paired",
+      "members": [
+        {
+          "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        },
+        {
+          "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "d7f5d338-1e2e-408f-9c40-354ceefeea3d",
+      "_rev": "1-0610baa8692f8ec310eafc3856d3c3b1",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "d835189f-6bb8-4d64-8c4c-49a21c449884",
+      "_rev": "1-c38638487b03b1ab3a0f99b06514979a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "d90c6ed1-5833-472a-807a-e5f527abdad7",
+      "_rev": "1-0d6ceb97d04366adf2806421f5ea6012",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "d92cb140-ac9d-4f8c-a047-024ceff42f8a",
+      "_rev": "1-382f8d40e2c7b88983d447a7fd5bfd6b",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "daa1e2e5-d017-4e42-aebb-855a75f709fc",
+      "_rev": "1-8979cbf9be45e583d7babc1adc8d477c",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "f7fa0a1b-6968-4b32-aa3a-9535ab491fa2",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "db4b4c99-4beb-4ad6-a639-abb1ef0724da",
+      "_rev": "1-55a77fd887760cd06cec8f97a601e56a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "dc7983c6-9c4b-4855-a633-a57eb8defc1b",
+      "_rev": "1-65836ce2b7fe7554e46197503f468091",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "bcb8e7b6-b75c-4370-8892-3397754ab525",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "dd43f2d2-5152-42ea-9ce3-a46af80dc4aa",
+      "_rev": "1-1e7c09f0a43803653e9c8b3b8ee0c293",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "dd7dcfe4-1d02-4cf7-8fdd-83f302f1c5ad",
+      "_rev": "1-3885993cdb0c336c02ca6e8d88a8dc9e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "de37b90b-a6df-445b-b816-ceaf45370ef5",
+      "_rev": "1-750e5c1a25d4ce7512543bbc04cf6edc",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "df2be8c2-3af0-45c8-b8c6-fce4556b2479",
+      "_rev": "1-834d99922976b4f4c315e993a749fdb1",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "df50b593-e5a1-4a28-943e-9b70a421c394",
+      "_rev": "1-712cca7ee57a0a023b0e374689da2f66",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e0db9876-3732-43d8-8588-884ba3df7c24",
+      "_rev": "1-9eccba57cbc6ad3658089debb40432ed",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e12c79e1-1802-4b0e-be3f-3be13e8b8826",
+      "_rev": "1-1131cb36c6e45e5cd1454fa2479ab42c",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e2e03ac2-1dd9-470e-9ec8-b22efcdc7b7b",
+      "_rev": "1-62a0fc745df28f39e74f637f50949c0f",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e3251f41-c474-4f92-aa77-3bf52e61d71f",
+      "_rev": "1-d531b4de8d6fce4474b7efd5f493a639",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e34a0053-a11f-4c3f-85cd-72d4faf7bc15",
+      "_rev": "1-548035c08cac6d7b6cfab44c1b667b14",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e3735559-bd2b-4075-9bc2-f7f27cb53647",
+      "_rev": "1-dd77cdf1667ce67f134e4d428fcde3bf",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+      "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e3b20f74-bdf5-4425-8a5b-2554401d461d",
+      "_rev": "1-92ddc471e16e1962d8a2c5c5a9b83821",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e4b3b03f-f1b3-4f5f-a433-90f76ffdc098",
+      "_rev": "1-f5545fb7a606377a2087de1436d9ceff",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+      "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "_rev": "1-b577bc69814afbed667dc23b31d51250",
+      "name": "Informatik",
+      "shortName": "IT",
+      "!doc_type": "fach"
+    },
+    {
+      "_id": "e5adf657-9121-429e-bb67-991669172506",
+      "_rev": "1-bf866858641a486b095ee62dbb32f7d9",
+      "name": "G040A",
+      "!doc_type": "raum"
+    },
+    {
+      "_id": "e641184a-4761-47a2-b081-f3c093ebbab4",
+      "_rev": "1-3fd90e2db1f7b13e5698e3bf26d23345",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e6aee8e6-2edf-4d6a-9914-ea98e89fcfa4",
+      "_rev": "1-8a9b129bbe3d8fab827b8ff8a422cf1c",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e71de5ce-1e46-47b1-be1d-44346c5b93ef",
+      "_rev": "1-efe2cf5369f34e0931d85d0a68fb9a47",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "a235694e-4678-41f1-b3a3-e92c63cb58e9",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e75d33d4-0d7a-4149-b6be-e72ea3f561f5",
+      "_rev": "1-007b838a5603a91a23882360cfab2755",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e770f937-e602-4947-bfda-6b1dd719ad3b",
+      "_rev": "1-55d87f10059901a415d6a99fe0682777",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e7f54830-08e5-4be4-8600-52cadf523e96",
+      "_rev": "1-cd0644846c4821ae36738ff2f09687bb",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "e833fc92-a8fc-4b57-bb36-fb06e4ac035b",
+      "_rev": "1-d3363c2338564fe21440415d584397ed",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+          "raumId": null,
+          "attributeIds": []
+        }
+      ],
+      "count": 6,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "e84d4344-b934-423b-9a8b-a9c4a7fefb78",
+      "_rev": "1-70dd7b533febe69b7db1bd800f125aae",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ea3f7141-4dd4-4635-9402-04bd9e229af6",
+      "_rev": "1-69e03fb3fdb9e4c614447e7e90b5b88e",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+      "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ea46f292-e9f8-4458-98f0-ec66d44fbd33",
+      "_rev": "1-e0ce36f4cd7923029c76e1b903df9ca5",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "eb335b39-c3b1-431c-9fe3-027ea167a56e",
+      "_rev": "1-b001478d4768a67d8b329e52dc4d8e6c",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ebadcbbd-92ec-4b28-abb1-12a0f58f9525",
+      "_rev": "1-f0f0183f21c26f15a4959af1ddbd96e0",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "kind": "combined",
+      "members": [
+        {
+          "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null,
+          "attributeIds": []
+        },
+        {
+          "teacherId": "7ce8aa05-a4b8-4a6b-b8bf-ceabec2af6c4",
+          "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+          "fachId": "cd3b263a-b85e-4e63-a502-9a759a9003ac",
+          "raumId": null,
+          "attributeIds": []
+        }
+      ],
+      "count": 6,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "ebc1cddc-6fc3-4d5b-a9a4-39677c94d320",
+      "_rev": "1-142c9cbf208f74e67ec213b3de1d9e31",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ecc9e320-8d6a-4041-8252-8186d7ae61ad",
+      "_rev": "1-005ccbf269deef217db735ea1bf3a53e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "_rev": "1-328bebc30a82a22f0861e854135b4c37",
+      "name": "EIT",
+      "color": 4280723098,
+      "klassenRaumId": "5124b645-998a-4727-8778-b0615a98cd3d",
+      "lehrerStundenFaktor": 0.95,
+      "!doc_type": "klasse"
+    },
+    {
+      "_id": "ee206ba5-9b9e-4818-949d-c0d0a4eb7653",
+      "_rev": "1-93c96afb9594b02c803c57af7955df95",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "cedae5a5-7f28-4eee-80b7-ac6abcf82d55",
+      "fachId": "628388dd-ef40-4cab-9d3f-84e487917495",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ee61742b-61b2-47bc-9146-d7c49e6c13c5",
+      "_rev": "1-ca97545aa915d5746651b52d70466f11",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ee84cf4e-c1dd-4819-a7d8-ce355315fe0c",
+      "_rev": "1-0f60506e562d9f44c0d6fb69be965635",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "_rev": "1-ead5743242fcef4221e919d4fdb6a0d9",
+      "name": "Te",
+      "vorname": "Te",
+      "shortName": "TE",
+      "color": 4280723098,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "3bc9c9a0-0623-479e-9409-e21582c99b6b"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "f03c3d0a-2e7d-45d4-830e-b36428ef42b6",
+      "_rev": "1-daf6b73ee6864ed8973fc1a7085aa58e",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "96db3c94-2c68-4cd3-92f0-2fab67b1265e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f11205a1-af69-4184-bac0-3cdad7106edf",
+      "_rev": "1-f9e26e574cc9b64bdfadd12226d52016",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "ef779dbc-8afa-40ca-b87d-7a36860662c1",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f1aa30b9-5367-4c65-b4a5-7f371675f034",
+      "_rev": "1-6475c050be26b326abcfaccbf5e40c08",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f26172af-50be-4435-bdd6-1f349eecb94b",
+      "_rev": "1-2eb4011f3e459bb70c4977c7d64790b7",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f51e2449-c9e0-492c-b8cf-6ad28c32c589",
+      "_rev": "1-522b53c38eacfad4c0b3f419d2f5f010",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "83143942-5ae9-47b4-b004-966d89d650ab",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f5d650dc-28be-4440-ad88-b744d4f69470",
+      "_rev": "1-c7330e2b4719cca5e34846412a9d04cd",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+          "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+          "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "f5f1c683-749b-41ae-a69f-7c1920ba2e35",
+      "_rev": "1-994e6adc32dd67d5b9a5b6eb598e8bf4",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f6a8d9cc-b9f5-4227-b747-3821ab287531",
+      "_rev": "1-31c92c95303a0310a90e9a2d75de9807",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "couplingGroupId": "d54a0e64-7482-44db-b802-6e3b9431d434",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f6ecf130-ccf8-4d31-ac3e-f0406e353678",
+      "_rev": "1-fa45b84887c2618a828c400aa3f7a1bf",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "kind": "single",
+      "members": [
+        {
+          "teacherId": "c839af29-6fbd-44d4-868e-c5d2dfcfafa3",
+          "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+          "fachId": "79c9c633-f983-4c17-afe0-1813f69f4996",
+          "raumId": null
+        }
+      ],
+      "count": 2,
+      "order": 0,
+      "!doc_type": "preplanBlueprint"
+    },
+    {
+      "_id": "f7fa0a1b-6968-4b32-aa3a-9535ab491fa2",
+      "_rev": "1-e99f0534f3fc35044d591fa2c44a2048",
+      "name": "Bau",
+      "vorname": "Bau",
+      "shortName": "BAU",
+      "color": 4289415100,
+      "weeklyHours": 24.5,
+      "fachIds": [
+        "e506c289-ec56-4097-8ced-f1a8d421e9dd"
+      ],
+      "!doc_type": "lehrer"
+    },
+    {
+      "_id": "f862f770-b3a0-45fa-961f-1224213d8837",
+      "_rev": "1-545f2bcae7408cd9557a54c265be319b",
+      "klasseId": "6b00cd45-a10d-4939-98fa-28e6a4682e74",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "4a0ad1ce-3733-42f5-91b5-ffe791f10e79",
+      "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+      "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f96504a8-4ca4-4512-a428-8b0b6f7a71c9",
+      "_rev": "1-e3828f403eddc05ed1026fb23043b55a",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "aff669ba-4c1b-4af4-b0b7-73be3ffab766",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f9655cec-f658-4efd-b24d-595e84fd756b",
+      "_rev": "1-ed870aeec20d421db7ab2591f87dbcd9",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "233830f8-c6f0-4c20-9aa9-170f5c010b9e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "f9871b81-f794-4979-b058-79003a9ed3d5",
+      "_rev": "1-4ca418d43a6406c4deff32133c1639e9",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "2150e62e-d35c-4a64-a446-c34c83ba66a6",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "fac62127-aa7c-49a0-b112-7eb27bf17d4c",
+      "_rev": "1-14fcd6a37e8ee315d278fc02ea7a36dc",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "23e204a7-86d4-41fb-b712-012d43293f65",
+      "fachId": "aa84ce0b-0bfc-4694-be9c-1e551a2dfe37",
+      "raumId": "8120abb3-ec9c-4625-b9f0-2884c24dd619",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "fb36e4da-0ae5-40f4-8b58-35b92940a1aa",
+      "_rev": "1-9e0789803aaf13a6c297519a8b47bada",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "00af273c-7602-4291-89c2-77412f3db3c1",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "fb3d851b-9c1b-4329-9c21-8e15014a62df",
+      "_rev": "1-47985ba95d6a4cd98f14158e06e002da",
+      "klasseId": "86e254b7-df62-4bad-a140-3a4e7afcb785",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "be9753ac-aeb2-44c0-8749-61443cb033e3",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "fc5d4407-e2db-46e3-b43f-7f7e5922f4f6",
+      "_rev": "1-174b483f84283cd140fb7f83ddb2888e",
+      "klasseId": "47a558c6-d1fa-46c8-b8f6-5d5ca381ee4e",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "3bc9c9a0-0623-479e-9409-e21582c99b6b",
+      "attributeIds": [],
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "fef3a72d-d7a0-4bed-954d-a9e6b29a947a",
+      "_rev": "1-3bef58bead2b29a3da736485251bbd35",
+      "klasseId": "edd897df-3035-49f1-a36f-eaf00eca2449",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "91d8676d-d966-4bdd-99ee-c38225178c7e",
+      "fachId": "e506c289-ec56-4097-8ced-f1a8d421e9dd",
+      "attributeIds": [],
+      "highlighted": false,
+      "!doc_type": "stunde"
+    },
+    {
+      "_id": "ff83489b-7492-4afb-a122-67470e591a9d",
+      "_rev": "1-c6e7fa89c3d94b55ef732fb8c95636fb",
+      "name": "F117A",
+      "!doc_type": "raum"
+    },
+    {
+      "_id": "llmSettings",
+      "_rev": "1-d6ef339bc455caa993f82df9010518b6",
+      "providerKind": "openAiCompatible",
+      "model": "qwen2.5:7b",
+      "baseUrl": "http://localhost:11434",
+      "keyScope": "none",
+      "!doc_type": "llmSettings"
+    },
+    {
+      "_id": "planconstraint-sys-doppelstunden",
+      "_rev": "2-dffb5071b540d043a4ec4e51d2cf020b",
+      "spec": {
+        "type": "doppelstunden"
+      },
+      "enabled": true,
+      "origin": "system",
+      "systemKey": "doppelstunden",
+      "!doc_type": "planConstraint"
+    },
+    {
+      "_id": "planconstraint-sys-maxGapsPerDay",
+      "_rev": "2-fb304b8d0b6f157da741e3d3bb366723",
+      "spec": {
+        "type": "maxGapsPerDay",
+        "maxGaps": 2
+      },
+      "enabled": true,
+      "origin": "system",
+      "systemKey": "maxGapsPerDay",
+      "!doc_type": "planConstraint"
+    },
+    {
+      "_id": "planconstraint-sys-minPerDay",
+      "_rev": "2-2de6fcf69c7b5718494cacf2c270b3d2",
+      "spec": {
+        "type": "minPerDay",
+        "min": 4
+      },
+      "enabled": true,
+      "origin": "system",
+      "systemKey": "minPerDay",
+      "!doc_type": "planConstraint"
+    },
+    {
+      "_id": "planconstraint-sys-noGaps",
+      "_rev": "2-7e0d622d7141c1f18a73bccc4572327d",
+      "spec": {
+        "type": "noGaps"
+      },
+      "enabled": true,
+      "origin": "system",
+      "systemKey": "noGaps",
+      "!doc_type": "planConstraint"
+    },
+    {
+      "_id": "planconstraint-sys-spreadEvenly",
+      "_rev": "2-babb53fddf674dd82ecb0b2c64fbd63e",
+      "spec": {
+        "type": "spreadEvenly",
+        "weight": 1
+      },
+      "enabled": true,
+      "origin": "system",
+      "systemKey": "spreadEvenly",
+      "!doc_type": "planConstraint"
+    },
+    {
+      "_id": "planconstraint-sys-startsAtFirstSlot",
+      "_rev": "2-a82494b97b950feb4fccbfde077eb779",
+      "spec": {
+        "type": "startsAtFirstSlot"
+      },
+      "enabled": true,
+      "origin": "system",
+      "systemKey": "startsAtFirstSlot",
+      "!doc_type": "planConstraint"
+    },
+    {
+      "_id": "projectSettings",
+      "_rev": "1-aee655a70fdfa0c11c7901c811120712",
+      "schoolYear": "",
+      "includeSaturday": false,
+      "slotsPerDay": 8,
+      "!doc_type": "projectSettings"
+    }
+  ]
+}

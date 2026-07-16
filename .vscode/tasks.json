@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Dev Proxy",
+      "type": "shell",
+      "command": "npm run proxy",
+      "options": {
+        "cwd": "${workspaceFolder}/web-deploy-helper"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Dev proxy running"
+        }
+      }
+    }
+  ]
+}

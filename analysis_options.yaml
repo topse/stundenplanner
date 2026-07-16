@@ -1,0 +1,7 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # dart_couch is pulled in transitively via dart_couch_widgets; declaring it
+    # directly as a second git dep causes pub version-solve conflicts.
+    depend_on_referenced_packages: false

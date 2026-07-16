@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "stundenplanner (Windows)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "windows",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "stundenplanner (Linux)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "deviceId": "linux",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "stundenplanner (web proxy)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "preLaunchTask": "Start Dev Proxy",
+      "args": [
+        "--web-port",
+        "5000",
+        "--web-launch-url",
+        "http://localhost:8080"
+      ],
+      "deviceId": "chrome",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "stundenplanner (web hot reload)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "args": [
+        "--web-port",
+        "5000",
+        "--web-launch-url",
+        "http://localhost:5000",
+        "--dart-define",
+        "SP_WEB_SERVER_URL=http://localhost:5984"
+      ],
+      "deviceId": "chrome",
+      "flutterMode": "debug"
+    }
+  ]
+}

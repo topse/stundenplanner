@@ -1,0 +1,8 @@
+# Many test suites spin up a per-test `LocalDartCouchServer`, backed by
+# Drift/SQLite. Run in parallel they intermittently throw a flaky
+# `SqliteException(5): database is locked` (SQLITE_BUSY) — observed even at
+# `concurrency: 4` on a 24-core machine. The databases are per-test, so this is
+# contention/CPU-starvation on the SQLite engines, not a logic bug. Serialize
+# the suites so the suite is deterministically green; the wall-clock cost is
+# modest for this test count and reliability matters more here.
+concurrency: 1

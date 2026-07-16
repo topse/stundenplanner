@@ -1,0 +1,62 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Golden-test failure artifacts (written by flutter_test on a golden mismatch;
+# transient debug output, not source of truth — the reference is goldens/).
+**/test/**/failures/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+.claude/
+
+# Dev proxy
+web-deploy-helper/.proxy.pid
+web-deploy-helper/node_modules/
+couchdb-test-config/docker.ini
+
+# Docker deploy bundle (output of build_docker_image.sh)
+/web_deploy_files/
+
+# Local-only couchdb config (stateful on target). Only the .template is in git.
+web-deploy-helper/couchdb_config/local.ini

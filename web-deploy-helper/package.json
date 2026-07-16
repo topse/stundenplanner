@@ -1,0 +1,12 @@
+{
+  "name": "stundenplanner-dev-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preproxy": "npm install",
+    "proxy": "node dev-proxy.js"
+  },
+  "dependencies": {
+    "http-proxy": "^1.18.1"
+  }
+}

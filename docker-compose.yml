@@ -1,0 +1,66 @@
+services:
+  db:
+    image: couchdb:3
+    container_name: stundenplanner-db
+    environment:
+      # Initial admin, applied by the CouchDB image on the FIRST start only:
+      # it writes these to couchdb_config/docker.ini and hashes the password.
+      # Once an admin exists (couchdb_config/local.ini / docker.ini carry the
+      # hash) the image does not re-apply them, so a password changed later
+      # survives restarts. local.ini.template deliberately has no [admins] so
+      # this stays the single source. CHANGE THIS before first deploy.
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: changeme
+    restart: always
+    volumes:
+      - ./couchdb_data:/opt/couchdb/data
+      - ./couchdb_config:/opt/couchdb/etc/local.d
+    #ports:
+    #  - "5984:5984"
+
+  # Local LLM for the automatic-plan AI features, reached from the app at
+  # /ollama (proxied by nginx). ollama_entrypoint.sh pulls + warms the model on
+  # every start; OLLAMA_KEEP_ALIVE=-1 keeps it resident so requests stay fast.
+  # First `docker compose up` downloads the model (several GB) — long first run.
+  ollama:
+    image: ollama/ollama:latest
+    container_name: stundenplanner-ollama
+    restart: always
+    entrypoint: ["/bin/sh", "/ollama-entrypoint.sh"]
+    environment:
+      OLLAMA_MODEL: qwen2.5:7b
+      # How long the model stays in RAM after the last request — a DURATION, not
+      # a flag. Examples: "30s" / "10m" / "1h" keep it that long; "0" unloads it
+      # immediately; negative (-1) keeps it resident forever. We use -1 so the
+      # first request after any restart is instant (costs ~5-6 GB RAM for qwen).
+      OLLAMA_KEEP_ALIVE: "-1"
+    volumes:
+      - ./ollama_data:/root/.ollama
+      - ./ollama_entrypoint.sh:/ollama-entrypoint.sh:ro
+    # Uncomment for NVIDIA GPU acceleration (needs the NVIDIA Container Toolkit
+    # on the host). On CPU-only hosts qwen2.5:7b works but is noticeably slower.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  stundenplanner:
+    image: stonesoft/stundenplanner:latest
+    container_name: stundenplanner
+    restart: always
+    depends_on:
+      - db
+      - ollama
+    environment:
+      # Hard-coded key that guards the /ollama endpoint. It MUST match the API
+      # key entered in the app once (Plan-KI settings -> "Schulweit geteilt").
+      # CHANGE THIS before first deploy.
+      OLLAMA_API_KEY: "changeme-ollama-key"
+      # Only substitute our own placeholder in nginx.conf.template; leave
+      # nginx's built-in $variables ($uri, $http_authorization, …) untouched.
+      NGINX_ENVSUBST_FILTER: "^OLLAMA_API_KEY$$"
+    ports:
+      - 8110:80

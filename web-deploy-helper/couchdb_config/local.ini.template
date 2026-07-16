@@ -1,0 +1,47 @@
+#          -> couch_peruser / enable: true
+#                             delete_dbs: true
+#          -> chttpd / admin_only_all_dbs  :  false
+#          -> chttpd_auth / users_db_public: true
+#          -> public_fields: _id, name, type, role
+#          -> couchdb / max_document_size: 20000000
+
+[log]
+#level = debug
+level = info
+
+[couchdb]
+single_node=true
+max_document_size = 20000000
+
+[couch_peruser]
+enable = false
+# delete_dbs = true
+
+[chttpd]
+# true ist der default wert:
+admin_only_all_dbs = false
+
+; No admins section here on purpose. The initial admin is bootstrapped from
+; COUCHDB_USER / COUCHDB_PASSWORD (docker-compose.yml) on the FIRST start only:
+; the CouchDB image writes them to docker.ini and hashes the password. On every
+; later start an admin already exists, so the env default is NOT re-applied and
+; never overwrites a password changed since. Do not add an admins section here —
+; it would override the env value and re-create a duplicate/conflicting admin.
+
+; No [couchdb] uuid and no [chttpd_auth] secret here on purpose: CouchDB
+; generates both on first start and persists them into the writable local.ini
+; on the target. They are per-installation secrets (the secret signs session
+; cookies) and must never be committed to the repo.
+
+[chttpd_auth]
+users_db_public=true
+public_fields=_id, name, type, role
+
+[httpd]
+enable_cors = true
+
+[cors]
+origins = http://localhost:5000
+credentials = true
+methods = GET, PUT, POST, HEAD, DELETE
+headers = accept, authorization, content-type, origin, referer

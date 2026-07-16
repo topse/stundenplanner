@@ -1,0 +1,5181 @@
+{
+  "version": 1,
+  "created": "2026-05-18T09:44:55.098042Z",
+  "dbname": "schuljahr_2025_2026_mock",
+  "docs": [
+    {
+      "_id": "!migration_document",
+      "!doc_type": "!migration_document",
+      "version": 5
+    },
+    {
+      "_id": "_design/stundenplanner",
+      "views": {
+        "klassenByName": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'klasse') emit(doc.name, null); }"
+        },
+        "faecher": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'fach') emit(doc.shortName, null); }"
+        },
+        "lehrer": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'lehrer') emit(doc.shortName, null); }"
+        },
+        "stundenByKlasse": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'stunde') emit([doc.klasseId, doc.day, doc.slot], null); }"
+        },
+        "stundenByTeacherSlot": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'stunde') emit([doc.teacherId, doc.day, doc.slot], doc.klasseId); }"
+        },
+        "stundenByCouplingGroup": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'stunde' && doc.couplingGroupId) emit(doc.couplingGroupId, null); }"
+        },
+        "raeume": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'raum') emit(doc.name, null); }"
+        },
+        "attributeCategoriesByOrder": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'attributeCategory') emit(doc.order, null); }"
+        },
+        "attributesByCategory": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'attribute') emit([doc.categoryId, doc.order], null); }"
+        },
+        "userWallLayoutByUsername": {
+          "map": "function(doc) { if (doc['!doc_type'] === 'userWallLayout') emit(doc.username, null); }"
+        }
+      }
+    },
+    {
+      "_id": "projectSettings",
+      "!doc_type": "projectSettings",
+      "schoolYear": "2025/2026",
+      "includeSaturday": false,
+      "slotsPerDay": 8
+    },
+    {
+      "_id": "attrcat-halbjahr",
+      "!doc_type": "attributeCategory",
+      "name": "Halbjahr",
+      "order": 1.0
+    },
+    {
+      "_id": "attrcat-woche",
+      "!doc_type": "attributeCategory",
+      "name": "Woche",
+      "order": 2.0
+    },
+    {
+      "_id": "attrcat-ausbildungsjahr",
+      "!doc_type": "attributeCategory",
+      "name": "Ausbildungsjahr",
+      "order": 3.0
+    },
+    {
+      "_id": "attr-halbjahr-1",
+      "!doc_type": "attribute",
+      "categoryId": "attrcat-halbjahr",
+      "name": "1.Hj",
+      "factor": 0.5,
+      "order": 1.0
+    },
+    {
+      "_id": "attr-halbjahr-2",
+      "!doc_type": "attribute",
+      "categoryId": "attrcat-halbjahr",
+      "name": "2.Hj",
+      "factor": 0.5,
+      "order": 2.0
+    },
+    {
+      "_id": "attr-woche-a",
+      "!doc_type": "attribute",
+      "categoryId": "attrcat-woche",
+      "name": "A-W",
+      "factor": 0.5,
+      "order": 1.0
+    },
+    {
+      "_id": "attr-woche-b",
+      "!doc_type": "attribute",
+      "categoryId": "attrcat-woche",
+      "name": "B-W",
+      "factor": 0.5,
+      "order": 2.0
+    },
+    {
+      "_id": "attr-ausbjahr-1",
+      "!doc_type": "attribute",
+      "categoryId": "attrcat-ausbildungsjahr",
+      "name": "1",
+      "factor": 0.33,
+      "order": 1.0
+    },
+    {
+      "_id": "attr-ausbjahr-2",
+      "!doc_type": "attribute",
+      "categoryId": "attrcat-ausbildungsjahr",
+      "name": "2",
+      "factor": 0.33,
+      "order": 2.0
+    },
+    {
+      "_id": "attr-ausbjahr-3",
+      "!doc_type": "attribute",
+      "categoryId": "attrcat-ausbildungsjahr",
+      "name": "3",
+      "factor": 0.33,
+      "order": 3.0
+    },
+    {
+      "_id": "attr-ausbjahr-4",
+      "!doc_type": "attribute",
+      "categoryId": "attrcat-ausbildungsjahr",
+      "name": "4",
+      "factor": 0.15,
+      "order": 4.0
+    },
+    {
+      "_id": "raum-r101",
+      "!doc_type": "raum",
+      "name": "R101"
+    },
+    {
+      "_id": "raum-r102",
+      "!doc_type": "raum",
+      "name": "R102"
+    },
+    {
+      "_id": "raum-r103",
+      "!doc_type": "raum",
+      "name": "R103"
+    },
+    {
+      "_id": "raum-r104",
+      "!doc_type": "raum",
+      "name": "R104"
+    },
+    {
+      "_id": "raum-r105",
+      "!doc_type": "raum",
+      "name": "R105"
+    },
+    {
+      "_id": "raum-r201",
+      "!doc_type": "raum",
+      "name": "R201"
+    },
+    {
+      "_id": "raum-r202",
+      "!doc_type": "raum",
+      "name": "R202"
+    },
+    {
+      "_id": "raum-r203",
+      "!doc_type": "raum",
+      "name": "R203"
+    },
+    {
+      "_id": "raum-r204",
+      "!doc_type": "raum",
+      "name": "R204"
+    },
+    {
+      "_id": "raum-lab1",
+      "!doc_type": "raum",
+      "name": "LAB1"
+    },
+    {
+      "_id": "raum-lab2",
+      "!doc_type": "raum",
+      "name": "LAB2"
+    },
+    {
+      "_id": "raum-ws1",
+      "!doc_type": "raum",
+      "name": "WS1"
+    },
+    {
+      "_id": "raum-ws2",
+      "!doc_type": "raum",
+      "name": "WS2"
+    },
+    {
+      "_id": "raum-turn",
+      "!doc_type": "raum",
+      "name": "TURN"
+    },
+    {
+      "_id": "raum-aula",
+      "!doc_type": "raum",
+      "name": "AULA"
+    },
+    {
+      "_id": "fach-mathematik",
+      "!doc_type": "fach",
+      "shortName": "M",
+      "name": "Mathematik"
+    },
+    {
+      "_id": "fach-deutsch",
+      "!doc_type": "fach",
+      "shortName": "D",
+      "name": "Deutsch"
+    },
+    {
+      "_id": "fach-englisch",
+      "!doc_type": "fach",
+      "shortName": "E",
+      "name": "Englisch"
+    },
+    {
+      "_id": "fach-gemeinschaftskunde",
+      "!doc_type": "fach",
+      "shortName": "G",
+      "name": "Gemeinschaftskunde"
+    },
+    {
+      "_id": "fach-sport",
+      "!doc_type": "fach",
+      "shortName": "SP",
+      "name": "Sport"
+    },
+    {
+      "_id": "fach-religion",
+      "!doc_type": "fach",
+      "shortName": "REL",
+      "name": "Religion"
+    },
+    {
+      "_id": "fach-elektrotechnik",
+      "!doc_type": "fach",
+      "shortName": "ET",
+      "name": "Elektrotechnik"
+    },
+    {
+      "_id": "fach-informatik",
+      "!doc_type": "fach",
+      "shortName": "IT",
+      "name": "Informatik"
+    },
+    {
+      "_id": "fach-maschinentechnik",
+      "!doc_type": "fach",
+      "shortName": "MT",
+      "name": "Maschinentechnik"
+    },
+    {
+      "_id": "fach-betriebswirtschaft",
+      "!doc_type": "fach",
+      "shortName": "BWL",
+      "name": "Betriebswirtschaft"
+    },
+    {
+      "_id": "fach-rechnungswesen",
+      "!doc_type": "fach",
+      "shortName": "RW",
+      "name": "Rechnungswesen"
+    },
+    {
+      "_id": "fach-chemie",
+      "!doc_type": "fach",
+      "shortName": "CH",
+      "name": "Chemie"
+    },
+    {
+      "_id": "fach-physik",
+      "!doc_type": "fach",
+      "shortName": "PH",
+      "name": "Physik"
+    },
+    {
+      "_id": "fach-geschichte",
+      "!doc_type": "fach",
+      "shortName": "GES",
+      "name": "Geschichte"
+    },
+    {
+      "_id": "fach-kunst",
+      "!doc_type": "fach",
+      "shortName": "KU",
+      "name": "Kunst"
+    },
+    {
+      "_id": "lehrer-mue",
+      "!doc_type": "lehrer",
+      "shortName": "MUE",
+      "vorname": "Anna",
+      "name": "Müller",
+      "color": 4284922730,
+      "weeklyHours": 25.0,
+      "fachIds": [
+        "fach-mathematik",
+        "fach-physik"
+      ]
+    },
+    {
+      "_id": "lehrer-sch",
+      "!doc_type": "lehrer",
+      "shortName": "SCH",
+      "vorname": "Peter",
+      "name": "Schmidt",
+      "color": 4284922730,
+      "weeklyHours": 25.0,
+      "fachIds": [
+        "fach-deutsch",
+        "fach-geschichte"
+      ]
+    },
+    {
+      "_id": "lehrer-may",
+      "!doc_type": "lehrer",
+      "shortName": "MAY",
+      "vorname": "Klara",
+      "name": "Mayer",
+      "color": 4280731354,
+      "weeklyHours": 22.0,
+      "fachIds": [
+        "fach-englisch",
+        "fach-deutsch"
+      ]
+    },
+    {
+      "_id": "lehrer-fis",
+      "!doc_type": "lehrer",
+      "shortName": "FIS",
+      "vorname": "Thomas",
+      "name": "Fischer",
+      "color": 4282557941,
+      "weeklyHours": 26.0,
+      "fachIds": [
+        "fach-elektrotechnik",
+        "fach-informatik"
+      ]
+    },
+    {
+      "_id": "lehrer-bau",
+      "!doc_type": "lehrer",
+      "shortName": "BAU",
+      "vorname": "Sabine",
+      "name": "Bauer",
+      "color": 4282557941,
+      "weeklyHours": 24.0,
+      "fachIds": [
+        "fach-mathematik",
+        "fach-informatik"
+      ]
+    },
+    {
+      "_id": "lehrer-hof",
+      "!doc_type": "lehrer",
+      "shortName": "HOF",
+      "vorname": "Michael",
+      "name": "Hofmann",
+      "color": 4284922730,
+      "weeklyHours": 18.0,
+      "fachIds": [
+        "fach-sport",
+        "fach-geschichte"
+      ]
+    },
+    {
+      "_id": "lehrer-wag",
+      "!doc_type": "lehrer",
+      "shortName": "WAG",
+      "vorname": "Julia",
+      "name": "Wagner",
+      "color": 4294953512,
+      "weeklyHours": 22.0,
+      "fachIds": [
+        "fach-englisch",
+        "fach-gemeinschaftskunde"
+      ]
+    },
+    {
+      "_id": "lehrer-bec",
+      "!doc_type": "lehrer",
+      "shortName": "BEC",
+      "vorname": "Robert",
+      "name": "Becker",
+      "color": 4286091420,
+      "weeklyHours": 25.0,
+      "fachIds": [
+        "fach-maschinentechnik",
+        "fach-physik"
+      ]
+    },
+    {
+      "_id": "lehrer-wol",
+      "!doc_type": "lehrer",
+      "shortName": "WOL",
+      "vorname": "Eva",
+      "name": "Wolf",
+      "color": 4284922730,
+      "weeklyHours": 20.0,
+      "fachIds": [
+        "fach-chemie",
+        "fach-mathematik"
+      ]
+    },
+    {
+      "_id": "lehrer-koe",
+      "!doc_type": "lehrer",
+      "shortName": "KOE",
+      "vorname": "Stefan",
+      "name": "König",
+      "color": 4294944550,
+      "weeklyHours": 26.0,
+      "fachIds": [
+        "fach-betriebswirtschaft",
+        "fach-rechnungswesen"
+      ]
+    },
+    {
+      "_id": "lehrer-scm",
+      "!doc_type": "lehrer",
+      "shortName": "SCM",
+      "vorname": "Nina",
+      "name": "Schumacher",
+      "color": 4280731354,
+      "weeklyHours": 18.0,
+      "fachIds": [
+        "fach-deutsch",
+        "fach-religion"
+      ]
+    },
+    {
+      "_id": "lehrer-hub",
+      "!doc_type": "lehrer",
+      "shortName": "HUB",
+      "vorname": "Markus",
+      "name": "Huber",
+      "color": 4282557941,
+      "weeklyHours": 24.0,
+      "fachIds": [
+        "fach-elektrotechnik",
+        "fach-maschinentechnik"
+      ]
+    },
+    {
+      "_id": "lehrer-neu",
+      "!doc_type": "lehrer",
+      "shortName": "NEU",
+      "vorname": "Christine",
+      "name": "Neumann",
+      "color": 4282557941,
+      "weeklyHours": 22.0,
+      "fachIds": [
+        "fach-mathematik",
+        "fach-informatik"
+      ]
+    },
+    {
+      "_id": "lehrer-wei",
+      "!doc_type": "lehrer",
+      "shortName": "WEI",
+      "vorname": "Andreas",
+      "name": "Weiß",
+      "color": 4294953512,
+      "weeklyHours": 20.0,
+      "fachIds": [
+        "fach-sport",
+        "fach-betriebswirtschaft"
+      ]
+    },
+    {
+      "_id": "lehrer-gro",
+      "!doc_type": "lehrer",
+      "shortName": "GRO",
+      "vorname": "Lisa",
+      "name": "Groß",
+      "color": 4284922730,
+      "weeklyHours": 18.0,
+      "fachIds": [
+        "fach-englisch",
+        "fach-kunst"
+      ]
+    },
+    {
+      "_id": "lehrer-kle",
+      "!doc_type": "lehrer",
+      "shortName": "KLE",
+      "vorname": "Frank",
+      "name": "Klein",
+      "color": 4294953512,
+      "weeklyHours": 18.0,
+      "fachIds": [
+        "fach-gemeinschaftskunde",
+        "fach-geschichte"
+      ]
+    },
+    {
+      "_id": "lehrer-som",
+      "!doc_type": "lehrer",
+      "shortName": "SOM",
+      "vorname": "Petra",
+      "name": "Sommer",
+      "color": 4289415100,
+      "weeklyHours": 22.0,
+      "fachIds": [
+        "fach-chemie",
+        "fach-physik"
+      ]
+    },
+    {
+      "_id": "lehrer-win",
+      "!doc_type": "lehrer",
+      "shortName": "WIN",
+      "vorname": "Daniel",
+      "name": "Winter",
+      "color": 4289415100,
+      "weeklyHours": 24.0,
+      "fachIds": [
+        "fach-informatik",
+        "fach-mathematik"
+      ]
+    },
+    {
+      "_id": "lehrer-hae",
+      "!doc_type": "lehrer",
+      "shortName": "HAE",
+      "vorname": "Karin",
+      "name": "Härtel",
+      "color": 4280731354,
+      "weeklyHours": 20.0,
+      "fachIds": [
+        "fach-deutsch",
+        "fach-englisch"
+      ]
+    },
+    {
+      "_id": "lehrer-jae",
+      "!doc_type": "lehrer",
+      "shortName": "JAE",
+      "vorname": "Oliver",
+      "name": "Jäger",
+      "color": 4286091420,
+      "weeklyHours": 25.0,
+      "fachIds": [
+        "fach-maschinentechnik",
+        "fach-elektrotechnik"
+      ]
+    },
+    {
+      "_id": "klasse-ebt",
+      "!doc_type": "klasse",
+      "name": "EBT",
+      "color": 4282557941,
+      "klassenRaumId": "raum-r101"
+    },
+    {
+      "_id": "klasse-eit",
+      "!doc_type": "klasse",
+      "name": "EIT",
+      "color": 4282557941,
+      "klassenRaumId": "raum-r102"
+    },
+    {
+      "_id": "klasse-eeg",
+      "!doc_type": "klasse",
+      "name": "EEG",
+      "color": 4282557941,
+      "klassenRaumId": "raum-r103"
+    },
+    {
+      "_id": "klasse-bg24",
+      "!doc_type": "klasse",
+      "name": "BG24",
+      "color": 4284922730,
+      "klassenRaumId": "raum-r201"
+    },
+    {
+      "_id": "klasse-bg25",
+      "!doc_type": "klasse",
+      "name": "BG25",
+      "color": 4284922730,
+      "klassenRaumId": "raum-r202"
+    },
+    {
+      "_id": "klasse-bg26",
+      "!doc_type": "klasse",
+      "name": "BG26",
+      "color": 4284922730,
+      "klassenRaumId": "raum-r203"
+    },
+    {
+      "_id": "klasse-fot261",
+      "!doc_type": "klasse",
+      "name": "FOT261",
+      "color": 4280731354,
+      "klassenRaumId": "raum-r104"
+    },
+    {
+      "_id": "klasse-fos261",
+      "!doc_type": "klasse",
+      "name": "FOS261",
+      "color": 4280731354,
+      "klassenRaumId": "raum-r105"
+    },
+    {
+      "_id": "klasse-tg241",
+      "!doc_type": "klasse",
+      "name": "TG241",
+      "color": 4289415100,
+      "klassenRaumId": "raum-r204"
+    },
+    {
+      "_id": "klasse-tg251",
+      "!doc_type": "klasse",
+      "name": "TG251",
+      "color": 4289415100
+    },
+    {
+      "_id": "klasse-tg261",
+      "!doc_type": "klasse",
+      "name": "TG261",
+      "color": 4289415100,
+      "klassenRaumId": "raum-lab1"
+    },
+    {
+      "_id": "klasse-wg251",
+      "!doc_type": "klasse",
+      "name": "WG251",
+      "color": 4294953512,
+      "klassenRaumId": "raum-r201"
+    },
+    {
+      "_id": "klasse-wg261",
+      "!doc_type": "klasse",
+      "name": "WG261",
+      "color": 4294953512,
+      "klassenRaumId": "raum-r202"
+    },
+    {
+      "_id": "klasse-ik11",
+      "!doc_type": "klasse",
+      "name": "IK11",
+      "color": 4294944550
+    },
+    {
+      "_id": "klasse-ik21",
+      "!doc_type": "klasse",
+      "name": "IK21",
+      "color": 4294944550,
+      "klassenRaumId": "raum-r105"
+    },
+    {
+      "_id": "klasse-me11",
+      "!doc_type": "klasse",
+      "name": "ME11",
+      "color": 4286091420,
+      "klassenRaumId": "raum-ws1"
+    },
+    {
+      "_id": "klasse-me21",
+      "!doc_type": "klasse",
+      "name": "ME21",
+      "color": 4286091420,
+      "klassenRaumId": "raum-ws2"
+    },
+    {
+      "_id": "stunde-00001",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00002",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00003",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-informatik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00004",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00005",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00006",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00007",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00008",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00009",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00010",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-chemie",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00011",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "couplingGroupId": "cg-rel-mi-1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00012",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-religion",
+      "couplingGroupId": "cg-rel-mi-1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00013",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-religion",
+      "couplingGroupId": "cg-rel-mi-1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00014",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "raumId": "raum-lab2",
+      "couplingGroupId": "cg-it-mo-6",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00015",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "raumId": "raum-lab2",
+      "couplingGroupId": "cg-it-mo-6",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00016",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "attributeIds": [
+        "attr-ausbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00017",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00018",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00019",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00020",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00021",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00022",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00023",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00024",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00025",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00026",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00027",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00028",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00029",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00030",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00031",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00032",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00033",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00034",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00035",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00036",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00037",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00038",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00039",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00040",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-ws2",
+      "attributeIds": [
+        "attr-ausbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00041",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00042",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00043",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00044",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00045",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00046",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-physik",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00047",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "attributeIds": [
+        "attr-ausbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00048",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00049",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00050",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00051",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00052",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ebt",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": [
+        "attr-ausbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00053",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00054",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00055",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00056",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00057",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00058",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00059",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "attributeIds": [
+        "attr-ausbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00060",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00061",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00062",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00063",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-physik",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00064",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r103",
+      "attributeIds": [
+        "attr-ausbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00065",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00066",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "attributeIds": [
+        "attr-ausbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00067",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00068",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00069",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-informatik",
+      "raumId": "raum-lab2",
+      "attributeIds": [
+        "attr-ausbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00070",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eit",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00071",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00072",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00073",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00074",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00075",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-informatik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00076",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00077",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00078",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r103",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00079",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00080",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00081",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00082",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00083",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00084",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00085",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00086",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00087",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00088",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00089",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00090",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00091",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-physik",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00092",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00093",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00094",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00095",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00096",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-eeg",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00097",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-chemie",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00098",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00099",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00100",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00101",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00102",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00103",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00104",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00105",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00106",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00107",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00108",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00109",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00110",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00111",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00112",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00113",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00114",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00115",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00116",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00117",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00118",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00119",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00120",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg24",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r202",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00121",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00122",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00123",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00124",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": [
+        "attr-woche-a"
+      ]
+    },
+    {
+      "_id": "stunde-00125",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00126",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00127",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00128",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00129",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-aula",
+      "attributeIds": [
+        "attr-woche-a"
+      ]
+    },
+    {
+      "_id": "stunde-00130",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00131",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00132",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00133",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00134",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00135",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00136",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "attributeIds": [
+        "attr-woche-a"
+      ]
+    },
+    {
+      "_id": "stunde-00137",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00138",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00139",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00140",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "attributeIds": [
+        "attr-woche-a"
+      ]
+    },
+    {
+      "_id": "stunde-00141",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg25",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00142",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00143",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00144",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00145",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "attributeIds": [
+        "attr-halbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00146",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-chemie",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00147",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00148",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00149",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r202",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00150",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "attributeIds": [
+        "attr-halbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00151",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00152",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00153",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "attributeIds": [
+        "attr-halbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00154",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00155",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-turn",
+      "attributeIds": [
+        "attr-halbjahr-1"
+      ]
+    },
+    {
+      "_id": "stunde-00156",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00157",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00158",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00159",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00160",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00161",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00162",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00163",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00164",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-bg26",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00165",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00166",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00167",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00168",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00169",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00170",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00171",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00172",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00173",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00174",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00175",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00176",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00177",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00178",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00179",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00180",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00181",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00182",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00183",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00184",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00185",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00186",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00187",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00188",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00189",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00190",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fot261",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00191",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00192",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00193",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00194",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00195",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "raumId": "raum-r202",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00196",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00197",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00198",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00199",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00200",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00201",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00202",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00203",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00204",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00205",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00206",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00207",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00208",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00209",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00210",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00211",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00212",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00213",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-fos261",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00214",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00215",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00216",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-informatik",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00217",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00218",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "raumId": "raum-r103",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00219",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00220",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00221",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00222",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00223",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00224",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00225",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00226",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00227",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00228",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00229",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00230",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00231",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00232",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00233",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00234",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00235",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00236",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00237",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00238",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00239",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00240",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg241",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00241",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00242",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00243",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00244",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00245",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r103",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00246",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00247",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00248",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00249",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00250",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00251",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00252",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00253",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00254",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00255",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00256",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00257",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00258",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00259",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00260",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00261",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-physik",
+      "raumId": "raum-r202",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00262",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg251",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-informatik",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00263",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 4,
+      "slot": 7,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": [
+        "attr-halbjahr-2",
+        "attr-woche-b"
+      ]
+    },
+    {
+      "_id": "stunde-00264",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00265",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00266",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "raumId": "raum-r101",
+      "attributeIds": [
+        "attr-halbjahr-2",
+        "attr-woche-b"
+      ]
+    },
+    {
+      "_id": "stunde-00267",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00268",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00269",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00270",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00271",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "attributeIds": [
+        "attr-halbjahr-2",
+        "attr-woche-b"
+      ]
+    },
+    {
+      "_id": "stunde-00272",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00273",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00274",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-r204",
+      "attributeIds": [
+        "attr-halbjahr-2",
+        "attr-woche-b"
+      ]
+    },
+    {
+      "_id": "stunde-00275",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00276",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00277",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00278",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00279",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00280",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-hub",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00281",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00282",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00283",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00284",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-tg261",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00285",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00286",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00287",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00288",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00289",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00290",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00291",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00292",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00293",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00294",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00295",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00296",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00297",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-chemie",
+      "raumId": "raum-r103",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00298",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00299",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00300",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00301",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-informatik",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00302",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00303",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00304",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00305",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00306",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00307",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg251",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00308",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-chemie",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00309",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00310",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00311",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00312",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00313",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00314",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00315",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00316",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-chemie",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00317",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00318",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00319",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00320",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00321",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-chemie",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00322",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00323",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-wol",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00324",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r103",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00325",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00326",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00327",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00328",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00329",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00330",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00331",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-wg261",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00332",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00333",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "raumId": "raum-r103",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00334",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00335",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00336",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00337",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00338",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00339",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00340",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00341",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00342",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "raumId": "raum-r103",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00343",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00344",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00345",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00346",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00347",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r202",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00348",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00349",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00350",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00351",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00352",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00353",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik11",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00354",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00355",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00356",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00357",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00358",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-englisch",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00359",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00360",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00361",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00362",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00363",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00364",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00365",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00366",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00367",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 4,
+      "slot": 2,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00368",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00369",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 2,
+      "slot": 1,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-betriebswirtschaft",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00370",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-wei",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00371",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00372",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 1,
+      "slot": 6,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00373",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00374",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-koe",
+      "fachId": "fach-rechnungswesen",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00375",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-ik21",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00376",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 3,
+      "slot": 6,
+      "teacherId": "lehrer-may",
+      "fachId": "fach-englisch",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00377",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 1,
+      "slot": 4,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00378",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 1,
+      "slot": 5,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00379",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 1,
+      "slot": 7,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00380",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00381",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00382",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 4,
+      "slot": 1,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-maschinentechnik",
+      "raumId": "raum-ws1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00383",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00384",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 2,
+      "slot": 4,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00385",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 4,
+      "slot": 5,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00386",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 3,
+      "slot": 4,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00387",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 2,
+      "slot": 8,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-informatik",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00388",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00389",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-gemeinschaftskunde",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00390",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-sport",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00391",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 4,
+      "slot": 6,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-deutsch",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00392",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00393",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-turn",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00394",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 3,
+      "slot": 3,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00395",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-hae",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r202",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00396",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 1,
+      "slot": 1,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00397",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00398",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00399",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me11",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00400",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 4,
+      "slot": 3,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-ws2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00401",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 5,
+      "slot": 8,
+      "teacherId": "lehrer-kle",
+      "fachId": "fach-gemeinschaftskunde",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00402",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 1,
+      "slot": 2,
+      "teacherId": "lehrer-gro",
+      "fachId": "fach-kunst",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00403",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 5,
+      "slot": 6,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00404",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 5,
+      "slot": 7,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "raumId": "raum-aula",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00405",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 1,
+      "slot": 3,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-geschichte",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00406",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 5,
+      "slot": 1,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-r102",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00407",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 4,
+      "slot": 4,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "raumId": "raum-r104",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00408",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 5,
+      "slot": 5,
+      "teacherId": "lehrer-bec",
+      "fachId": "fach-physik",
+      "raumId": "raum-r203",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00409",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 3,
+      "slot": 1,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00410",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 5,
+      "slot": 3,
+      "teacherId": "lehrer-neu",
+      "fachId": "fach-informatik",
+      "raumId": "raum-r201",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00411",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 4,
+      "slot": 8,
+      "teacherId": "lehrer-bau",
+      "fachId": "fach-mathematik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00412",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 3,
+      "slot": 5,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-informatik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00413",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 2,
+      "slot": 2,
+      "teacherId": "lehrer-mue",
+      "fachId": "fach-physik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00414",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 2,
+      "slot": 5,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r204",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00415",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 3,
+      "slot": 2,
+      "teacherId": "lehrer-jae",
+      "fachId": "fach-maschinentechnik",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00416",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 5,
+      "slot": 4,
+      "teacherId": "lehrer-wag",
+      "fachId": "fach-englisch",
+      "raumId": "raum-r103",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00417",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 5,
+      "slot": 2,
+      "teacherId": "lehrer-scm",
+      "fachId": "fach-religion",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00418",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 2,
+      "slot": 6,
+      "teacherId": "lehrer-hof",
+      "fachId": "fach-geschichte",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00419",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 1,
+      "slot": 8,
+      "teacherId": "lehrer-fis",
+      "fachId": "fach-elektrotechnik",
+      "raumId": "raum-lab1",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00420",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 3,
+      "slot": 7,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r202",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00421",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 2,
+      "slot": 3,
+      "teacherId": "lehrer-som",
+      "fachId": "fach-chemie",
+      "raumId": "raum-r101",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00422",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 3,
+      "slot": 8,
+      "teacherId": "lehrer-win",
+      "fachId": "fach-mathematik",
+      "raumId": "raum-lab2",
+      "attributeIds": []
+    },
+    {
+      "_id": "stunde-00423",
+      "!doc_type": "stunde",
+      "klasseId": "klasse-me21",
+      "day": 2,
+      "slot": 7,
+      "teacherId": "lehrer-sch",
+      "fachId": "fach-deutsch",
+      "raumId": "raum-r105",
+      "attributeIds": []
+    }
+  ]
+}
