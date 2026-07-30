@@ -343,6 +343,96 @@ class SpreadAcrossDays extends SoftConstraint {
   }
 }
 
+/// Soft `Consecutive` ("möglichst am Stück") — the weich form of a `block`
+/// rule. A **fixed, known** set of [unitIds] that should sit back-to-back on one
+/// day, but may spread at a penalty.
+///
+/// The penalty is charged as a single **completion lump**: 0 for every member
+/// until the *last* of the set is placed, then the whole spread cost from all
+/// their final positions. Because the set is fixed (unlike the gap-per-day
+/// rules, whose scope depends on placement), "completion" is detectable
+/// mid-search — so the lump is non-negative, charged exactly once regardless of
+/// placement order, and its partial sum (0 until completion) is a sound, if
+/// loose, branch-and-bound lower bound. That is *why* `block` can be soft while
+/// `noGaps` / `maxGapsPerDay` / `minPerDay` cannot (see the [SoftConstraint]
+/// contract): a fixed member set has a detectable completion point.
+///
+/// Spread penalty = `Σ_day (span_d − count_d)` (holes within each used day) +
+/// `(usedDays − 1) × N` (each extra day is a full break; `N` = block size, so a
+/// day-split always outweighs a within-day hole). Zero exactly when the members
+/// form one contiguous run on one day; [weight] scales it.
+///
+/// **Trade-off vs the hard [Consecutive]:** a soft rule can't do the hard form's
+/// domain *propagation* (it only penalises, never forbids), and its bound is 0
+/// until the block completes, so a large weich block searches more slowly and
+/// its early members get weaker "stay together" guidance. Correct — just softer
+/// and slower.
+class SoftConsecutive extends SoftConstraint {
+  SoftConsecutive({
+    required this.unitIds,
+    required this.label,
+    this.weight = 1,
+  }) : _idSet = unitIds.toSet();
+
+  final List<String> unitIds;
+  final int weight;
+  final Set<String> _idSet;
+
+  @override
+  final String label;
+
+  int _spread(Iterable<SlotCoord> coords) {
+    final byDay = <int, List<int>>{};
+    for (final c in coords) {
+      (byDay[c.day] ??= []).add(c.slot);
+    }
+    var penalty = 0;
+    for (final slots in byDay.values) {
+      slots.sort();
+      penalty += slots.last - slots.first + 1 - slots.length; // holes
+    }
+    penalty += (byDay.length - 1) * unitIds.length; // each extra day = a break
+    return penalty;
+  }
+
+  @override
+  int costFor(
+    PlacementUnit unit,
+    SlotCoord coord,
+    Map<String, SlotCoord> assignment,
+    Map<String, PlacementUnit> unitsById,
+  ) {
+    if (!_idSet.contains(unit.id)) return 0;
+    // Charge the whole spread only when THIS placement completes the set (every
+    // other member already placed) — 0 before, so the marginal never refunds.
+    for (final id in unitIds) {
+      if (id != unit.id && !assignment.containsKey(id)) return 0;
+    }
+    return weight *
+        _spread([
+          coord,
+          for (final id in unitIds)
+            if (id != unit.id) assignment[id]!,
+        ]);
+  }
+
+  // lowerBound stays 0 (the default): a block *can* be placed perfectly
+  // contiguously, so no plan is forced to pay here — a sound (loose) floor.
+
+  /// Ceiling: the members maximally scattered — `(min(N, numDays) − 1) × N`
+  /// day-breaks plus up to one day's worth of holes. Generous (never undercut),
+  /// so a scattered block scores low without exotic cases clamping to 0.
+  @override
+  int upperBound(
+    int numDays,
+    int numSlots,
+    Map<String, PlacementUnit> unitsById,
+  ) {
+    final n = unitIds.length;
+    return weight * ((_atMost(n, numDays) - 1) * n + numSlots);
+  }
+}
+
 // ── Soft twins of the hard domain-filter constraints (the sidebar Hart/Weich
 // toggle). Each penalises a placement instead of forbidding it; all are
 // non-negative and depend only on `(unit, coord)` (or a monotone marginal), so

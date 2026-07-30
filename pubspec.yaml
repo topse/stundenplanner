@@ -1,7 +1,7 @@
 name: stundenplanner
 description: "Digital school-timetable wall — collaborative planner built on dart_couch."
 publish_to: 'none'
-version: 2.2.2+1
+version: 2.4.0+1
 
 environment:
   sdk: ^3.11.4

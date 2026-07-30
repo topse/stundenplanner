@@ -46,6 +46,15 @@ const ambiguousCatalog = EntityCatalog(
   teacherNames: {'T1': 'SA', 'T2': 'SA'},
 );
 
+// Catalog for the `block` rule (teachers + a class + Fächer).
+const blockCatalog = EntityCatalog(
+  teacherNames: {'t-meier': 'Meier', 't-schulze': 'Schulze'},
+  classNames: {'k-ebt': 'EBT'},
+  fachNames: {'f-eng': 'Englisch', 'f-ft': 'Fachtheorie'},
+  numDays: 5,
+  slotsPerDay: 8,
+);
+
 /// One router rule + (optionally) one extractor payload, keyed by schema name.
 Map<String, Map<String, dynamic>> _script({
   required String type,
@@ -254,6 +263,94 @@ void main() {
       final spec = result.specs.single as MinPerDaySpec;
       expect(spec.min, 4);
       expect(spec.classId, isNull);
+    });
+
+    Future<BlockSpec> block(String text, Map<String, dynamic> extractorJson,
+        {EntityCatalog cat = blockCatalog}) async {
+      final provider = ScriptedProvider(
+        bySchema: _script(
+          type: 'block',
+          text: text,
+          extractorSchema: 'block',
+          extractorJson: extractorJson,
+        ),
+      );
+      final result =
+          await ConstraintTranslator(provider).translate(nlText: text, catalog: cat);
+      expect(result.hasRejections, isFalse, reason: '$text → ${result.unsupported}${result.unresolved}');
+      return result.specs.single as BlockSpec;
+    }
+
+    test('block: teacher+class "am Stück" → all', () async {
+      final s = await block(
+        'Die Stunden von Herrn Meier in der EBT müssen direkt hintereinander sein',
+        {'class': 'EBT', 'teachers': ['Herr Meier'], 'mode': 'all'},
+      );
+      expect(s.mode, BlockMode.all);
+      expect(s.classId, 'k-ebt');
+      expect(s.teacherIds, {'t-meier'});
+    });
+
+    test('block: "4 direkt nacheinander" → count 4', () async {
+      final s = await block(
+        'Von den Stunden von Herrn Meier in der EBT müssen 4 direkt nacheinander sein',
+        {'class': 'EBT', 'teachers': ['Meier'], 'mode': 'count', 'count': 4},
+      );
+      expect(s.mode, BlockMode.count);
+      expect(s.count, 4);
+    });
+
+    test('block: "in 4er-Blöcken" → blocks 4', () async {
+      final s = await block(
+        'Die Stunden von Herrn Meier in der EBT müssen in 4er Blöcken stattfinden',
+        {'class': 'EBT', 'teachers': ['Meier'], 'mode': 'blocks', 'count': 4},
+      );
+      expect(s.mode, BlockMode.blocks);
+      expect(s.count, 4);
+    });
+
+    test('block: fach+class "zusammen" → all with fach', () async {
+      final s = await block(
+        'Die Englisch Stunden in der EBT müssen zusammen stattfinden',
+        {'class': 'EBT', 'fach': 'Englisch', 'mode': 'all'},
+      );
+      expect(s.fachId, 'f-eng');
+      expect(s.classId, 'k-ebt');
+      expect(s.teacherIds, isEmpty);
+    });
+
+    test('block: two teachers "gemeinsam" → both required', () async {
+      final s = await block(
+        'Die Stunden in der EBT, die Meier und Schulze gemeinsam geben, müssen direkt aneinander anschließen',
+        {'class': 'EBT', 'teachers': ['Meier', 'Schulze'], 'mode': 'all'},
+      );
+      expect(s.teacherIds, {'t-meier', 't-schulze'});
+    });
+
+    test('block: teacher+fach, no class → classId null (group per class)', () async {
+      final s = await block(
+        'Die Fachtheoriestunden von Herrn Meier müssen direkt hintereinander folgen',
+        {'teachers': ['Herr Meier'], 'fach': 'Fachtheorie', 'mode': 'all'},
+      );
+      expect(s.classId, isNull);
+      expect(s.teacherIds, {'t-meier'});
+      expect(s.fachId, 'f-ft');
+    });
+
+    test('block: an unknown teacher name is surfaced, never guessed', () async {
+      final provider = ScriptedProvider(
+        bySchema: _script(
+          type: 'block',
+          text: 'Die Stunden von Herrn Wagner in der EBT am Stück',
+          extractorSchema: 'block',
+          extractorJson: {'class': 'EBT', 'teachers': ['Wagner'], 'mode': 'all'},
+        ),
+      );
+      final result = await ConstraintTranslator(provider).translate(
+          nlText: 'Die Stunden von Herrn Wagner in der EBT am Stück',
+          catalog: blockCatalog);
+      expect(result.specs, isEmpty);
+      expect(result.unresolved, contains('Wagner'));
     });
   });
 

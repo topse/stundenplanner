@@ -803,6 +803,20 @@ Future<({PlanProposal proposal, SolverInput input})?> _runSolve(
 /// "taking a while — wait or cancel" layout with an Abbrechen button (that calls
 /// [onCancel]) and, when [progress] is supplied, a determinate bar — so a slow
 /// task lets the user decide to keep waiting or abort instead of freezing.
+/// Public entry to the shared blocking "thinking" dialog (spinner + elapsed
+/// counter, escalates to wait-or-cancel after 5 s) around [task]. Used by the
+/// sidebar chat so pressing Enter gives immediate feedback during the first LLM
+/// call (intent classification), which can take ~a minute while the model warms
+/// up — without it the app looks frozen. [onCancel], when supplied, adds the
+/// wait-or-cancel escalation.
+Future<T?> runWithThinkingDialog<T>(
+  BuildContext context,
+  String message,
+  Future<T> Function() task, {
+  VoidCallback? onCancel,
+}) =>
+    _withProgress<T>(context, message, task, onCancel: onCancel);
+
 Future<T?> _withProgress<T>(
   BuildContext context,
   String message,

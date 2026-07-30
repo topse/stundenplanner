@@ -1,10 +1,11 @@
 # Stundenplanner
-
+```
  __  __    _    ____ ___ ____ __        ___    _     _     
 |  \/  |  / \  / ___|_ _/ ___ \ \      / / \  | |   | |    
 | |\/| | / _ \| |  _ | | |     \ \ /\ / / _ \ | |   | |    
 | |  | |/ ___ \ |_| || | |___   \ V  V / ___ \| |___| |___ 
 |_|  |_/_/   \_\____|___\____    \_/\_/_/   \_\_____|_____|
+```
 
 ## Der Stundenplan der ganzen Schule — an einer digitalen Wand
 
@@ -290,7 +291,10 @@ flags a difference (a backup of the old file is kept alongside it).
 
 The automatic-plan AI talks to a local Ollama model through nginx at `/ollama`.
 
-- **Model:** `qwen2.5:7b` (set via `OLLAMA_MODEL` on the `ollama` service). The
+- **Model:** `qwen2.5:7b` (set via `OLLAMA_MODEL` on the `ollama` service) — the
+  settled default. It is the **smallest** local model the decomposed rule-translation
+  pipeline gets to 100 % on the `tool/llm_eval.dart` rules suite; larger models cost
+  more RAM without buying accuracy here, so this is the recommended choice. The
   **first** `docker compose up` downloads it (several GB) — expect a long first
   start. It's stored in `./ollama_data`, so it downloads only once.
 - **Warm start:** [ollama_entrypoint.sh](web-deploy-helper/ollama_entrypoint.sh)

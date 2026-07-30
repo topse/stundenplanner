@@ -804,7 +804,15 @@ class _PlannerSidebarState extends State<PlannerSidebar> {
     try {
       // Auto intent (plan.md Item 5): a tiny strict-schema call routes the
       // message. Degrades to a SnackBar, never a silently wrong action.
-      final kind = await _classifyIntent(llmConfig, text, history);
+      // Wrapped in the blocking "thinking" dialog so Enter gives immediate
+      // feedback: this first LLM call hits the model warm-up (can take ~a
+      // minute), and without a spinner the sidebar just looks frozen. The
+      // per-branch flows below show their own progress after this.
+      final kind = await runWithThinkingDialog(
+        context,
+        'Anfrage wird verarbeitet…',
+        () => _classifyIntent(llmConfig, text, history),
+      );
       if (kind == null || !mounted) return; // snacked in _classifyIntent
       switch (kind) {
         case ChatIntentKind.rule:
@@ -1003,10 +1011,13 @@ class _PlannerSidebarState extends State<PlannerSidebar> {
         children: [
           _header(theme, scheme),
           const Divider(height: 1),
-          Expanded(
-            child: ListView(
-              controller: _scroll,
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+          // Fixed top section (Vorlage / Modus / Klassen): always visible above
+          // the fold, regardless of how long the rule list or transcript below
+          // it grows.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _sectionLabel(theme, 'Vorlage'),
                 _presetBar(theme, scheme),
@@ -1016,7 +1027,15 @@ class _PlannerSidebarState extends State<PlannerSidebar> {
                 const SizedBox(height: 16),
                 _sectionLabel(theme, 'Klassen'),
                 _classPicker(theme, scheme),
-                const SizedBox(height: 16),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          Expanded(
+            child: ListView(
+              controller: _scroll,
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+              children: [
                 _sectionLabel(theme, 'Regeln'),
                 _constraintList(theme, scheme),
                 _constraintActions(theme, scheme),

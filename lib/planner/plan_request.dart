@@ -209,11 +209,25 @@ PlanRequest buildPlanRequest({
     for (final b in toPlace)
       b.id!: [for (var i = 0; i < b.count; i++) '${b.id}#$i'],
   };
+  // Per-blueprint scope so a `block` spec's domain scope (class/teacher/fach)
+  // can be resolved to these units by the compiler.
+  final blueprintScopes = <String, BlueprintScope>{
+    for (final b in toPlace)
+      b.id!: (
+        klasseIds: {for (final m in b.members) m.klasseId},
+        teacherIds: {for (final m in b.members) m.teacherId},
+        fachIds: {
+          for (final m in b.members)
+            if (m.fachId != null) m.fachId!,
+        },
+      ),
+  };
   final compiled = compileConstraintSpecs(
     constraintSpecs,
     unitIdsByBlueprint: unitIdsByBlueprint,
     catalog: catalog,
     teacherObstacleDayCounts: teacherObstacleDayCounts(obstacles),
+    blueprintScopes: blueprintScopes,
   );
 
   final input = adapter.buildInput(

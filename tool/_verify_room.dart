@@ -22,24 +22,31 @@ const inputs = [
 
 Future<void> main(List<String> args) async {
   final baseUrl = args.isNotEmpty ? args[0] : 'http://localhost:11434/v1';
-  final model = args.length > 1 ? args[1] : 'qwen2.5:14b';
+  final model = args.length > 1 ? args[1] : 'qwen2.5:7b';
   final verbose = args.contains('-v');
   if (verbose) {
     Logger.root.level = Level.ALL;
     Logger.root.onRecord.listen((r) => print('    · ${r.message}'));
   }
-  final translator = ConstraintTranslator(OpenAiCompatibleProvider(
-    config: LlmConfig(
-        kind: LlmProviderKind.openAiCompatible, baseUrl: baseUrl, model: model),
-  ));
+  final translator = ConstraintTranslator(
+    OpenAiCompatibleProvider(
+      config: LlmConfig(
+        kind: LlmProviderKind.openAiCompatible,
+        baseUrl: baseUrl,
+        model: model,
+      ),
+    ),
+  );
   print('endpoint=$baseUrl model=$model\n');
   for (final text in inputs) {
     final sw = Stopwatch()..start();
     print('"$text"');
     try {
       final r = await translator.translate(nlText: text, catalog: catalog);
-      print('  [${sw.elapsedMilliseconds}ms] specs=${r.specs.length}: '
-          '${r.specs.map((s) => s.label(catalog)).join(' | ')}');
+      print(
+        '  [${sw.elapsedMilliseconds}ms] specs=${r.specs.length}: '
+        '${r.specs.map((s) => s.label(catalog)).join(' | ')}',
+      );
       if (r.unsupported.isNotEmpty) print('  unsupported=${r.unsupported}');
       if (r.unresolved.isNotEmpty) print('  unresolved=${r.unresolved}');
     } catch (e) {

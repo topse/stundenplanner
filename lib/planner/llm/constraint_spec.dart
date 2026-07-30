@@ -24,7 +24,9 @@ class EntityCatalog {
     this.classNames = const {},
     this.blueprintLabels = const {},
     this.roomNames = const {},
+    this.fachNames = const {},
     this.teacherKeys = const {},
+    this.fachKeys = const {},
     this.numDays,
     this.slotsPerDay,
   });
@@ -39,6 +41,11 @@ class EntityCatalog {
   /// real references; a name shared by two teachers is reported as *ambiguous*
   /// (→ ask the user), never silently picked. See §Automatic plan generation.
   final Map<String, List<String>> teacherKeys;
+
+  /// Fach id → extra resolution aliases (e.g. the short name) beyond the display
+  /// name in [fachNames]. Same role as [teacherKeys] for the `block` rule's
+  /// `fach` scope ("die Englisch-Stunden" / "Fachtheorie").
+  final Map<String, List<String>> fachKeys;
 
   /// Grid dimensions (from `ProjectSettings`), stated in the per-request user
   /// message so the model never invents a slot count, and range-checked by the
@@ -55,6 +62,11 @@ class EntityCatalog {
   /// rooms by the solver adapter, not named in rules until now).
   final Map<String, String> roomNames;
 
+  /// Fach id → display name, needed for the `block` rule's optional `fach`
+  /// scope (Fächer are otherwise invisible to the LLM layer). Empty when no
+  /// rule can reference a Fach.
+  final Map<String, String> fachNames;
+
   bool hasResource(String id) =>
       teacherNames.containsKey(id) || classNames.containsKey(id);
   String resourceName(String id) =>
@@ -68,6 +80,9 @@ class EntityCatalog {
 
   bool hasRoom(String id) => roomNames.containsKey(id);
   String roomName(String id) => roomNames[id] ?? id;
+
+  bool hasFach(String id) => fachNames.containsKey(id);
+  String fachName(String id) => fachNames[id] ?? id;
 
   /// Resolve a model-emitted entity reference to a real id. The prompt demands
   /// ids, but small local models regularly emit the display name instead
@@ -87,6 +102,9 @@ class EntityCatalog {
 
   String? resolveRoom(String value) =>
       hasRoom(value) ? value : _uniqueIdByName(value, [roomNames]);
+
+  String? resolveFach(String value) =>
+      hasFach(value) ? value : _uniqueIdByName(value, [fachNames]);
 
   static String? _uniqueIdByName(
       String value, List<Map<String, String>> nameMaps) {
@@ -165,6 +183,11 @@ class EntityCatalog {
 
   List<String> matchingRoomIds(String name) => _match(name, roomNames);
 
+  /// All fach ids whose display name or an alias (short name) matches [name]
+  /// (normalised). 0 = unknown, 1 = resolved, >1 = ambiguous (ask the user).
+  List<String> matchingFachIds(String name) =>
+      _match(name, fachNames, fachKeys);
+
   /// Teachers + classes (the `resource` domain of most rules).
   List<String> matchingResourceIds(String name) {
     final ids = <String>[...matchingTeacherIds(name)];
@@ -204,6 +227,7 @@ sealed class ConstraintSpec {
   static const maxGapsPerDay = 'maxGapsPerDay';
   static const doppelstunden = 'doppelstunden';
   static const minPerDay = 'minPerDay';
+  static const block = 'block';
   // Soft (preferences the solver minimises — §3.4):
   static const preferEarlySlots = 'preferEarlySlots';
   static const avoidDay = 'avoidDay';
@@ -228,6 +252,7 @@ sealed class ConstraintSpec {
     maxGapsPerDay,
     doppelstunden,
     minPerDay,
+    block,
     preferEarlySlots,
     avoidDay,
     spreadEvenly,
@@ -236,10 +261,11 @@ sealed class ConstraintSpec {
   /// Types that the planner may flip between **hard** and **soft** per rule (the
   /// sidebar Hart/Weich toggle). These are the *domain-filter* rules whose soft
   /// form ("penalise instead of forbid") is a sound, monotone objective. The
-  /// counting/structural rules (noGaps, startsAtFirstSlot, maxGapsPerDay,
-  /// consecutive, doppelstunden, minPerDay) are **hard-only** — a soft version would be
-  /// non-monotone and break the branch-and-bound lower bound. The naturally-soft
-  /// preferences (preferEarlySlots, avoidDay, spreadEvenly) are **soft-only**.
+  /// **placement-scoped** counting/structural rules (noGaps, startsAtFirstSlot,
+  /// maxGapsPerDay, minPerDay) are **hard-only** — their scope depends on where
+  /// lessons land, so no "completion" is detectable mid-search and a soft form
+  /// would be non-monotone. The naturally-soft preferences (preferEarlySlots,
+  /// avoidDay, spreadEvenly) are **soft-only**.
   static const softToggleableTypes = {
     forbidSlot,
     dayOff,
@@ -256,6 +282,12 @@ sealed class ConstraintSpec {
     // increase of a provable floor (monotone, telescopes to the exact
     // penalty) — see `SoftTeacherMinPerDay`.
     teacherMinPerDay,
+    // Block names a *fixed, known* unit set, so "completion" is detectable and
+    // the soft form (`SoftConsecutive`) charges its spread as one lump at the
+    // last member's placement — sound (unlike the placement-scoped rules
+    // above). Hard = `Consecutive`. (`consecutive`/`doppelstunden` stay
+    // hard-only only because they aren't chat-toggled, not for soundness.)
+    block,
   };
 
   /// The naturally-soft preferences — always a Wunsch, never a hard rule (the
@@ -753,6 +785,112 @@ class DoppelstundenSpec extends ConstraintSpec {
       : '${catalog.blueprintLabel(blueprintId!)}: in Doppelstunden (Dreierblock bei ungerader Anzahl)';
 }
 
+/// How a [BlockSpec]'s matched lessons are arranged into back-to-back runs.
+enum BlockMode {
+  /// All matched lessons of a class form one consecutive run ("hintereinander",
+  /// "zusammen", "am Stück", "aneinander anschließen").
+  all,
+
+  /// Exactly [BlockSpec.count] of them form one consecutive run; the rest stay
+  /// free ("4 direkt nacheinander").
+  count,
+
+  /// The matched lessons are partitioned into blocks of [BlockSpec.count] ("in
+  /// 4er-Blöcken"): each full block is consecutive; a trailing remainder of ≥2
+  /// forms its own block, a remainder of 1 stays free.
+  blocks,
+}
+
+/// Hard: a **scope** of lessons must be scheduled back-to-back (THEMENSPEICHER
+/// "Stunden als Block"). Generalises [DoppelstundenSpec] / [ConsecutiveSpec] to
+/// a domain-entity scope the chat can name ("die Stunden von Herrn Meier in der
+/// EBT müssen am Stück sein", "die Englisch-Stunden zusammen", "in 4er-Blöcken").
+///
+/// **Scope** — a blueprint's occurrences are in scope when **all** hold:
+/// * [classId] is null (every class) or the blueprint has a member in it;
+/// * every id in [teacherIds] is one of the blueprint's teachers (empty = any)
+///   — a set, so "Meier und Schulze gemeinsam" requires both;
+/// * [fachId] is null or the blueprint has a member with that Fach.
+///
+/// At least one of the three must be set (an empty scope is meaningless). The
+/// matched units are grouped **per class** and each group is arranged by [mode];
+/// the compiler binds each run into a `Consecutive` (hard) or `SoftConsecutive`
+/// (weich), so a rule without a class yields one independent run per class it
+/// matches. A class with no matching lesson contributes no run.
+///
+/// **Hart/Weich-toggleable, default Hart** (in [softToggleableTypes]). Unlike
+/// the placement-scoped counting rules, a block names a *fixed* unit set, so its
+/// soft form is a sound completion-lump penalty — see `SoftConsecutive`. The
+/// wording sets the initial value ("möglichst …" → weich), but the sidebar
+/// toggle always stays enabled so the planner can flip it afterwards.
+class BlockSpec extends ConstraintSpec {
+  const BlockSpec({
+    this.classId,
+    this.teacherIds = const {},
+    this.fachId,
+    required this.mode,
+    this.count,
+    this.soft = false,
+    this.weight = 1,
+  });
+
+  final String? classId;
+  final Set<String> teacherIds;
+  final String? fachId;
+  final BlockMode mode;
+
+  /// Run length ([BlockMode.count]) or block size ([BlockMode.blocks]); null and
+  /// ignored for [BlockMode.all].
+  final int? count;
+
+  @override
+  final bool soft;
+  final int weight;
+
+  @override
+  String get type => ConstraintSpec.block;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': type,
+        if (classId != null) 'class': classId,
+        if (teacherIds.isNotEmpty) 'teachers': (teacherIds.toList()..sort()),
+        if (fachId != null) 'fach': fachId,
+        'mode': mode.name,
+        if (count != null) 'count': count,
+        if (soft) 'soft': true,
+        if (soft) 'weight': weight,
+      };
+
+  @override
+  String label(EntityCatalog catalog) {
+    // What the run consists of (teacher(s) and/or Fach). When the scope names
+    // neither, the rule covers *every* lesson of the class — spell that out so
+    // "EBT: am Stück" can't be mistaken for a narrower rule.
+    final who = <String>[
+      if (teacherIds.isNotEmpty)
+        (teacherIds.toList()..sort()).map(catalog.resourceName).join('+'),
+      if (fachId != null) catalog.fachName(fachId!),
+    ].join(' · ');
+    final String scope;
+    if (classId != null) {
+      scope = who.isEmpty
+          ? '${catalog.className(classId!)} (alle Stunden)'
+          : '${catalog.className(classId!)} · $who';
+    } else {
+      scope = who; // no class → matches per class it applies to
+    }
+    final wish = soft ? 'möglichst ' : '';
+    final what = switch (mode) {
+      BlockMode.all =>
+        soft ? 'möglichst am Stück' : 'am Stück (direkt hintereinander)',
+      BlockMode.count => '$wish$count Stunden am Stück',
+      BlockMode.blocks => '${wish}in ${count}er-Blöcken',
+    };
+    return '$scope: $what';
+  }
+}
+
 /// "Lehrkräfte haben an jedem Einsatztag mindestens [min] Stunden" — on every
 /// day a teacher teaches at all, they teach at least [min] Stunden (no
 /// single-hour trips to school). Day totals include the teacher's lessons in
@@ -853,6 +991,15 @@ class FixedStundenSpec extends ConstraintSpec {
 /// malformed payload. Entity ids are **not** validated here — a dangling id
 /// (e.g. a since-deleted teacher) is caught at run time against the live
 /// catalog, not at load, so a stored rule survives an unrelated edit.
+/// Decode a [BlockMode] from its `.name` (the JSON shape), or null for an
+/// unknown value.
+BlockMode? _blockModeFromJson(Object? v) => switch (v) {
+      'all' => BlockMode.all,
+      'count' => BlockMode.count,
+      'blocks' => BlockMode.blocks,
+      _ => null,
+    };
+
 ConstraintSpec? constraintSpecFromJson(Map<String, dynamic> map) {
   String? str(Object? v) => (v is String && v.isNotEmpty) ? v : null;
   int? integer(Object? v) => v is int ? v : null;
@@ -929,6 +1076,27 @@ ConstraintSpec? constraintSpecFromJson(Map<String, dynamic> map) {
       final m = integer(map['min']);
       if (m == null || m < 1) return null;
       return MinPerDaySpec(classId: str(map['class']), min: m);
+    case ConstraintSpec.block:
+      final mode = _blockModeFromJson(map['mode']);
+      if (mode == null) return null;
+      final c = integer(map['count']);
+      if ((mode == BlockMode.count || mode == BlockMode.blocks) &&
+          (c == null || c < 2)) {
+        return null;
+      }
+      final teachers = strs(map['teachers']);
+      final cls = str(map['class']);
+      final fach = str(map['fach']);
+      if (cls == null && teachers.isEmpty && fach == null) return null;
+      return BlockSpec(
+        classId: cls,
+        teacherIds: teachers,
+        fachId: fach,
+        mode: mode,
+        count: mode == BlockMode.all ? null : c,
+        soft: soft,
+        weight: weight,
+      );
     case ConstraintSpec.preferEarlySlots:
       return PreferEarlySlotsSpec(
           classId: str(map['class']),

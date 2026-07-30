@@ -87,6 +87,7 @@ ConstraintParseResult parseConstraintSpecs(
   String? classOf(Object? v) => entity(v, catalog.resolveClass);
   String? blueprintOf(Object? v) => entity(v, catalog.resolveBlueprint);
   String? roomOf(Object? v) => entity(v, catalog.resolveRoom);
+  String? fachOf(Object? v) => entity(v, catalog.resolveFach);
 
   // Day/slot coordinates are checked against the grid the catalog carries
   // (no-ops when the dims are unknown) — a rule naming slot 12 on a 10-slot
@@ -313,6 +314,60 @@ ConstraintParseResult parseConstraintSpecs(
         } else {
           specs.add(MinPerDaySpec(classId: klasse, min: min));
         }
+
+      case ConstraintSpec.block:
+        final mode = switch (map['mode']) {
+          'all' => BlockMode.all,
+          'count' => BlockMode.count,
+          'blocks' => BlockMode.blocks,
+          _ => null,
+        };
+        final count = _int(map['count']);
+        // count/blocks need a run length ≥ 2; a size-1 "block" is meaningless.
+        if (mode == null ||
+            ((mode == BlockMode.count || mode == BlockMode.blocks) &&
+                (count == null || count < 2))) {
+          unsupported.add('Ungültiges $type: $map');
+          break;
+        }
+        final klasse = classOf(map['class']);
+        final fach = fachOf(map['fach']);
+        final teacherRaw = _strs(map['teachers']);
+        final teachers = <String>{};
+        for (final t in teacherRaw) {
+          final id = entity(t, catalog.resolveResource) ?? t;
+          if (catalog.hasResource(id)) {
+            teachers.add(id);
+          } else {
+            unresolved.add('Unbekannte Lehrkraft: $id');
+          }
+        }
+        // Need at least one resolvable scope dimension. When the model named a
+        // scope but nothing resolved, the unresolved list already carries it;
+        // only a genuinely empty scope is "unsupported".
+        if (klasse == null && teachers.isEmpty && fach == null) {
+          if (teacherRaw.isEmpty && map['class'] == null && map['fach'] == null) {
+            unsupported.add('Ungültiges $type (kein Bezug): $map');
+          }
+          break;
+        }
+        if (klasse != null && !catalog.hasClass(klasse)) {
+          unresolved.add('Unbekannte Klasse: $klasse');
+          break;
+        }
+        if (fach != null && !catalog.hasFach(fach)) {
+          unresolved.add('Unbekanntes Fach: $fach');
+          break;
+        }
+        specs.add(BlockSpec(
+          classId: klasse,
+          teacherIds: teachers,
+          fachId: fach,
+          mode: mode,
+          count: mode == BlockMode.all ? null : count,
+          soft: soft,
+          weight: weight,
+        ));
 
       case ConstraintSpec.maxGapsPerDay:
         // `resource` absent → every teacher (the school-wide form).

@@ -177,6 +177,8 @@ class ConstraintTranslator {
           'count', false),
       _Shape.target => (targetExtractionSystemPrompt,
           targetExtractionJsonSchema(), 'target', false),
+      _Shape.block => (blockExtractionSystemPrompt,
+          blockExtractionJsonSchema(), 'block', false),
     };
     final result = await provider.complete(LlmRequest(
       system: system,
@@ -204,6 +206,7 @@ class ConstraintTranslator {
     List<AmbiguousName> ambiguous,
   ) {
     for (final u in _stringList(p['unbekannt'])) {
+      if (u.trim().isEmpty) continue; // ignore a stray empty entry
       unsupported.add('Zeitangabe nicht interpretierbar: "$u"');
     }
     final target = (p['target'] as String? ?? '').trim();
@@ -390,6 +393,60 @@ class ConstraintTranslator {
             unresolved.add(target);
           }
         }
+      case ConstraintSpec.block:
+        final modeStr = p['mode'];
+        if (modeStr is! String) {
+          unsupported.add('block: keine Anordnung erkannt');
+          return;
+        }
+
+        // Resolve a single named entity via [matcher]; records ambiguity /
+        // unknown (setting [ok] false) so nothing is ever guessed.
+        var ok = true;
+        void resolveOne(String raw, List<String> Function(String) matcher,
+            void Function(String) assign) {
+          final name = raw.trim();
+          if (name.isEmpty || catalog.isGenericAll(name)) return;
+          final ids = matcher(name);
+          if (ids.length == 1) {
+            assign(ids.first);
+          } else if (ids.length > 1) {
+            ambiguous.add(AmbiguousName(name: name, candidateIds: ids));
+            ok = false;
+          } else {
+            unresolved.add(name);
+            ok = false;
+          }
+        }
+
+        String? classId;
+        resolveOne(p['class'] as String? ?? '', catalog.matchingClassIds,
+            (id) => classId = id);
+        String? fachId;
+        resolveOne(p['fach'] as String? ?? '', catalog.matchingFachIds,
+            (id) => fachId = id);
+        final teacherIds = <String>[];
+        for (final t in _stringList(p['teachers'])) {
+          resolveOne(t, catalog.matchingTeacherIds, teacherIds.add);
+        }
+        if (!ok) return; // ambiguous/unknown already recorded
+
+        if (classId == null && teacherIds.isEmpty && fachId == null) {
+          unsupported.add('block: kein Bezug (Klasse/Lehrkraft/Fach) erkannt');
+          return;
+        }
+        final count = p['count'];
+        raw.add({
+          'type': ConstraintSpec.block,
+          'class': ?classId,
+          if (teacherIds.isNotEmpty) 'teachers': teacherIds,
+          'fach': ?fachId,
+          'mode': modeStr,
+          if (count is int) 'count': count,
+          // Wish wording ("möglichst am Stück") → weich; the sidebar toggle can
+          // still flip it afterwards (block ∈ softToggleableTypes).
+          if (soft) 'soft': true,
+        });
       default:
         unsupported.add('nicht unterstützter Typ: $type');
     }
@@ -528,7 +585,7 @@ List<({int day, List<int> stunden})> _entries(Object? v) {
 /// The extractor "shape" a constraint type is routed to (Stage 2). Types sharing
 /// a shape (forbidSlot/roomAvailability → slot; dayOff/onlyDays/avoidDay → day)
 /// reuse one focused extractor prompt+schema.
-enum _Shape { slot, day, latest, count, target }
+enum _Shape { slot, day, latest, count, target, block }
 
 const _typeShape = <String, _Shape>{
   ConstraintSpec.forbidSlot: _Shape.slot,
@@ -544,6 +601,7 @@ const _typeShape = <String, _Shape>{
   ConstraintSpec.startsAtFirstSlot: _Shape.target,
   ConstraintSpec.preferEarlySlots: _Shape.target,
   ConstraintSpec.spreadEvenly: _Shape.target,
+  ConstraintSpec.block: _Shape.block,
 };
 
 /// Time-slang we deterministically refuse in slot/latest rules regardless of the

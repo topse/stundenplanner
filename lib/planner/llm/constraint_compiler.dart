@@ -11,6 +11,16 @@ typedef CompiledConstraints = ({
   List<SoftConstraint> soft,
 });
 
+/// Per-blueprint scope metadata the compiler needs to resolve a [BlockSpec]'s
+/// domain scope (class / teacher(s) / fach) to concrete unit ids. Built by the
+/// request builder from the blueprints being placed; blueprint-free call sites
+/// (the label mapper) pass `const {}` and special-case [BlockSpec] instead.
+typedef BlueprintScope = ({
+  Set<String> klasseIds,
+  Set<String> teacherIds,
+  Set<String> fachIds,
+});
+
 /// Compile validated [ConstraintSpec]s into solver constraints
 /// (CLAUDE.md §"Automatic plan generation" / §3.4). The split exists because specs
 /// reference *domain entities* while solver constraints reference *placement
@@ -35,6 +45,7 @@ CompiledConstraints compileConstraintSpecs(
   required Map<String, List<String>> unitIdsByBlueprint,
   required EntityCatalog catalog,
   Map<String, Map<int, int>> teacherObstacleDayCounts = const {},
+  Map<String, BlueprintScope> blueprintScopes = const {},
 }) {
   final hard = <PlanConstraint>[];
   final soft = <SoftConstraint>[];
@@ -236,6 +247,22 @@ CompiledConstraints compileConstraintSpecs(
             label: spec.label(catalog),
           ));
         }
+      case BlockSpec():
+        // Resolve the domain scope to per-class unit runs. Hard → Consecutive
+        // (the infeasibility relax dialog can name+disable it by label via
+        // constraintSpecsByLabel); weich → SoftConsecutive (a spread penalty —
+        // never infeasible, so it never enters that dialog).
+        for (final run in _blockRuns(spec, unitIdsByBlueprint, blueprintScopes)) {
+          if (spec.soft) {
+            soft.add(SoftConsecutive(
+              unitIds: run,
+              weight: spec.weight,
+              label: spec.label(catalog),
+            ));
+          } else {
+            hard.add(Consecutive(unitIds: run, label: spec.label(catalog)));
+          }
+        }
       case FixedStundenSpec():
         // Compiled by the request builders, not here: the rule binds to the
         // wall's current fixed placements (PinSlot / KeepAtSlot per fixed
@@ -267,6 +294,65 @@ String _roomAvailabilityLabel(
     return '$abbrev ${slots.map((s) => '${s + 1}.').join('/')}';
   }).join(', ');
   return 'Raum ${catalog.roomName(roomId)}: ${soft ? 'möglichst ' : ''}nur $parts';
+}
+
+/// Resolve a [BlockSpec]'s domain scope to unit-id runs. A blueprint matches
+/// when the class (or every class if [BlockSpec.classId] is null), all of
+/// [BlockSpec.teacherIds], and the fach (if set) are present in its scope. The
+/// matched units are grouped **per class** (so a rule without a class yields one
+/// independent run per matched class), then arranged by [BlockSpec.mode]. Only
+/// runs of ≥2 units are returned (a shorter run is no constraint).
+List<List<String>> _blockRuns(
+  BlockSpec spec,
+  Map<String, List<String>> unitIdsByBlueprint,
+  Map<String, BlueprintScope> blueprintScopes,
+) {
+  // class-key → unit ids, in deterministic (blueprint-id, occurrence) order.
+  final byClass = <String, List<String>>{};
+  for (final bpId in blueprintScopes.keys.toList()..sort()) {
+    final scope = blueprintScopes[bpId]!;
+    if (spec.classId != null && !scope.klasseIds.contains(spec.classId)) {
+      continue;
+    }
+    if (!spec.teacherIds.every(scope.teacherIds.contains)) continue;
+    if (spec.fachId != null && !scope.fachIds.contains(spec.fachId)) continue;
+    final units = unitIdsByBlueprint[bpId];
+    if (units == null || units.isEmpty) continue;
+    final key = (scope.klasseIds.toList()..sort()).join('|');
+    (byClass[key] ??= []).addAll(units);
+  }
+
+  final runs = <List<String>>[];
+  for (final key in byClass.keys.toList()..sort()) {
+    final group = byClass[key]!;
+    switch (spec.mode) {
+      case BlockMode.all:
+        if (group.length >= 2) runs.add(group);
+      case BlockMode.count:
+        final n = spec.count ?? 0;
+        // Too few units to make N consecutive → drop (like ConsecutiveSpec).
+        if (n >= 2 && group.length >= n) runs.add(group.take(n).toList());
+      case BlockMode.blocks:
+        runs.addAll(_consecutiveBlocks(group, spec.count ?? 0));
+    }
+  }
+  return runs;
+}
+
+/// Partition [ids] into back-to-back blocks of [size]: full blocks of [size],
+/// then a trailing remainder of ≥2 as its own smaller block (a remainder of 1
+/// stays free). Sizes < 2 yield nothing. Distinct from [_doppelstundenBlocks],
+/// which uses the front-loaded Dreierblock convention specific to Doppelstunden.
+List<List<String>> _consecutiveBlocks(List<String> ids, int size) {
+  if (size < 2) return const [];
+  final blocks = <List<String>>[];
+  var i = 0;
+  while (i + size <= ids.length) {
+    blocks.add(ids.sublist(i, i + size));
+    i += size;
+  }
+  if (ids.length - i >= 2) blocks.add(ids.sublist(i));
+  return blocks;
 }
 
 /// Partition a blueprint's [ids] into back-to-back blocks: all pairs of 2, with

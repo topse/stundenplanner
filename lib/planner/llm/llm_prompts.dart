@@ -185,10 +185,13 @@ Typen (genau einer je Regel):
 - preferEarlySlots: möglichst früh.
 - avoidDay: möglichst nicht an einem Tag.
 - spreadEvenly: möglichst gleichmäßig verteilen.
-- doppelstunden: Unterricht in Doppelstunden / 90-Minuten-Blöcken.
+- doppelstunden: Unterricht in DOPPELstunden (je 2 Stunden zusammen, 90 Minuten). NUR das Wort "Doppelstunde" oder die Zahl 2.
+- block: zusammengehörende Stunden sollen zeitlich zusammenhängen — "am Stück", "direkt hintereinander", "hintereinander folgen", "zusammen", "aneinander anschließen", "N nacheinander", "in Ner-Blöcken" (z. B. "4er-Blöcke", "6 am Stück"). Betrifft die Stunden EINER Klasse/Lehrkraft/eines Faches (oder Kombination).
 
 Regeln:
 - "nur <Tage>" ist IMMER onlyDays, NIEMALS forbidSlot/dayOff.
+- Jede Angabe mit einer Zahl außer 2 — "4er-Blöcke", "in 4er Blöcken", "6 am Stück", "4 nacheinander" — ist block, NIEMALS doppelstunden. doppelstunden gilt AUSSCHLIESSLICH für Doppelstunden (2 Stunden).
+- ACHTUNG: "im N. Block" / "3. Block" ist eine ZEITANGABE (ein benanntes Zeitfenster am Tag), KEINE block-Regel — das gehört zu forbidSlot/roomAvailability. block meint NUR "Stunden am Stück/hintereinander".
 - Ganztägig ohne Stundenangabe = dayOff; mit konkreten Stunden = forbidSlot.
 - Eine Ausnahme ("… außer der EBT", "mit Ausnahme von X") gehört zur GLEICHEN Regel — NICHT als eigene Regel abspalten. "Alle Klassen beginnen in der 1. Stunde, außer der EBT" ist EINE startsAtFirstSlot-Regel.
 - Mehrere Regeln → mehrere Einträge.
@@ -198,6 +201,8 @@ Regeln:
 
 Beispiel: "Herr Müller nur mittwochs und die Sporthalle möglichst nicht freitags"
 → { "rules": [ {"type":"onlyDays","text":"Herr Müller nur mittwochs","soft":false}, {"type":"avoidDay","text":"die Sporthalle möglichst nicht freitags","soft":true} ] }
+Beispiel: "Die Stunden von BAU in der EBT möglichst am Stück"
+→ { "rules": [ {"type":"block","text":"Die Stunden von BAU in der EBT möglichst am Stück","soft":true} ] }
 
 Antworte ausschließlich strukturiert.''';
 
@@ -219,6 +224,7 @@ const _routerTypes = [
   ConstraintSpec.avoidDay,
   ConstraintSpec.spreadEvenly,
   ConstraintSpec.doppelstunden,
+  ConstraintSpec.block,
   'unbekannt',
 ];
 
@@ -284,6 +290,48 @@ Du liest EINE Regel, die eine Klasse oder Lehrkraft betrifft (oder alle), ohne Z
 Gib aus:
 - "target" = Name der Klasse/Lehrkraft, WÖRTLICH. Bei "alle", "jede", "Schüler", "Klassen" (allgemein) → target LEER lassen.
 - "except" = Namen der ausgenommenen Klassen, WÖRTLICH, wenn die Regel eine Ausnahme nennt ("alle außer der EBT", "mit Ausnahme von X"). Sonst leere Liste.''';
+
+/// Stage 2, BLOCK shape — block. Extracts the scope (class / teachers / fach)
+/// and the arrangement (mode + count). Emits NAMES only; ids are resolved
+/// deterministically in code (see [ConstraintTranslator]).
+const blockExtractionSystemPrompt = '''
+Du liest EINE Regel, die verlangt, dass zusammengehörende Unterrichtsstunden zeitlich zusammenhängend liegen (am Stück / direkt hintereinander / in Blöcken).
+Erfasse ALLE genannten Bezüge und lasse NICHTS weg. Ordne jeden Bezug nach seiner ROLLE im Satz zu — NICHT nach Länge des Namens:
+- "class": die KLASSE — meist nach "in der/die", "Klasse", "der …" (z. B. "in der EBT" → "EBT"). Auch wenn zusätzlich eine Lehrkraft oder ein Fach genannt ist, schreibe die Klasse mit. Ist KEINE Klasse genannt → "" (leer). Setze dort NIEMALS ein Fach oder eine Lehrkraft ein — erfinde keine Klasse.
+- "teachers": die LEHRKRÄFTE, die den Unterricht GEBEN — erkennbar an "von X", "die X geben/gibt/unterrichtet", "bei X", "Herr/Frau/Kollege X" (z. B. "von SC und ST" → ["SC","ST"]). Namen/Kürzel wörtlich abschreiben. Keine → leere Liste.
+- "fach": das UNTERRICHTSFACH — erkennbar an "die X-Stunden", "im Fach X", oder als bekanntes Fach (Englisch, Mathe, Fachtheorie, Sport …). Kein Fach → LEER lassen.
+- "mode": "all" = ALLE betroffenen Stunden am Stück/hintereinander/zusammen (ohne Zahl). "count" = eine BESTIMMTE ANZAHL nacheinander ("4 direkt nacheinander"). "blocks" = gleich große Blöcke ("in 4er-Blöcken").
+- "count": die genannte Zahl bei "count"/"blocks". Bei "all" weglassen.
+RATE NICHTS.
+
+Beispiele:
+- "Die Stunden von SC und ST in der EBT hintereinander" → { "class":"EBT", "teachers":["SC","ST"], "fach":"", "mode":"all" }
+- "Von den Stunden von BAU in der EBT müssen 4 direkt nacheinander sein" → { "class":"EBT", "teachers":["BAU"], "fach":"", "mode":"count", "count":4 }
+- "Die Stunden von BAU in der EBT in 4er-Blöcken" → { "class":"EBT", "teachers":["BAU"], "fach":"", "mode":"blocks", "count":4 }
+- "Die Englisch-Stunden in der EBT zusammen" → { "class":"EBT", "teachers":[], "fach":"Englisch", "mode":"all" }
+- "Die Fachtheorie-Stunden von BAU hintereinander" → { "class":"", "teachers":["BAU"], "fach":"Fachtheorie", "mode":"all" }''';
+
+Map<String, dynamic> blockExtractionJsonSchema() => {
+  'type': 'object',
+  'additionalProperties': false,
+  'properties': {
+    'class': {'type': 'string'},
+    'teachers': {
+      'type': 'array',
+      'items': {'type': 'string'},
+    },
+    'fach': {'type': 'string'},
+    'mode': {
+      'type': 'string',
+      'enum': ['all', 'count', 'blocks'],
+    },
+    'count': {'type': 'integer', 'minimum': 2},
+  },
+  // class/teachers/fach are required so the model can't tunnel-vision on the
+  // mode and drop the scope (it emits ""/[] when a field is absent) — the
+  // decisive fix for the count/blocks phrasings. count stays optional (all mode).
+  'required': ['class', 'teachers', 'fach', 'mode'],
+};
 
 Map<String, dynamic> _unbekanntProp() => {
   'type': 'array',

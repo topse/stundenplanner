@@ -1,3 +1,6 @@
+# 2.4.0
+- add new constraint for "Stunden direkt hintereinander platzieren"
+
 # v2.2.2
 - publish to github and add license link to readme
 - remove bit operations as they dont work as expected on platform web

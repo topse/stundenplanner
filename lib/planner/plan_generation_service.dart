@@ -424,7 +424,32 @@ SolverInput _withConstraints(SolverInput input, List<PlanConstraint> cs) =>
         (o, r) => o.klasseId == r,
         catalog.className,
       ) ??
-      teacherMinPerDayInfeasibility(input, catalog);
+      teacherMinPerDayInfeasibility(input, catalog) ??
+      consecutiveInfeasibility(input);
+}
+
+/// Preflight for **consecutive-run** rules (`block` / Doppelstunden /
+/// `consecutive`, THEMENSPEICHER "Stunden als Block — Preflight, ob der
+/// Constraint eingehalten werden kann"): a run of N lessons must occupy N
+/// contiguous slots on a single day, so a run longer than [SolverInput.numSlots]
+/// can never fit and the solve is provably infeasible *before* any search. A
+/// pure length check — sound and instant. Names the offending rule's label so
+/// the relax dialog can disable it. Runs inside [capacityInfeasibility].
+({String reason, List<String> ruleLabels})? consecutiveInfeasibility(
+  SolverInput input,
+) {
+  for (final c in input.constraints.whereType<Consecutive>()) {
+    if (c.unitIds.length > input.numSlots) {
+      return (
+        reason:
+            'Kein gültiger Plan möglich: Die Regel „${c.label}" verlangt '
+            '${c.unitIds.length} Stunden direkt am Stück, aber ein Tag hat nur '
+            '${input.numSlots} Stunden — ein so langer Block passt in keinen Tag.',
+        ruleLabels: [c.label],
+      );
+    }
+  }
+  return null;
 }
 
 /// Preflight for the **hard** `teacherMinPerDay` rule (THEMENSPEICHER "check
@@ -563,6 +588,17 @@ Map<String, List<ConstraintSpec>> constraintSpecsByLabel(
       // Compiled by the request builders, not the compiler — its hard form
       // emits one PinSlot per locked lesson, all carrying the spec's constant
       // label, so mapping the label directly joins them back to this spec.
+      if (!spec.soft) {
+        final list = out.putIfAbsent(spec.label(catalog), () => []);
+        if (!list.contains(spec)) list.add(spec);
+      }
+      continue;
+    }
+    if (spec is BlockSpec) {
+      // Hard block only: it needs blueprint scopes (unavailable here) to
+      // compile, but every Consecutive it emits carries the spec's catalog-only
+      // label, so map it directly. A soft block emits a penalty, never a hard
+      // constraint, so it can't be an infeasibility culprit and is skipped.
       if (!spec.soft) {
         final list = out.putIfAbsent(spec.label(catalog), () => []);
         if (!list.contains(spec)) list.add(spec);
@@ -1006,6 +1042,8 @@ class PlanGenerationService {
       teacherKeys: _teacherKeys(),
       blueprintLabels: blueprintLabels,
       roomNames: _roomNames(),
+      fachNames: _fachNames(),
+      fachKeys: _fachKeys(),
       numDays: grid.numDays,
       slotsPerDay: grid.slotsPerDay,
     );
@@ -1016,6 +1054,23 @@ class PlanGenerationService {
   Map<String, String> _roomNames() => {
     for (final r in wall.allRaeume)
       if (r.id != null) r.id!: r.name,
+  };
+
+  /// Every fach id → name, for the `block` rule's optional `fach` scope ("die
+  /// Englisch-Stunden", "Fachtheorie").
+  Map<String, String> _fachNames() => {
+    for (final f in wall.fachListListenable.value)
+      if (f.id != null) f.id!: f.name,
+  };
+
+  /// Fach id → the short name as an extra resolution alias (when it differs from
+  /// the display name), mirroring [_teacherKeys].
+  Map<String, List<String>> _fachKeys() => {
+    for (final f in wall.fachListListenable.value)
+      if (f.id != null &&
+          f.shortName.trim().isNotEmpty &&
+          f.shortName != f.name)
+        f.id!: [f.shortName],
   };
 
   /// Teacher id → the **extra** name keys a rule might use besides the shortName
@@ -1540,6 +1595,8 @@ class PlanGenerationService {
             }
           : const {},
       roomNames: _roomNames(),
+      fachNames: _fachNames(),
+      fachKeys: _fachKeys(),
       numDays: grid.numDays,
       slotsPerDay: grid.slotsPerDay,
     );

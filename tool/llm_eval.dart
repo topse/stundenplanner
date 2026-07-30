@@ -35,6 +35,7 @@ const catalog = EntityCatalog(
   teacherNames: {'t-bau': 'BAU', 't-kl': 'KL', 't-ho': 'HO', 't-sco': 'SCO'},
   classNames: {'k-eit': 'EIT', 'k-ebt': 'EBT'},
   roomNames: {'r-sport': 'Sporthalle', 'r-c103': 'C103'},
+  fachNames: {'f-eng': 'Englisch', 'f-ft': 'Fachtheorie'},
   blueprintLabels: {'bp-1': 'EIT · BAU'},
   numDays: 5,
   slotsPerDay: 10,
@@ -287,6 +288,80 @@ const ruleCases = [
     'Herr Wagner kann nur montags unterrichten',
     [],
     expectUnresolved: true,
+  ),
+  // "Stunden als Block" — the six THEMENSPEICHER formulations.
+  RuleCase(
+    'block-lehrer-am-stueck',
+    'Die Stunden von BAU in der EBT müssen direkt hintereinander sein',
+    [
+      [BlockSpec(classId: 'k-ebt', teacherIds: {'t-bau'}, mode: BlockMode.all)],
+    ],
+  ),
+  RuleCase(
+    'block-anzahl',
+    'Von den Stunden von BAU in der EBT müssen 4 direkt nacheinander sein',
+    [
+      [
+        BlockSpec(
+            classId: 'k-ebt',
+            teacherIds: {'t-bau'},
+            mode: BlockMode.count,
+            count: 4),
+      ],
+    ],
+  ),
+  RuleCase(
+    'block-bloecke',
+    'Die Stunden von BAU in der EBT müssen in 4er Blöcken stattfinden',
+    [
+      [
+        BlockSpec(
+            classId: 'k-ebt',
+            teacherIds: {'t-bau'},
+            mode: BlockMode.blocks,
+            count: 4),
+      ],
+    ],
+  ),
+  RuleCase(
+    'block-fach',
+    'Die Englisch Stunden in der EBT müssen zusammen stattfinden',
+    [
+      [BlockSpec(classId: 'k-ebt', fachId: 'f-eng', mode: BlockMode.all)],
+    ],
+  ),
+  RuleCase(
+    'block-zwei-lehrer',
+    'Die Stunden in der EBT, die BAU und KL gemeinsam geben, müssen direkt aneinander anschließen',
+    [
+      [
+        BlockSpec(
+            classId: 'k-ebt',
+            teacherIds: {'t-bau', 't-kl'},
+            mode: BlockMode.all),
+      ],
+    ],
+  ),
+  RuleCase(
+    'block-fach-ohne-klasse',
+    'Die Fachtheoriestunden von BAU müssen direkt hintereinander folgen',
+    [
+      [BlockSpec(teacherIds: {'t-bau'}, fachId: 'f-ft', mode: BlockMode.all)],
+    ],
+  ),
+  // "möglichst" → the wish form (weich); the sidebar can still flip it to hart.
+  RuleCase(
+    'block-weich',
+    'Die Stunden von BAU in der EBT möglichst am Stück',
+    [
+      [
+        BlockSpec(
+            classId: 'k-ebt',
+            teacherIds: {'t-bau'},
+            mode: BlockMode.all,
+            soft: true),
+      ],
+    ],
   ),
 ];
 
