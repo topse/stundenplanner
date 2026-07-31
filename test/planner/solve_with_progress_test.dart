@@ -47,8 +47,8 @@ void main() {
     expect(result.feasible, isFalse);
   });
 
-  test('nativePortfolioWidth is at least 1', () {
-    expect(nativePortfolioWidth(), greaterThanOrEqualTo(1));
+  test('solverPortfolioWidth is at least 1', () {
+    expect(solverPortfolioWidth(), greaterThanOrEqualTo(1));
   });
 
   test('progress heartbeats are aggregated and monotone across workers',

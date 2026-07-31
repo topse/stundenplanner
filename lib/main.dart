@@ -32,6 +32,27 @@ import 'wall/app_events.dart';
 
 final _appLog = Logger('Stundenplanner');
 
+/// Web log sink. `dart:developer.log` reaches the browser console **only** in a
+/// debug (DDC) build — a `flutter build web` release build drops it silently,
+/// which left a deployed instance with no log at all: no `Planner.Solve`
+/// heartbeats, and no `Backend: worker:… , N Worker` line saying whether the
+/// solver runs its parallel Web Workers or the single-threaded fallback. That
+/// line is exactly what a support case about a deployed wall needs, and the
+/// browser console is the only diagnostic channel there.
+///
+/// `print` compiles to `console.log` in **both** build modes, so it is the sink
+/// that survives deployment. It carries no structured fields, so level, logger
+/// name and any error/stack are formatted into the message here.
+void _printLogRecord(LogRecord r) {
+  final buffer = StringBuffer(
+    '[${r.level.name}] ${r.loggerName}: ${r.message}',
+  );
+  if (r.error != null) buffer.write('\n  error: ${r.error}');
+  if (r.stackTrace != null) buffer.write('\n${r.stackTrace}');
+  // ignore: avoid_print — the deliberate release-visible web sink (see above).
+  print(buffer);
+}
+
 /// Test switch — when `true`, skip the offline-first local mirror and talk
 /// directly to CouchDB over HTTP. Useful for isolating offline-first behavior
 /// from real network/perf issues. All consumer code reads the base
@@ -45,20 +66,25 @@ void main() async {
   DartCouchDb.ensureInitialized();
   initializeMappers();
 
-  // Route every logger record through dart:developer so it surfaces in
-  // DevTools AND the debug console, preserving level + timestamp.
+  // One sink for every logger in the app, per platform: native goes through
+  // dart:developer (DevTools + debug console, structured fields preserved),
+  // web through print — see [_printLogRecord] for why the two differ.
   Logger.root.level = Level.FINE;
   Logger.root.onRecord.listen((r) {
     // ignore dart_couch logs
     if (r.loggerName.startsWith("dart_couch")) return;
-    developer.log(
-      r.message,
-      name: r.loggerName,
-      level: r.level.value,
-      time: r.time,
-      error: r.error,
-      stackTrace: r.stackTrace,
-    );
+    if (kIsWeb) {
+      _printLogRecord(r);
+    } else {
+      developer.log(
+        r.message,
+        name: r.loggerName,
+        level: r.level.value,
+        time: r.time,
+        error: r.error,
+        stackTrace: r.stackTrace,
+      );
+    }
   });
 
   _appLog.info('main: boot');

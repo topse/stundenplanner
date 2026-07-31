@@ -49,19 +49,95 @@ class SanityViolation extends Error {
   String toString() => 'SanityViolation: $message';
 }
 
-/// Verifies stundenplanner-wide invariants directly against the database.
+/// Everything [SanityChecker] validates, captured at one instant.
 ///
-/// Each invariant lives in its own private check method. [runAll] queries
-/// the DB once and feeds every check from the snapshot. The first violation
-/// throws a [SanityViolation]; the remaining checks do not run.
+/// The checker used to load each of these with its own view query, so a
+/// single `runAll` compared stunden read at T₁ against klassen read at T₂ —
+/// under replication the two can disagree, and the checker blamed the data
+/// for the torn read. A snapshot is instead built synchronously from the
+/// caller's already-consistent state (`TimetableDataModel`'s in-memory
+/// indices), which is also what the wall renders.
+class SanitySnapshot {
+  const SanitySnapshot({
+    required this.stunden,
+    required this.klasseIds,
+    required this.lehrerIds,
+    required this.fachIds,
+    required this.attributeIds,
+    required this.attributeCategoryIds,
+    required this.attributes,
+    required this.settings,
+  });
+
+  /// Read the snapshot from the database. For callers validating the on-disk
+  /// doc set at a moment they know is quiescent — a finished test, a restore,
+  /// a boot. **Not** for the live changes feed: these are separate view
+  /// queries, so a snapshot taken while replication is running can tear
+  /// across them. `TimetableDataModel` builds its snapshot from memory.
+  static Future<SanitySnapshot> fromDb(DartCouchDb db) async {
+    Future<Set<String>> ids(String view) async {
+      final result = await db.query(view);
+      if (result == null) return const {};
+      return {
+        for (final row in result.rows)
+          if (row.id != null) row.id!,
+      };
+    }
+
+    Future<List<T>> docs<T>(String view) async {
+      final result = await db.query(view, includeDocs: true);
+      if (result == null) return const [];
+      return [
+        for (final row in result.rows)
+          if (row.doc is T) row.doc as T,
+      ];
+    }
+
+    final settings = await db.get(ProjectSettings.singletonId);
+    return SanitySnapshot(
+      stunden: await docs<Stunde>('stundenplanner/stundenByKlasse'),
+      klasseIds: await ids('stundenplanner/klassenByName'),
+      lehrerIds: await ids('stundenplanner/lehrer'),
+      fachIds: await ids('stundenplanner/faecher'),
+      attributeIds: await ids('stundenplanner/attributesByCategory'),
+      attributeCategoryIds: await ids(
+        'stundenplanner/attributeCategoriesByOrder',
+      ),
+      attributes: await docs<Attribute>('stundenplanner/attributesByCategory'),
+      settings: settings is ProjectSettings ? settings : null,
+    );
+  }
+
+  final List<Stunde> stunden;
+  final Set<String> klasseIds;
+  final Set<String> lehrerIds;
+  final Set<String> fachIds;
+  final Set<String> attributeIds;
+  final Set<String> attributeCategoryIds;
+  final List<Attribute> attributes;
+  final ProjectSettings? settings;
+}
+
+/// Verifies stundenplanner-wide invariants over a [SanitySnapshot].
+///
+/// Each invariant lives in its own private check method; [runAll] feeds every
+/// check from the one snapshot. The first violation throws a
+/// [SanityViolation]; the remaining checks do not run.
+///
+/// **These are the *semantic* invariants — they hold at a transaction
+/// boundary, not after every change batch.** Replication delivers an
+/// arbitrary prefix of another instance's transaction, so a half-arrived
+/// group-atomic delete or a coupled move whose partners landed in different
+/// batches transiently looks exactly like corruption. Callers must therefore
+/// run this on a *settled* state (see `TimetableDataModel`'s debounced
+/// scheduling), never per batch. Structural index-parity checks — which do
+/// hold after every batch — live in `_verifyInMemoryIntegrity` instead.
 ///
 /// Disable by flipping [enabled] to `false`. On by default in every build —
 /// data corruption is unrecoverable, so we'd rather crash a shipped app than
 /// let bad state propagate silently.
 class SanityChecker {
-  SanityChecker(this._db);
-
-  final DartCouchDb _db;
+  const SanityChecker();
 
   /// Master switch. Defaults to `true` in every build; set to `false` to
   /// skip every check.
@@ -77,122 +153,40 @@ class SanityChecker {
     throw SanityViolation(message);
   }
 
-  /// Runs every invariant check. Throws [SanityViolation] on the first
-  /// failure. No-op when [enabled] is `false`.
+  /// Runs every invariant check against [snap]. Throws [SanityViolation] on
+  /// the first failure. No-op when [enabled] is `false`.
   ///
-  /// `UserWallLayout` docs (Phase 2 per-user wall layout) are intentionally
-  /// not checked here — `anchorOrder` references that no longer resolve
-  /// are non-fatal and dropped at preset-compose time in
-  /// [TimetableDataModel._presetFor]. They describe UI state, not
-  /// authoritative timetable data.
-  Future<void> runAll() async {
+  /// Synchronous by design: an `async` checker interleaves with the changes
+  /// feed, so overlapping runs pile up and a late one can outlive the model
+  /// it was checking.
+  ///
+  /// `UserWallLayout` docs (per-user wall layout) are intentionally not
+  /// checked here — `anchorOrder` references that no longer resolve are
+  /// non-fatal and dropped at preset-compose time. They describe UI state,
+  /// not authoritative timetable data.
+  void runAll(SanitySnapshot snap) {
     if (!enabled) return;
 
     final sw = Stopwatch()..start();
-    final stunden = await _loadStunden();
-    final klasseIds = await _loadKlasseIds();
-    final lehrerIds = await _loadLehrerIds();
-    final fachIds = await _loadFachIds();
-    final attributeIds = await _loadAttributeIds();
-    final attributeCategoryIds = await _loadAttributeCategoryIds();
-    final attributes = await _loadAttributes();
-    final settings = await _loadSettings();
-    final loadMs = sw.elapsedMilliseconds;
+    final stunden = snap.stunden;
 
     _checkUniqueTeacherPerCell(stunden);
-    _checkKlasseRefsValid(stunden, klasseIds);
-    _checkLehrerRefsValid(stunden, lehrerIds);
-    _checkFachRefsValid(stunden, fachIds);
-    _checkAttributeRefsValid(stunden, attributeIds);
-    _checkAttributeCategoryRefsValid(attributes, attributeCategoryIds);
+    _checkKlasseRefsValid(stunden, snap.klasseIds);
+    _checkLehrerRefsValid(stunden, snap.lehrerIds);
+    _checkFachRefsValid(stunden, snap.fachIds);
+    _checkAttributeRefsValid(stunden, snap.attributeIds);
+    _checkAttributeCategoryRefsValid(snap.attributes, snap.attributeCategoryIds);
     _checkCouplingConsistency(stunden);
+    final settings = snap.settings;
     if (settings != null) {
       _checkDayInRange(stunden, settings);
       _checkSlotInRange(stunden, settings);
     }
 
-    final totalMs = sw.elapsedMilliseconds;
     _log.info(
       'runAll: ${stunden.length} stunden — all checks passed '
-      '(${totalMs}ms total, ${loadMs}ms load, ${totalMs - loadMs}ms checks)',
+      '(${sw.elapsedMilliseconds}ms)',
     );
-  }
-
-  // ── DB loaders ────────────────────────────────────────────────────────────
-
-  Future<List<Stunde>> _loadStunden() async {
-    final result = await _db.query(
-      'stundenplanner/stundenByKlasse',
-      includeDocs: true,
-    );
-    if (result == null) return const [];
-    return [
-      for (final row in result.rows)
-        if (row.doc is Stunde) row.doc as Stunde,
-    ];
-  }
-
-  Future<Set<String>> _loadKlasseIds() async {
-    final result = await _db.query('stundenplanner/klassenByName');
-    if (result == null) return const {};
-    return {
-      for (final row in result.rows)
-        if (row.id != null) row.id!,
-    };
-  }
-
-  Future<Set<String>> _loadLehrerIds() async {
-    final result = await _db.query('stundenplanner/lehrer');
-    if (result == null) return const {};
-    return {
-      for (final row in result.rows)
-        if (row.id != null) row.id!,
-    };
-  }
-
-  Future<Set<String>> _loadFachIds() async {
-    final result = await _db.query('stundenplanner/faecher');
-    if (result == null) return const {};
-    return {
-      for (final row in result.rows)
-        if (row.id != null) row.id!,
-    };
-  }
-
-  Future<ProjectSettings?> _loadSettings() async {
-    final doc = await _db.get(ProjectSettings.singletonId);
-    return doc is ProjectSettings ? doc : null;
-  }
-
-  Future<Set<String>> _loadAttributeIds() async {
-    final result = await _db.query('stundenplanner/attributesByCategory');
-    if (result == null) return const {};
-    return {
-      for (final row in result.rows)
-        if (row.id != null) row.id!,
-    };
-  }
-
-  Future<Set<String>> _loadAttributeCategoryIds() async {
-    final result =
-        await _db.query('stundenplanner/attributeCategoriesByOrder');
-    if (result == null) return const {};
-    return {
-      for (final row in result.rows)
-        if (row.id != null) row.id!,
-    };
-  }
-
-  Future<List<Attribute>> _loadAttributes() async {
-    final result = await _db.query(
-      'stundenplanner/attributesByCategory',
-      includeDocs: true,
-    );
-    if (result == null) return const [];
-    return [
-      for (final row in result.rows)
-        if (row.doc is Attribute) row.doc as Attribute,
-    ];
   }
 
   // ── Checks ────────────────────────────────────────────────────────────────

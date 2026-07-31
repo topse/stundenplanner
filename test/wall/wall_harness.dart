@@ -86,7 +86,9 @@ class WallHarness {
   /// which doesn't progress on bare awaits inside `testWidgets`); the same
   /// real-loop pump flushes any still-pending optimistic write from a drag.
   Future<void> assertDbConsistent(WidgetTester tester) =>
-      tester.runAsync(() => SanityChecker(db).runAll());
+      tester.runAsync(
+        () async => const SanityChecker().runAll(await SanitySnapshot.fromDb(db)),
+      );
 
   Future<void> dispose() async {
     if (_disposed) return;
@@ -114,7 +116,10 @@ class WallHarness {
     // even when the test body didn't call `assertDbConsistent` itself. No-op
     // when `SanityChecker.enabled` is false. The drain above committed the
     // last optimistic write first.
-    await step('SanityChecker.runAll', () => SanityChecker(db).runAll());
+    await step(
+      'SanityChecker.runAll',
+      () async => const SanityChecker().runAll(await SanitySnapshot.fromDb(db)),
+    );
     // Dispose preplan before the wall model — it listens to the model's
     // stundenRevision and must remove that listener first.
     preplan.dispose();

@@ -143,7 +143,7 @@ modest wall-clock cost.
 
 Some behaviour only exists under the web compilers — dart2js has JavaScript
 number semantics (e.g. bitwise shifts truncate to 32 bits) and the solver's
-web path (`solveCooperatively` / `_webCooperative`) only runs with `kIsWeb`.
+web path (`solveCooperatively` / `_cooperativeFallback`) only runs with `kIsWeb`.
 Browser-compatible suites (no `dart:io`, e.g. the `test/planner/solve_*`
 tests) can be run compiled to JS in headless Chrome:
 
@@ -181,6 +181,15 @@ cannot run on the browser platform.
   - `wall_golden_test.dart` — one golden (`test/wall/goldens/wall.png`).
     Regenerate on intentional visual changes:
     `flutter test --update-goldens test/wall/wall_golden_test.dart`.
+    Compared through `test/golden_tolerance.dart`, which ignores differences
+    that lie on a rendered boundary in both images — a Flutter/engine upgrade
+    re-blends edge pixels without moving anything, and re-blessing the golden
+    for that is how a real regression slips in unnoticed. Differences away
+    from an edge (a fill that changed colour, a border that stopped painting)
+    still fail. Don't swap it for a plain "allow N% of pixels" threshold: the
+    engine noise is ~0.24% of this image and a missing cell border is ~0.13%,
+    so any threshold that absorbs the former hides the latter. The
+    classification itself is pinned by `test/golden_tolerance_test.dart`.
 
 ### Wall widget-test harness (`test/wall/wall_harness.dart`)
 
@@ -241,7 +250,9 @@ same-origin).
 ./build_docker_image.sh
 ```
 
-This runs `flutter pub get` + `flutter build web --release --wasm`, builds
+This runs `flutter pub get`, builds the solver Web Worker
+([tool/build_solver_worker.sh](tool/build_solver_worker.sh) — see below) and
+then `flutter build web --release --wasm`, builds
 the Docker image, and assembles everything the target server needs into
 `web_deploy_files/`: the image saved as a tarball
 (`stundenplanner-<version>.tar.gz`), `docker-compose.yml`, the CouchDB config
@@ -286,6 +297,33 @@ from the bundled template; merge with `sudo ./update_local_ini.sh` if it
 flags a difference (a backup of the old file is kept alongside it).
 
 **Stop the stack**: `./stop_containers.sh` (data volumes are kept).
+
+### Solver Web Worker (parallel plan generation)
+
+The plan solver runs a **portfolio** of parallel searches (about half the
+logical cores). Dart has no isolates on the web in either dart2js or dart2wasm,
+so in the browser each portfolio member is a **Web Worker**.
+
+That worker is a *separately compiled program* — `flutter build web` does **not**
+produce it:
+
+```bash
+tool/build_solver_worker.sh
+```
+
+It emits `web/solver_worker.js` (dart2js) and `web/solver_worker.wasm` + `.mjs`
+(dart2wasm, bootstrapped as a module worker by the checked-in
+`web/solver_worker_wasm.js`). These are gitignored build output, so a clean
+checkout has none of them until you run the script. `build_docker_image.sh`
+runs it for you; run it by hand if you build the web bundle another way, or for
+parallel solving during local `flutter run` web development.
+
+**Forgetting it is silent, not fatal**: the app probes for a worker script at
+startup and falls back to a single-threaded cooperative solve — correct results,
+just slower. To check which path a running instance uses, open the browser
+console and look for the startup line
+`Backend: worker:… , N Worker` (vs `Backend: kein Worker verfügbar`). This works
+on a deployed release build too, not just under `flutter run`.
 
 ### AI features (Ollama)
 

@@ -25,6 +25,16 @@ echo ">> version: $VERSION (pubspec: $RAW_VERSION)"
 # --- flutter web build -----------------------------------------------------
 echo ">> flutter pub get"
 flutter pub get
+
+# Must run BEFORE `flutter build web`: it writes web/solver_worker.* (gitignored
+# build output, absent on a clean checkout), which `flutter build web` then
+# copies into build/web/ along with the rest of web/. Skipping this step is
+# silent — the app just falls back to the single-threaded cooperative solve
+# (see lib/planner/solver_worker_host_web.dart) — so it's built unconditionally
+# here rather than left to whoever remembers to run it by hand.
+echo ">> tool/build_solver_worker.sh"
+tool/build_solver_worker.sh
+
 echo ">> flutter build web --release --wasm"
 flutter build web --release --wasm
 

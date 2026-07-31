@@ -1,3 +1,6 @@
+# 2.6.0
+- Add webworker support for solver to provide multithreaded solving on platform web, too
+
 # 2.4.0
 - add new constraint for "Stunden direkt hintereinander platzieren"
 

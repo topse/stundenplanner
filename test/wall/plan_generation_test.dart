@@ -51,7 +51,7 @@ void main() {
   Future<void> expectSanityClean() async {
     SanityChecker.enabled = true;
     try {
-      await SanityChecker(db).runAll();
+      const SanityChecker().runAll(await SanitySnapshot.fromDb(db));
     } finally {
       SanityChecker.enabled = false;
     }

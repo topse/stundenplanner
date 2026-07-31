@@ -39,9 +39,11 @@ class TimetableDataModel {
     required DartCouchDb db,
     Stream<ChangeEntry>? testChanges,
     DateTime Function()? clock,
+    Duration sanitySettleDelay = const Duration(milliseconds: 750),
   }) : _db = db,
        _testChanges = testChanges,
        _clock = clock ?? DateTime.now,
+       _sanitySettleDelay = sanitySettleDelay,
        _klasseRepo = KlasseRepository(db),
        _lehrerRepo = LehrerRepository(db),
        _fachRepo = FachRepository(db),
@@ -121,18 +123,27 @@ class TimetableDataModel {
   /// so we don't thrash the DB with intermediate states.
   Timer? _layoutSaveTimer;
 
-  // DB-level invariant checker. Runs after every change batch when
-  // [SanityChecker.enabled] is true (debug-only by default). A violation
-  // throws and is intentionally uncaught to surface corruption loudly.
-  late final SanityChecker _sanityChecker = SanityChecker(_db);
+  // Semantic invariant checker (coupling shape, unique teacher per cell, ref
+  // validity, day/slot range). Runs over an in-memory [SanitySnapshot] once
+  // the change stream has settled — never per batch; see
+  // [_scheduleSemanticSanityCheck].
+  static const SanityChecker _sanityChecker = SanityChecker();
 
   // Suppression depth for sanity checks during multi-step ops that
-  // temporarily violate DB invariants (e.g. swap = move A→A', move B→A;
-  // the doc collection has duplicate cell positions between the two writes).
-  // [_processBatch] skips the per-batch check while this is positive; the
-  // outermost [withSuppressedSanityChecks] runs one final check on release
-  // so corruption introduced by the op itself still surfaces.
+  // temporarily violate invariants (e.g. swap = move A→A', move B→A; the doc
+  // collection has duplicate cell positions between the two writes). The
+  // scheduled check re-arms instead of running while this is positive.
   int _sanityPauseDepth = 0;
+
+  /// Debounce timer for the semantic sanity check — reset by every batch, so
+  /// the check only runs on a state that has stopped moving.
+  Timer? _sanitySettleTimer;
+
+  /// How long the change stream must be quiet before the semantic invariants
+  /// are considered meaningful. Replication delivers another instance's
+  /// transaction in chunks; anything shorter re-introduces the false
+  /// positives this debounce exists to avoid.
+  final Duration _sanitySettleDelay;
 
   // ═══════════════════════════════════════════════════════════════════════════
   // Primary indices
@@ -150,7 +161,15 @@ class TimetableDataModel {
   // Derived indices
   final Map<CellKey, List<Stunde>> _cells = {};
   final Map<String, Set<String>> _byCouplingGroup = {}; // groupId → stundeIds
-  // (teacherId, day, slot) → set of klasseIds booked in that slot
+  // (teacherId, day, slot) → set of stundeIds booking that teacher there.
+  // **Keyed by stunde id, not klasseId** — the index is maintained
+  // incrementally (unlike [_raumIndex], which is rebuilt per batch), so its
+  // entries must be per-doc. A klasseId set is not: one replicated batch can
+  // legitimately hold two live stunden sharing (teacher, day, slot, klasse)
+  // — the old doc plus its replacement, e.g. every lesson an applied solver
+  // plan re-creates in place — and de-indexing the old one would then drop
+  // the entry the new one still needs. Read klassen via
+  // [klassenBookingTeacherAt], which maps ids through `_stundenById`.
   final Map<(String, int, int), Set<String>> _conflictIndex = {};
   // (raumId, day, slot) → set of stundeIds with that effective room at that slot
   final Map<(String, int, int), Set<String>> _raumIndex = {};
@@ -262,6 +281,12 @@ class TimetableDataModel {
   // write rejected and we re-pulled the whole DB into memory). The wall
   // surfaces a SnackBar so the user knows their last action may have been
   // partially lost.
+  // Fires when the *settled* state violates a semantic invariant — real
+  // corruption, as opposed to the half-arrived remote transaction the
+  // debounce filters out. Observable so a host can surface it; the model
+  // itself only logs + reports to the zone (see [_verifySemanticInvariants]).
+  final StreamController<SanityViolation> _sanityViolationCtrl =
+      StreamController<SanityViolation>.broadcast();
   final StreamController<void> _fatalReloadCtrl =
       StreamController<void>.broadcast();
 
@@ -294,13 +319,28 @@ class TimetableDataModel {
   StreamSubscription<dynamic>? _changesSub;
   bool _disposed = false;
 
+  /// Non-null while a [_failSafeReload] is running; concurrent requests join
+  /// it rather than starting a second, interleaving re-seed.
+  Future<void>? _reloadInFlight;
+
   // ═══════════════════════════════════════════════════════════════════════════
   // Init
   // ═══════════════════════════════════════════════════════════════════════════
 
   /// Seed indices from the database and start the changes subscription.
+  ///
+  /// Idempotent: a re-run (the [_failSafeReload] path) detaches the previous
+  /// subscription + settings listener and drops every index first, so nothing
+  /// is ever seeded on top of a populated index — that would duplicate klasse
+  /// columns and double-deliver changes.
   Future<void> init() async {
     final initSw = Stopwatch()..start();
+    // 0. Detach whatever a previous run left behind.
+    await _changesSub?.cancel();
+    _changesSub = null;
+    _userSettings?.settings.removeListener(_onUserSettingsChanged);
+    _clearIndices();
+
     // 1. Capture current sequence BEFORE doing view queries so we don't miss
     //    changes that happen during the queries.
     final normalResult = await _db
@@ -449,12 +489,14 @@ class TimetableDataModel {
       _history.resume();
     }
 
-    // Pre-render invariant check. Awaited (unlike the per-batch fire-and-
-    // forget) so a corrupted DB at boot stops init outright; debug-only.
+    // Pre-render invariant check. Boot is the one moment the state is
+    // definitionally settled (everything was read from the DB in one pass),
+    // so the semantic tier runs straight away instead of via the debounce.
+    // Same policy as at runtime — report, don't brick: this also runs on the
+    // [_failSafeReload] path, and throwing here would abort `init` before it
+    // starts the changes subscription, leaving a wall that receives nothing.
     final sanityStart = initSw.elapsedMilliseconds;
-    if (SanityChecker.enabled) {
-      await _sanityChecker.runAll();
-    }
+    _verifySemanticInvariants();
     final sanityMs = initSw.elapsedMilliseconds - sanityStart;
     _log.info(
       'init done in ${initSw.elapsedMilliseconds}ms — '
@@ -692,6 +734,10 @@ class TimetableDataModel {
   /// rejected and the model was re-pulled from the DB (possibly losing
   /// in-flight intent).
   Stream<void> get fatalReloads => _fatalReloadCtrl.stream;
+
+  /// Semantic invariant violations found on a settled state. Never fires for
+  /// a state that is merely mid-replication.
+  Stream<SanityViolation> get sanityViolations => _sanityViolationCtrl.stream;
 
   // ═══════════════════════════════════════════════════════════════════════════
   // Undo / redo (public surface)
@@ -1056,7 +1102,15 @@ class TimetableDataModel {
 
   /// Synchronous read: which Klassen book [teacherId] in [day]/[slot]?
   Set<String> klassenBookingTeacherAt(String teacherId, int day, int slot) =>
-      Set.unmodifiable(_conflictIndex[(teacherId, day, slot)] ?? const {});
+      Set.unmodifiable(_klassenBookingTeacherAt(teacherId, day, slot));
+
+  /// Mutable-internal twin of [klassenBookingTeacherAt] — resolves the
+  /// teacher-slot index's stunde ids to the klassen booking them.
+  Set<String> _klassenBookingTeacherAt(String teacherId, int day, int slot) {
+    final ids = _conflictIndex[(teacherId, day, slot)];
+    if (ids == null) return const {};
+    return {for (final id in ids) ?_stundenById[id]?.klasseId};
+  }
 
   /// Synchronous read: which stunde IDs have [raumId] as their effective room
   /// at [day]/[slot]? Used by [wouldRoomConflict] for drag-time room collision
@@ -2198,10 +2252,9 @@ class TimetableDataModel {
         _lockManager.unlock(id);
       }
 
-      // 6. Final sanity pass on the post-batch DB state.
-      if (SanityChecker.enabled && _sanityPauseDepth == 0) {
-        _sanityChecker.runAll();
-      }
+      // 6. Arm the settled-state semantic check (debounced — this write may
+      //    still be replicating out and back).
+      _scheduleSemanticSanityCheck();
 
       return results;
     } finally {
@@ -2250,9 +2303,7 @@ class TimetableDataModel {
       _enrollLocalRev(id, tombstoneRev);
       _lockManager.unlock(id);
 
-      if (SanityChecker.enabled && _sanityPauseDepth == 0) {
-        _sanityChecker.runAll();
-      }
+      _scheduleSemanticSanityCheck();
     } finally {
       _history.end();
     }
@@ -2262,34 +2313,46 @@ class TimetableDataModel {
   /// Triggered when an optimistic write throws (CouchDB conflict, local
   /// storage failure). Surfaces a [fatalReloads] event so the wall can show
   /// the user that something was lost.
-  Future<void> _failSafeReload({Object? error, StackTrace? stack}) async {
-    _log.severe('fail-safe reload triggered', error, stack);
+  ///
+  /// **Coalesced**: a reload requested while another is still running joins
+  /// the running one instead of starting a second pass. Overlapping reloads
+  /// used to seed every index twice (each klasse rendered as two columns) and
+  /// leave the loser's changes subscription live, double-delivering every
+  /// later change. Joining loses nothing: [init] captures its `since`
+  /// sequence *before* querying, so anything the second trigger saw is
+  /// replayed by the restarted feed.
+  Future<void> _failSafeReload({Object? error, StackTrace? stack}) {
+    final running = _reloadInFlight;
+    if (running != null) {
+      _log.severe(
+        'fail-safe reload already running — joining it',
+        error,
+        stack,
+      );
+      return running;
+    }
+    late final Future<void> run;
+    run = _runFailSafeReload(error: error, stack: stack).whenComplete(() {
+      if (identical(_reloadInFlight, run)) _reloadInFlight = null;
+    });
+    _reloadInFlight = run;
+    return run;
+  }
 
-    // Tear down the changes subscription and any pending state — we're
-    // about to replace everything atomically via [init].
-    await _changesSub?.cancel();
-    _changesSub = null;
-    _pendingChanges.clear();
-    _flushScheduled = false;
-    _lockManager.clear();
-    _localRevs.clear();
-    _sanityPauseDepth = 0;
-
-    // Undo/redo history references docs and revs that the reload invalidates.
-    // Abort any in-flight transaction and drop both stacks.
-    _history.abortOpen();
-    _history.clear();
-
-    // Clear primary indices.
+  /// Drop every primary and derived index. Called at the top of [init] so a
+  /// re-seed never stacks on existing entries; the notifiers keep their last
+  /// values until [init] republishes them.
+  void _clearIndices() {
     _klassenById.clear();
     _klasseOrderList.clear();
     _stundenById.clear();
     _lehrerById.clear();
     _fachById.clear();
     _raumById.clear();
+    _attributeCategoriesById.clear();
+    _attributesById.clear();
     _settings = null;
 
-    // Clear derived indices.
     _cells.clear();
     _byCouplingGroup.clear();
     _conflictIndex.clear();
@@ -2297,9 +2360,32 @@ class TimetableDataModel {
     _lehrerCells.clear();
     _fachCells.clear();
     _stundeEffectiveRaum.clear();
-    _setUserLayoutDoc(null);
+  }
 
-    // Re-seed everything (also restarts the changes subscription).
+  Future<void> _runFailSafeReload({Object? error, StackTrace? stack}) async {
+    _log.severe('fail-safe reload triggered', error, stack);
+
+    // Tear down any pending state — we're about to replace everything
+    // atomically via [init], which also cancels the changes subscription and
+    // clears every index before re-seeding.
+    _pendingChanges.clear();
+    _flushScheduled = false;
+    _lockManager.clear();
+    _localRevs.clear();
+    _sanityPauseDepth = 0;
+    _sanitySettleTimer?.cancel();
+    _sanitySettleTimer = null;
+
+    // Undo/redo history references docs and revs that the reload invalidates.
+    // Abort any in-flight transaction and drop both stacks.
+    _history.abortOpen();
+    _history.clear();
+
+    // Re-seed everything (also restarts the changes subscription). The
+    // in-memory layout doc is deliberately *not* cleared here: firing
+    // `userLayout` mid-reload makes the wall re-compose its columns against
+    // the (momentarily empty) klasse index and flash the empty-wall hint.
+    // [init] re-projects it from the settings service.
     await init();
 
     // Tell the wall something went wrong so it can show a SnackBar.
@@ -2334,9 +2420,7 @@ class TimetableDataModel {
       return await body();
     } finally {
       _sanityPauseDepth--;
-      if (_sanityPauseDepth == 0 && SanityChecker.enabled) {
-        _sanityChecker.runAll();
-      }
+      if (_sanityPauseDepth == 0) _scheduleSemanticSanityCheck();
       _history.end();
     }
   }
@@ -2488,16 +2572,17 @@ class TimetableDataModel {
       _rebuildCouplingGroupNumbers();
     }
 
-    // In-memory integrity check: catches drift between `_stundenById`
+    // Structural integrity check: drift between `_stundenById`
     // (authoritative) and the derived indices (`_cells`, `_conflictIndex`,
-    // `_raumIndex`, `_byCouplingGroup`, `_stundeEffectiveRaum`). Synchronous
-    // because the indices live in memory — far cheaper than the DB-side
-    // SanityChecker. A violation throws [IntegrityViolation]; we catch it
-    // here so the wall doesn't crash, surface a [fatalReloads] event, and
-    // schedule a [_failSafeReload] to rebuild from the DB. The original
-    // exception is re-thrown into a `Zone.current.handleUncaughtError` call
-    // so the bug shows up in crash reporters / `flutter logs` even though
-    // we recover.
+    // `_raumIndex`, `_byCouplingGroup`, `_stundeEffectiveRaum`). This tier is
+    // *always* valid after a batch — it only asserts that our own bookkeeping
+    // matches the docs we hold, no matter which prefix of a remote
+    // transaction the batch carried. A violation throws [IntegrityViolation];
+    // we catch it here so the wall doesn't crash, surface a [fatalReloads]
+    // event, and schedule a [_failSafeReload] to rebuild from the DB. The
+    // original exception is re-thrown into a
+    // `Zone.current.handleUncaughtError` call so the bug shows up in crash
+    // reporters / `flutter logs` even though we recover.
     if (SanityChecker.enabled && _sanityPauseDepth == 0) {
       try {
         _verifyInMemoryIntegrity();
@@ -2509,23 +2594,16 @@ class TimetableDataModel {
         );
         Zone.current.handleUncaughtError(e, st);
         unawaited(_failSafeReload(error: e, stack: st));
-        // Skip the DB-side sanity check this batch — the indices are
-        // already known-bad; running view queries against the DB here
-        // would just add noise to the log. The next batch (post-reload)
-        // gets a clean run.
+        // Skip the semantic check — the indices are already known-bad and the
+        // reload re-seeds them. The next settle gets a clean run.
         return;
       }
     }
 
-    // DB-level invariant check. Fire-and-forget so _processBatch stays
-    // synchronous; a SanityViolation surfaces as an uncaught async error,
-    // which is exactly what we want during development. Disabled in
-    // release builds via SanityChecker.enabled (defaults to kDebugMode).
-    // Suppressed mid-op via [withSuppressedSanityChecks] so multi-step ops
-    // (notably swap) don't trip on intermediate duplicate cell positions.
-    if (SanityChecker.enabled && _sanityPauseDepth == 0) {
-      _sanityChecker.runAll();
-    }
+    // Semantic invariants (coupling shape, unique teacher per cell, refs,
+    // ranges) are *not* checked here: this batch may hold half of another
+    // instance's group-atomic write. Arm the debounce instead.
+    _scheduleSemanticSanityCheck();
 
     // Tick the stunde-revision so external observers (PreplanModel) recompute.
     _stundenRevisionNotifier.value++;
@@ -2544,7 +2622,7 @@ class TimetableDataModel {
   ///   * `_stundeEffectiveRaum[id]` matches the recomputed effective
   ///     room (`stunde.raumId ?? klasse.klassenRaumId`).
   ///   * `_conflictIndex[(teacherId, day, slot)]` contains exactly the
-  ///     klasseIds booking that teacher at that slot.
+  ///     stunde ids booking that teacher at that slot.
   ///   * `_raumIndex[(raumId, day, slot)]` contains exactly the stunde
   ///     ids whose effective room matches.
   ///   * `_byCouplingGroup[gid]` contains exactly the ids of stunden with
@@ -2608,7 +2686,7 @@ class TimetableDataModel {
       // Build expected derived indices for comparison below.
       expectedConflict
           .putIfAbsent((s.teacherId, s.day, s.slot), () => {})
-          .add(s.klasseId);
+          .add(id);
       final gid = s.couplingGroupId;
       if (gid != null) {
         expectedCoupling.putIfAbsent(gid, () => {}).add(id);
@@ -2650,7 +2728,7 @@ class TimetableDataModel {
       }
     }
 
-    // _conflictIndex parity (klasseIds per (teacherId,day,slot)).
+    // _conflictIndex parity (stundeIds per (teacherId,day,slot)).
     if (_conflictIndex.length != expectedConflict.length) {
       throw IntegrityViolation(
         'conflictIndex-key-count',
@@ -2699,21 +2777,78 @@ class TimetableDataModel {
           'group=${entry.key} actual=$actual expected=${entry.value}',
         );
       }
-      // Coupling-content invariant: every group is a well-formed cross-class
-      // same-slot pair (≥2 members, identical (day,slot), distinct klassen).
-      // Boot-time data is healed by `_repairInvalidCouplingGroups` before the
-      // first check runs, so a violation here means a *write path* produced a
-      // bad pair — exactly the swap/replace/couple drift this guards.
-      final members = [
-        for (final id in entry.value) ?_stundenById[id],
-      ];
-      final violation = couplingGroupViolation(members);
-      if (violation != null) {
-        throw IntegrityViolation(
-          'couplingGroup-inconsistent',
-          'group=${entry.key} $violation',
-        );
+    }
+    // The coupling-*content* invariant (well-formed cross-class same-slot
+    // pair) is deliberately NOT checked here — it is semantic, not
+    // structural, and a batch can hold a coupled pair mid-move or
+    // mid-delete. It runs in [_verifySemanticInvariants] once the stream
+    // settles.
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Semantic invariants (settled state only)
+  // ═══════════════════════════════════════════════════════════════════════════
+
+  /// (Re)arm the debounced semantic check. Every batch pushes the deadline
+  /// out, so the check runs exactly once per quiet period instead of once per
+  /// batch — which is both the correctness fix (a mid-stream state is not a
+  /// defined state) and a large win during a plan apply, where dozens of
+  /// batches used to each start a full scan.
+  void _scheduleSemanticSanityCheck() {
+    if (!SanityChecker.enabled || _disposed) return;
+    _sanitySettleTimer?.cancel();
+    _sanitySettleTimer = Timer(_sanitySettleDelay, () {
+      _sanitySettleTimer = null;
+      // A compound gesture is still open (its intermediate state is allowed
+      // to violate invariants) — re-arm and check after it releases.
+      if (_sanityPauseDepth > 0) {
+        _scheduleSemanticSanityCheck();
+        return;
       }
+      _verifySemanticInvariants();
+    });
+  }
+
+  /// Everything the [SanityChecker] validates, read straight from the
+  /// in-memory indices — one consistent instant, no view queries, no awaits.
+  SanitySnapshot _sanitySnapshot() => SanitySnapshot(
+    stunden: _stundenById.values.toList(growable: false),
+    klasseIds: _klassenById.keys.toSet(),
+    lehrerIds: _lehrerById.keys.toSet(),
+    fachIds: _fachById.keys.toSet(),
+    attributeIds: _attributesById.keys.toSet(),
+    attributeCategoryIds: _attributeCategoriesById.keys.toSet(),
+    attributes: _attributesById.values.toList(growable: false),
+    settings: _settings,
+  );
+
+  /// Run the semantic invariants over the settled state: the coupling-group
+  /// shape plus everything in [SanityChecker].
+  ///
+  /// A violation here is **real corruption** (the stream has stopped moving,
+  /// so it is no longer a half-arrived transaction) — but it is *not* index
+  /// drift, so a [_failSafeReload] would only re-read the same bad docs and
+  /// re-trip the check in a loop. We therefore report loudly (severe log +
+  /// `Zone.current.handleUncaughtError`, so crash reporters still see it) and
+  /// leave the wall running on the data the user can actually see and fix.
+  void _verifySemanticInvariants() {
+    if (!SanityChecker.enabled || _disposed) return;
+    try {
+      for (final entry in _byCouplingGroup.entries) {
+        final members = [for (final id in entry.value) ?_stundenById[id]];
+        final violation = couplingGroupViolation(members);
+        if (violation != null) {
+          throw SanityViolation(
+            'coupling group ${entry.key} inconsistent ($violation); '
+            'members=${[for (final m in members) m.id]}',
+          );
+        }
+      }
+      _sanityChecker.runAll(_sanitySnapshot());
+    } on SanityViolation catch (e, st) {
+      _log.severe('SanityViolation on settled state', e, st);
+      if (!_sanityViolationCtrl.isClosed) _sanityViolationCtrl.add(e);
+      Zone.current.handleUncaughtError(e, st);
     }
   }
 
@@ -3254,10 +3389,10 @@ class TimetableDataModel {
       _addStundeToCell(CellKey.raum(eff, stunde.day, stunde.slot), stunde);
     }
 
-    // Conflict index (klasse-cell semantics — teacher booked in >1 klasse).
+    // Teacher-slot index (klasse-cell semantics — teacher booked in >1 klasse).
     _conflictIndex
         .putIfAbsent((stunde.teacherId, stunde.day, stunde.slot), () => {})
-        .add(stunde.klasseId);
+        .add(id);
 
     // Lehrer→cells reverse index (used to invalidate klasse cells when a
     // lehrer doc changes). Holds klasse-anchored keys — that's all the wall
@@ -3301,9 +3436,10 @@ class TimetableDataModel {
       affected.add(raumKey);
     }
 
-    // Conflict index.
+    // Teacher-slot index — remove this doc only; a sibling stunde in the same
+    // klasse/slot (transient during a batch) keeps its own entry.
     final tKey = (stunde.teacherId, stunde.day, stunde.slot);
-    _conflictIndex[tKey]?.remove(stunde.klasseId);
+    _conflictIndex[tKey]?.remove(id);
     if (_conflictIndex[tKey]?.isEmpty ?? false) _conflictIndex.remove(tKey);
 
     // Lehrer→cells: only remove if no other stunde from this teacher in cell.
@@ -3348,7 +3484,7 @@ class TimetableDataModel {
   }
 
   Set<CellKey> _cellsForTeacherSlot(String teacherId, int day, int slot) {
-    final klasseIds = _conflictIndex[(teacherId, day, slot)] ?? {};
+    final klasseIds = _klassenBookingTeacherAt(teacherId, day, slot);
     return {for (final k in klasseIds) CellKey(k, day, slot)};
   }
 
@@ -3422,11 +3558,12 @@ class TimetableDataModel {
     var hasConflict = false;
     outer:
     for (final s in stunden) {
-      final booked = _conflictIndex[(s.teacherId, s.day, s.slot)];
-      if (booked == null || booked.length < 2) continue;
+      final booked = _klassenBookingTeacherAt(s.teacherId, s.day, s.slot);
+      if (booked.length < 2) continue;
       for (final klasseId in booked) {
         if (klasseId == s.klasseId) continue;
-        final cellStunden = _cells[CellKey(klasseId, s.day, s.slot)] ?? const [];
+        final cellStunden =
+            _cells[CellKey(klasseId, s.day, s.slot)] ?? const [];
         for (final x in cellStunden) {
           if (x.teacherId != s.teacherId) continue;
           if (attributesTimeDisjoint(s.attributeIds, x.attributeIds)) continue;
@@ -3505,9 +3642,12 @@ class TimetableDataModel {
     _userSettings?.settings.removeListener(_onUserSettingsChanged);
     _layoutSaveTimer?.cancel();
     _layoutSaveTimer = null;
+    _sanitySettleTimer?.cancel();
+    _sanitySettleTimer = null;
     _remoteChangesCtrl.close();
     _overwrittenCtrl.close();
     _fatalReloadCtrl.close();
+    _sanityViolationCtrl.close();
     _lockManager.clear();
     _localRevs.clear();
     _history.dispose();

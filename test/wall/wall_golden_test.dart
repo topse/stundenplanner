@@ -1,16 +1,29 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stundenplanner/db/sanity_checks.dart';
 import 'package:stundenplanner/models/models.dart';
 
+import '../golden_tolerance.dart';
 import 'wall_harness.dart';
 
 // GLD1: one golden over a representative multi-column wall — a coupled pair, a
 // multi-teacher cell, a collapsed pair, and a cross-klasse conflict — as a
 // cheap guard against layout/visual regressions. Regenerate intentional
 // changes with `flutter test --update-goldens test/wall/wall_golden_test.dart`.
+//
+// Compared through [useAntiAliasTolerantGoldens]: a Flutter/engine upgrade
+// re-blends boundary pixels without moving anything, which used to fail this
+// test on every toolchain bump. Structural differences still fail — see
+// test/golden_tolerance.dart for why this isn't a plain percentage tolerance.
 void main() {
-  setUpAll(() => SanityChecker.enabled = true);
+  setUpAll(() {
+    SanityChecker.enabled = true;
+    useAntiAliasTolerantGoldens(
+      Uri.parse('${Directory.current.path}/test/wall/wall_golden_test.dart'),
+    );
+  });
 
   testWidgets('GLD1 seeded wall golden', (tester) async {
     await pumpWall(

@@ -60,3 +60,18 @@ couchdb-test-config/docker.ini
 
 # Local-only couchdb config (stateful on target). Only the .template is in git.
 web-deploy-helper/couchdb_config/local.ini
+
+# Solver Web Worker build output (tool/build_solver_worker.sh).
+# Generated from tool/solver_worker.dart — build it as part of deploying the
+# web app. Absent artifacts are not fatal: the app probes for them and falls
+# back to the single-threaded cooperative solve.
+/web/solver_worker.js
+/web/solver_worker.js.map
+/web/solver_worker.js.deps
+/web/solver_worker.support.js
+/web/solver_worker.mjs
+/web/solver_worker.wasm
+/web/solver_worker.wasm.map
+/web/solver_worker_probe.js
+/web/solver_worker_probe.js.map
+/web/solver_worker_probe.js.deps
