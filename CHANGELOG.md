@@ -1,3 +1,6 @@
+# 2.8.0
+- add new constraints for EarliestSlotSpec
+
 # 2.6.0
 - Add webworker support for solver to provide multithreaded solving on platform web, too
 

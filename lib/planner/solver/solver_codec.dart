@@ -244,6 +244,13 @@ Map<String, Object?> encodeHardConstraint(PlanConstraint c) => switch (c) {
     'days': v.days?.toList(),
     'label': v.label,
   },
+  EarliestSlot v => {
+    't': 'earliestSlot',
+    'resourceId': v.resourceId,
+    'earliestSlot': v.earliestSlot,
+    'days': v.days?.toList(),
+    'label': v.label,
+  },
   RoomAvailability v => {
     't': 'roomAvailability',
     'roomId': v.roomId,
@@ -321,8 +328,14 @@ PlanConstraint decodeHardConstraint(Object? j) {
       label: _str(m, 'label'),
     ),
     'latestSlot' => LatestSlot(
-      resourceId: _str(m, 'resourceId'),
+      resourceId: _strOrNull(m, 'resourceId'),
       latestSlot: _int(m, 'latestSlot'),
+      days: _intSetOrNull(m, 'days'),
+      label: _str(m, 'label'),
+    ),
+    'earliestSlot' => EarliestSlot(
+      resourceId: _strOrNull(m, 'resourceId'),
+      earliestSlot: _int(m, 'earliestSlot'),
       days: _intSetOrNull(m, 'days'),
       label: _str(m, 'label'),
     ),
@@ -420,6 +433,14 @@ Map<String, Object?> encodeSoftConstraint(SoftConstraint c) => switch (c) {
     'weight': v.weight,
     'label': v.label,
   },
+  SoftEarliestSlot v => {
+    't': 'softEarliestSlot',
+    'resourceId': v.resourceId,
+    'earliestSlot': v.earliestSlot,
+    'days': v.days?.toList(),
+    'weight': v.weight,
+    'label': v.label,
+  },
   SoftRoomAvailability v => {
     't': 'softRoomAvailability',
     'roomId': v.roomId,
@@ -495,8 +516,15 @@ SoftConstraint decodeSoftConstraint(Object? j) {
       label: _str(m, 'label'),
     ),
     'softLatestSlot' => SoftLatestSlot(
-      resourceId: _str(m, 'resourceId'),
+      resourceId: _strOrNull(m, 'resourceId'),
       latestSlot: _int(m, 'latestSlot'),
+      days: _intSetOrNull(m, 'days'),
+      weight: _int(m, 'weight'),
+      label: _str(m, 'label'),
+    ),
+    'softEarliestSlot' => SoftEarliestSlot(
+      resourceId: _strOrNull(m, 'resourceId'),
+      earliestSlot: _int(m, 'earliestSlot'),
       days: _intSetOrNull(m, 'days'),
       weight: _int(m, 'weight'),
       label: _str(m, 'label'),

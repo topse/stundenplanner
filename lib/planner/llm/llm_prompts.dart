@@ -175,7 +175,8 @@ Typen (genau einer je Regel):
 - forbidSlot: Lehrkraft/Klasse an KONKRETEN Stunden nicht ("nicht in der 1.–2. Stunde", "bis zur 3. Stunde frei").
 - dayOff: Lehrkraft/Klasse einen GANZEN Tag weg, OHNE konkrete Stunden ("montags nicht im Haus", "freitags frei", "kann montags nicht", "kann nicht am Montag eingesetzt werden", "montags nicht verfügbar/verhindert"). Das ist eine PFLICHT (hart), KEIN Wunsch — NICHT avoidDay.
 - onlyDays: NUR an bestimmten Tagen ("nur mittwochs", "nur montags und dienstags").
-- latestSlot: nicht später als eine bestimmte Stunde.
+- latestSlot: nicht später als eine bestimmte Stunde ("nicht nach der X.", "ab der X. Stunde nichts mehr", "höchstens bis zur X. Stunde").
+- earliestSlot: nicht früher als eine bestimmte Stunde ("nicht vor der X.", "erst ab der X. Stunde", "frühestens ab der X. Stunde").
 - roomAvailability: ein RAUM nur zu bestimmten Zeiten verfügbar.
 - maxPerDay: höchstens N Stunden pro Tag.
 - minPerDay: mindestens N Stunden pro Tag.
@@ -193,6 +194,7 @@ Regeln:
 - Jede Angabe mit einer Zahl außer 2 — "4er-Blöcke", "in 4er Blöcken", "6 am Stück", "4 nacheinander" — ist block, NIEMALS doppelstunden. doppelstunden gilt AUSSCHLIESSLICH für Doppelstunden (2 Stunden).
 - ACHTUNG: "im N. Block" / "3. Block" ist eine ZEITANGABE (ein benanntes Zeitfenster am Tag), KEINE block-Regel — das gehört zu forbidSlot/roomAvailability. block meint NUR "Stunden am Stück/hintereinander".
 - Ganztägig ohne Stundenangabe = dayOff; mit konkreten Stunden = forbidSlot.
+- "vor der X. Stunde" / "erst ab der X. Stunde" / "frühestens ab der X. Stunde" (EINE Grenze, alles davor gesperrt) ist earliestSlot, NIEMALS forbidSlot. "nach der X. Stunde" / "ab der X. Stunde" (nichts mehr) / "bis zur X. Stunde" (alles danach gesperrt) ist latestSlot.
 - Eine Ausnahme ("… außer der EBT", "mit Ausnahme von X") gehört zur GLEICHEN Regel — NICHT als eigene Regel abspalten. "Alle Klassen beginnen in der 1. Stunde, außer der EBT" ist EINE startsAtFirstSlot-Regel.
 - Mehrere Regeln → mehrere Einträge.
 - Typ unklar → type="unbekannt".
@@ -203,6 +205,8 @@ Beispiel: "Herr Müller nur mittwochs und die Sporthalle möglichst nicht freita
 → { "rules": [ {"type":"onlyDays","text":"Herr Müller nur mittwochs","soft":false}, {"type":"avoidDay","text":"die Sporthalle möglichst nicht freitags","soft":true} ] }
 Beispiel: "Die Stunden von BAU in der EBT möglichst am Stück"
 → { "rules": [ {"type":"block","text":"Die Stunden von BAU in der EBT möglichst am Stück","soft":true} ] }
+Beispiel: "Am Freitag keinen Unterricht ab der 7. Stunde und die Klasse 10a hat montags keinen Unterricht vor der 3. Stunde"
+→ { "rules": [ {"type":"latestSlot","text":"Am Freitag keinen Unterricht ab der 7. Stunde","soft":false}, {"type":"earliestSlot","text":"Die Klasse 10a hat montags keinen Unterricht vor der 3. Stunde","soft":false} ] }
 
 Antworte ausschließlich strukturiert.''';
 
@@ -214,6 +218,7 @@ const _routerTypes = [
   ConstraintSpec.dayOff,
   ConstraintSpec.onlyDays,
   ConstraintSpec.latestSlot,
+  ConstraintSpec.earliestSlot,
   ConstraintSpec.roomAvailability,
   ConstraintSpec.maxPerDay,
   ConstraintSpec.minPerDay,
@@ -274,7 +279,20 @@ Gib aus:
 /// verbatim; the −1 to a 0-based slot is done in code (see [ConstraintTranslator]).
 const latestExtractionSystemPrompt = '''
 Du liest EINE Regel "nicht später als die X. Stunde". Tage: Mo=0, Di=1, ...
-Gib aus: "target" (Name, wörtlich, keine ID), "latestStunde" (die genannte Stundennummer, 1-basiert, GENAU wie im Satz – "bis zur 4. Stunde"=4, nichts umrechnen), "days" (die genannten Tage, sonst leer).''';
+Gib aus:
+- "target": Name der Lehrkraft/Klasse, WÖRTLICH (keine ID, nicht raten). Nennt die Regel NIEMAND (z. B. "am Freitag keinen Unterricht ab der 7. Stunde", ohne Klasse/Lehrkraft) → target LEER lassen (gilt dann für die ganze Schule).
+- "latestStunde": die genannte Stundennummer, 1-basiert, GENAU wie im Satz – "bis zur 4. Stunde"=4, nichts umrechnen.
+- "days": die genannten Tage, sonst leer.''';
+
+/// Stage 2, EARLIEST shape — earliestSlot. Emits the spoken 1-based Stunde
+/// number verbatim; the −1 to a 0-based slot is done in code (see
+/// [ConstraintTranslator]). Symmetric counterpart of [latestExtractionSystemPrompt].
+const earliestExtractionSystemPrompt = '''
+Du liest EINE Regel "nicht vor der X. Stunde" / "erst ab der X. Stunde". Tage: Mo=0, Di=1, ...
+Gib aus:
+- "target": Name der Lehrkraft/Klasse, WÖRTLICH (keine ID, nicht raten). Nennt die Regel NIEMAND (z. B. "dienstags kein Unterricht vor der 3. Stunde", ohne Klasse/Lehrkraft) → target LEER lassen (gilt dann für die ganze Schule).
+- "earliestStunde": die genannte Stundennummer, 1-basiert, GENAU wie im Satz – "erst ab der 3. Stunde"=3, nichts umrechnen.
+- "days": die genannten Tage, sonst leer.''';
 
 /// Stage 2, COUNT shape — maxPerDay / minPerDay / maxGapsPerDay.
 const countExtractionSystemPrompt = '''
@@ -392,6 +410,22 @@ Map<String, dynamic> latestExtractionJsonSchema() => {
     'unbekannt': _unbekanntProp(),
   },
   'required': ['target', 'latestStunde'],
+};
+
+Map<String, dynamic> earliestExtractionJsonSchema() => {
+  'type': 'object',
+  'additionalProperties': false,
+  'properties': {
+    'target': {'type': 'string'},
+    // 1-based Stunde, verbatim from the text; code does the −1 to a 0-based slot.
+    'earliestStunde': {'type': 'integer', 'minimum': 1},
+    'days': {
+      'type': 'array',
+      'items': {'type': 'integer', 'minimum': 0},
+    },
+    'unbekannt': _unbekanntProp(),
+  },
+  'required': ['target', 'earliestStunde'],
 };
 
 Map<String, dynamic> countExtractionJsonSchema() => {

@@ -268,6 +268,66 @@ void main() {
     });
   });
 
+  group('parse — latestSlot / earliestSlot (optional whole-school scope)', () {
+    test('resource present → scoped spec', () {
+      final r = parseConstraintSpecs([
+        {'type': 'latestSlot', 'resource': 'T1', 'latestSlot': 3, 'days': [1]},
+        {'type': 'earliestSlot', 'resource': 'K1', 'earliestSlot': 2},
+      ], catalog);
+      expect(r.unsupported, isEmpty);
+      expect(r.unresolved, isEmpty);
+      final latest = r.specs[0] as LatestSlotSpec;
+      expect(latest.resourceId, 'T1');
+      expect(latest.latestSlot, 3);
+      expect(latest.days, {1});
+      final earliest = r.specs[1] as EarliestSlotSpec;
+      expect((earliest.resourceId, earliest.earliestSlot), ('K1', 2));
+    });
+
+    test('resource omitted → whole-school spec (resourceId null)', () {
+      final r = parseConstraintSpecs([
+        {'type': 'latestSlot', 'latestSlot': 5, 'days': [4]},
+        {'type': 'earliestSlot', 'earliestSlot': 2, 'days': [1]},
+      ], catalog);
+      expect(r.unsupported, isEmpty);
+      expect(r.unresolved, isEmpty);
+      expect((r.specs[0] as LatestSlotSpec).resourceId, isNull);
+      expect((r.specs[1] as EarliestSlotSpec).resourceId, isNull);
+    });
+
+    test('a wildcard (*/all/alle) resource also yields the whole-school form', () {
+      final r = parseConstraintSpecs([
+        {'type': 'latestSlot', 'resource': 'alle', 'latestSlot': 5},
+        {'type': 'earliestSlot', 'resource': '*', 'earliestSlot': 2},
+      ], catalog);
+      expect(r.unsupported, isEmpty);
+      expect(r.unresolved, isEmpty);
+      expect((r.specs[0] as LatestSlotSpec).resourceId, isNull);
+      expect((r.specs[1] as EarliestSlotSpec).resourceId, isNull);
+    });
+
+    test('unknown entity id → unresolved, not silently whole-school', () {
+      final r = parseConstraintSpecs([
+        {'type': 'latestSlot', 'resource': 'T999', 'latestSlot': 3},
+        {'type': 'earliestSlot', 'resource': 'K999', 'earliestSlot': 2},
+      ], catalog);
+      expect(r.specs, isEmpty);
+      expect(r.unresolved.length, 2);
+    });
+
+    test('toJson omits `resource` for the whole-school form and round-trips', () {
+      const latest = LatestSlotSpec(latestSlot: 5, days: {4});
+      const earliest = EarliestSlotSpec(earliestSlot: 2, days: {1});
+      expect(latest.toJson().containsKey('resource'), isFalse);
+      expect(earliest.toJson().containsKey('resource'), isFalse);
+      final reparsed =
+          parseConstraintSpecs([latest.toJson(), earliest.toJson()], catalog);
+      expect(reparsed.unsupported, isEmpty);
+      expect((reparsed.specs[0] as LatestSlotSpec).resourceId, isNull);
+      expect((reparsed.specs[1] as EarliestSlotSpec).resourceId, isNull);
+    });
+  });
+
   group('parse — rejection (nothing silently dropped)', () {
     test('unknown type → unsupported', () {
       final r = parseConstraintSpecs([
@@ -321,6 +381,7 @@ void main() {
           'days': [0, 4],
         },
         {'type': 'latestSlot', 'resource': 'T1', 'latestSlot': 9},
+        {'type': 'earliestSlot', 'resource': 'T1', 'earliestSlot': 0},
         {
           'type': 'roomAvailability',
           'room': 'R1',
@@ -329,7 +390,7 @@ void main() {
         },
       ], grid);
       expect(r.unsupported, isEmpty);
-      expect(r.specs.length, 3);
+      expect(r.specs.length, 4);
     });
 
     test(
@@ -348,6 +409,7 @@ void main() {
             'days': [2, 7],
           },
           {'type': 'latestSlot', 'resource': 'T1', 'latestSlot': 10},
+          {'type': 'earliestSlot', 'resource': 'T1', 'earliestSlot': 10},
           {
             'type': 'roomAvailability',
             'room': 'R1',
@@ -357,7 +419,7 @@ void main() {
           {'type': 'avoidDay', 'resource': 'T1', 'day': 6},
         ], grid);
         expect(r.specs, isEmpty);
-        expect(r.unsupported.length, 6);
+        expect(r.unsupported.length, 7);
         expect(r.unsupported.first, contains('Zeitraster'));
       },
     );
@@ -483,6 +545,23 @@ void main() {
       const MinPerDaySpec(classId: 'K1', min: 3).label(catalog),
       'Klasse 10a: mindestens 3 Stunden an jedem Unterrichtstag',
     );
+    expect(
+      const LatestSlotSpec(resourceId: 'T1', latestSlot: 3).label(catalog),
+      'Müller: höchstens bis zur 4. Stunde',
+    );
+    expect(
+      const LatestSlotSpec(latestSlot: 5, days: {4}).label(catalog),
+      'Ganze Schule: Fr höchstens bis zur 6. Stunde',
+    );
+    expect(
+      const EarliestSlotSpec(resourceId: 'K1', earliestSlot: 2).label(catalog),
+      '10a: frühestens ab der 3. Stunde',
+    );
+    expect(
+      const EarliestSlotSpec(earliestSlot: 2, days: {1}, soft: true)
+          .label(catalog),
+      'Ganze Schule: möglichst Di frühestens ab der 3. Stunde',
+    );
   });
 
   group('compile → solver', () {
@@ -499,6 +578,23 @@ void main() {
         unitIdsByBlueprint: const {},
         catalog: catalog,
       );
+      final input = SolverInput(
+        numDays: 1,
+        numSlots: 2,
+        units: [single('a', 'K1', 'T1')],
+        constraints: compiled.hard,
+      );
+      final r = TimetableSolver().solve(input);
+      expect(r.placements['a']!.slot, 1);
+    });
+
+    test('compiled earliestSlot (whole-school) is honoured by the solver', () {
+      final compiled = compileConstraintSpecs(
+        const [EarliestSlotSpec(earliestSlot: 1)],
+        unitIdsByBlueprint: const {},
+        catalog: catalog,
+      );
+      expect(compiled.hard.single, isA<EarliestSlot>());
       final input = SolverInput(
         numDays: 1,
         numSlots: 2,
@@ -601,6 +697,7 @@ void main() {
       slotExtractionJsonSchema(),
       dayExtractionJsonSchema(),
       latestExtractionJsonSchema(),
+      earliestExtractionJsonSchema(),
       countExtractionJsonSchema(),
       targetExtractionJsonSchema(),
     ];

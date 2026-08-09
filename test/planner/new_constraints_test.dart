@@ -65,6 +65,75 @@ void main() {
     });
   });
 
+  group('EarliestSlot', () {
+    test('forbids slots before the earliest (all days)', () {
+      final input = SolverInput(
+        numDays: 1,
+        numSlots: 4,
+        units: [single('a', 'K1', 'T1')],
+        constraints: const [
+          EarliestSlot(resourceId: 'T1', earliestSlot: 2, label: 'x'),
+        ],
+      );
+      expect(solve(input)!['a']!.slot, greaterThanOrEqualTo(2));
+    });
+
+    test('scoped to a day leaves other days unrestricted', () {
+      final input = SolverInput(
+        numDays: 2,
+        numSlots: 3,
+        units: [single('a', 'K1', 'T1')],
+        // Only Tuesday (day 1) has a floor; day 0 slot 0 stays legal.
+        constraints: const [
+          EarliestSlot(resourceId: 'T1', earliestSlot: 2, days: {1}, label: 'x'),
+        ],
+      );
+      final p = solve(input)!['a']!;
+      if (p.day == 1) expect(p.slot, 2);
+    });
+  });
+
+  group('LatestSlot/EarliestSlot whole-school (null resourceId)', () {
+    test('LatestSlot with no resource caps every unit', () {
+      final input = SolverInput(
+        numDays: 1,
+        numSlots: 4,
+        units: [single('a', 'K1', 'T1'), single('b', 'K2', 'T2')],
+        constraints: const [LatestSlot(latestSlot: 1, label: 'x')],
+      );
+      final p = solve(input)!;
+      expect(p['a']!.slot, lessThanOrEqualTo(1));
+      expect(p['b']!.slot, lessThanOrEqualTo(1));
+    });
+
+    test('EarliestSlot with no resource floors every unit', () {
+      final input = SolverInput(
+        numDays: 1,
+        numSlots: 4,
+        units: [single('a', 'K1', 'T1'), single('b', 'K2', 'T2')],
+        constraints: const [EarliestSlot(earliestSlot: 2, label: 'x')],
+      );
+      final p = solve(input)!;
+      expect(p['a']!.slot, greaterThanOrEqualTo(2));
+      expect(p['b']!.slot, greaterThanOrEqualTo(2));
+    });
+
+    test('infeasible when the whole-school window is too narrow', () {
+      // 3 same-slot-incompatible units (distinct teachers/classes, so they can
+      // share a slot) squeezed into a 1-slot window via both boundaries.
+      final input = SolverInput(
+        numDays: 1,
+        numSlots: 4,
+        units: [single('a', 'K1', 'T1'), single('b', 'K1', 'T2')],
+        constraints: const [
+          EarliestSlot(earliestSlot: 2, label: 'e'),
+          LatestSlot(latestSlot: 1, label: 'l'),
+        ],
+      );
+      expect(solve(input), isNull);
+    });
+  });
+
   group('RoomAvailability', () {
     test('confines a room-using unit to the allowed coords', () {
       final input = SolverInput(

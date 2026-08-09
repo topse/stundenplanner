@@ -56,6 +56,24 @@ final _hardSamples = <String, PlanConstraint>{
     days: {3},
     label: 'Do nicht nach der 6.',
   ),
+  // Whole-school variant — resourceId null must survive distinctly from a
+  // scoped resourceId (not collapse to an empty string or throw).
+  'LatestSlot#wholeSchool': const LatestSlot(
+    latestSlot: 5,
+    days: {3},
+    label: 'Ganze Schule nicht nach der 6.',
+  ),
+  'EarliestSlot': const EarliestSlot(
+    resourceId: 't5',
+    earliestSlot: 2,
+    days: {1},
+    label: 'Di nicht vor der 3.',
+  ),
+  'EarliestSlot#wholeSchool': const EarliestSlot(
+    earliestSlot: 2,
+    days: {1},
+    label: 'Ganze Schule nicht vor der 3.',
+  ),
   // Not const: SlotCoord overrides `==`, so it can't appear in a const set.
   'RoomAvailability': RoomAvailability(
     roomId: 'r1',
@@ -138,6 +156,13 @@ final _softSamples = <String, SoftConstraint>{
     days: null,
     label: 'möglichst nicht nach der 5.',
     weight: 6,
+  ),
+  'SoftEarliestSlot': const SoftEarliestSlot(
+    resourceId: 't4',
+    earliestSlot: 2,
+    days: {0, 1},
+    label: 'möglichst nicht vor der 3.',
+    weight: 4,
   ),
   'SoftRoomAvailability': SoftRoomAvailability(
     roomId: 'r2',

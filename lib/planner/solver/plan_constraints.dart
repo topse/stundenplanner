@@ -250,16 +250,18 @@ class OnlyDays extends PlanConstraint {
 }
 
 /// "Nicht später als [latestSlot]" (0-based, inclusive) for a resource, on
-/// [days] (null = every day). Unary domain filter.
+/// [days] (null = every day). Unary domain filter. [resourceId] `null` =
+/// whole school (every unit — the slot is blocked outright for everyone).
 class LatestSlot extends PlanConstraint {
   const LatestSlot({
-    required this.resourceId,
+    this.resourceId,
     required this.latestSlot,
     this.days,
     required this.label,
   });
 
-  final String resourceId;
+  /// `null` = whole school.
+  final String? resourceId;
   final int latestSlot;
   final Set<int>? days;
 
@@ -268,9 +270,37 @@ class LatestSlot extends PlanConstraint {
 
   @override
   Iterable<SlotCoord> allowedFor(PlacementUnit unit, Iterable<SlotCoord> domain) =>
-      _unitInvolves(unit, resourceId)
+      (resourceId == null || _unitInvolves(unit, resourceId!))
           ? domain.where(
               (c) => (days != null && !days!.contains(c.day)) || c.slot <= latestSlot)
+          : domain;
+}
+
+/// "Nicht früher als [earliestSlot]" (0-based, inclusive) for a resource, on
+/// [days] (null = every day). Unary domain filter. [resourceId] `null` =
+/// whole school (every unit — the slot is blocked outright for everyone).
+/// Symmetric counterpart of [LatestSlot].
+class EarliestSlot extends PlanConstraint {
+  const EarliestSlot({
+    this.resourceId,
+    required this.earliestSlot,
+    this.days,
+    required this.label,
+  });
+
+  /// `null` = whole school.
+  final String? resourceId;
+  final int earliestSlot;
+  final Set<int>? days;
+
+  @override
+  final String label;
+
+  @override
+  Iterable<SlotCoord> allowedFor(PlacementUnit unit, Iterable<SlotCoord> domain) =>
+      (resourceId == null || _unitInvolves(unit, resourceId!))
+          ? domain.where(
+              (c) => (days != null && !days!.contains(c.day)) || c.slot >= earliestSlot)
           : domain;
 }
 

@@ -16,6 +16,9 @@ void main() {
       const ConsecutiveSpec(blueprintId: 'b1', count: 3),
       const OnlyDaysSpec(resourceId: 'T1', days: {2}),
       const LatestSlotSpec(resourceId: 'T1', latestSlot: 3, days: {1}),
+      const LatestSlotSpec(latestSlot: 5, days: {4}), // whole school
+      const EarliestSlotSpec(resourceId: 'T1', earliestSlot: 2, days: {1}),
+      const EarliestSlotSpec(earliestSlot: 0, days: {4}), // whole school
       const RoomAvailabilitySpec(roomId: 'R1', days: {1}, slots: {2, 3}),
       const MaxGapsPerDaySpec(maxGaps: 2), // all teachers
       const MaxGapsPerDaySpec(resourceId: 'T1', maxGaps: 1),
@@ -31,6 +34,7 @@ void main() {
       const DayOffSpec(resourceId: 'T1', day: 2, soft: true),
       const OnlyDaysSpec(resourceId: 'T1', days: {2}, soft: true),
       const LatestSlotSpec(resourceId: 'T1', latestSlot: 3, soft: true),
+      const EarliestSlotSpec(resourceId: 'T1', earliestSlot: 2, soft: true),
       const RoomAvailabilitySpec(roomId: 'R1', days: {1}, slots: {2}, soft: true),
       const MaxPerDaySpec(resourceId: 'K1', max: 6, soft: true),
     ];
@@ -74,11 +78,12 @@ void main() {
   });
 
   group('compiler maps the new types', () {
-    test('onlyDays/latestSlot/maxGapsPerDay compile to hard constraints', () {
+    test('onlyDays/latestSlot/earliestSlot/maxGapsPerDay compile to hard constraints', () {
       final compiled = compileConstraintSpecs(
         const [
           OnlyDaysSpec(resourceId: 'T1', days: {2}),
           LatestSlotSpec(resourceId: 'T1', latestSlot: 3),
+          EarliestSlotSpec(resourceId: 'T1', earliestSlot: 1),
           MaxGapsPerDaySpec(maxGaps: 2),
         ],
         unitIdsByBlueprint: const {},
@@ -86,6 +91,7 @@ void main() {
       );
       expect(compiled.hard.whereType<OnlyDays>().length, 1);
       expect(compiled.hard.whereType<LatestSlot>().length, 1);
+      expect(compiled.hard.whereType<EarliestSlot>().length, 1);
       expect(compiled.hard.whereType<MaxGapsPerDay>().length, 1);
     });
   });
@@ -99,17 +105,19 @@ void main() {
           MaxPerDaySpec(resourceId: 'K1', max: 6, soft: true),
           OnlyDaysSpec(resourceId: 'T1', days: {2}, soft: true),
           LatestSlotSpec(resourceId: 'T1', latestSlot: 3, soft: true),
+          EarliestSlotSpec(resourceId: 'T1', earliestSlot: 1, soft: true),
           RoomAvailabilitySpec(roomId: 'R1', days: {1}, slots: {2}, soft: true),
         ],
         unitIdsByBlueprint: const {},
         catalog: const EntityCatalog(),
       );
-      expect(compiled.hard, isEmpty, reason: 'all six are soft');
+      expect(compiled.hard, isEmpty, reason: 'all seven are soft');
       expect(compiled.soft.whereType<SoftForbidSlot>().length, 1);
       expect(compiled.soft.whereType<AvoidDay>().length, 1); // soft dayOff
       expect(compiled.soft.whereType<SoftMaxPerDay>().length, 1);
       expect(compiled.soft.whereType<SoftOnlyDays>().length, 1);
       expect(compiled.soft.whereType<SoftLatestSlot>().length, 1);
+      expect(compiled.soft.whereType<SoftEarliestSlot>().length, 1);
       expect(compiled.soft.whereType<SoftRoomAvailability>().length, 1);
     });
 

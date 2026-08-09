@@ -237,10 +237,11 @@ ConstraintParseResult parseConstraintSpecs(
                 resourceId: resource, days: days.toSet(), soft: soft, weight: weight)));
 
       case ConstraintSpec.latestSlot:
+        // `resource` absent → whole school (every teacher and every class).
         final resource = resourceOf(map['resource']);
         final latest = _int(map['latestSlot']);
         final days = map.containsKey('days') ? _ints(map['days']) : const <int>[];
-        if (resource == null || latest == null || latest < 0 || days == null) {
+        if (latest == null || latest < 0 || days == null) {
           unsupported.add('Ungültiges $type: $map');
           break;
         }
@@ -248,15 +249,44 @@ ConstraintParseResult parseConstraintSpecs(
           outOfRange(type, map);
           break;
         }
-        resourceOrUnresolved(
-            resource,
-            () => specs.add(LatestSlotSpec(
-                  resourceId: resource,
-                  latestSlot: latest,
-                  days: map['days'] == null ? null : days.toSet(),
-                  soft: soft,
-                  weight: weight,
-                )));
+        void addLatest() => specs.add(LatestSlotSpec(
+              resourceId: resource,
+              latestSlot: latest,
+              days: map['days'] == null ? null : days.toSet(),
+              soft: soft,
+              weight: weight,
+            ));
+        if (resource == null) {
+          addLatest();
+        } else {
+          resourceOrUnresolved(resource, addLatest);
+        }
+
+      case ConstraintSpec.earliestSlot:
+        // `resource` absent → whole school (every teacher and every class).
+        final resource = resourceOf(map['resource']);
+        final earliest = _int(map['earliestSlot']);
+        final days = map.containsKey('days') ? _ints(map['days']) : const <int>[];
+        if (earliest == null || earliest < 0 || days == null) {
+          unsupported.add('Ungültiges $type: $map');
+          break;
+        }
+        if (!slotsOk([earliest]) || !daysOk(days)) {
+          outOfRange(type, map);
+          break;
+        }
+        void addEarliest() => specs.add(EarliestSlotSpec(
+              resourceId: resource,
+              earliestSlot: earliest,
+              days: map['days'] == null ? null : days.toSet(),
+              soft: soft,
+              weight: weight,
+            ));
+        if (resource == null) {
+          addEarliest();
+        } else {
+          resourceOrUnresolved(resource, addEarliest);
+        }
 
       case ConstraintSpec.roomAvailability:
         // Accept the room id under `resource` too — weak models reuse the

@@ -117,6 +117,49 @@ void main() {
         reason: '3 lessons over 2 days → 2/1, never 3/0');
   });
 
+  test('SoftEarliestSlot steers the unit off a too-early slot when possible', () {
+    final result = TimetableSolver().solve(SolverInput(
+      numDays: 1,
+      numSlots: 2,
+      units: [unit('u', 'K1', 'T1')],
+      softConstraints: const [
+        SoftEarliestSlot(resourceId: 'T1', earliestSlot: 1, label: 'x'),
+      ],
+    ));
+    expect(result.feasible, isTrue);
+    expect(result.placements['u'], const SlotCoord(0, 1), reason: 'steered off slot 0');
+  });
+
+  test('SoftEarliestSlot still allows the early slot when it is the only option', () {
+    final result = TimetableSolver().solve(SolverInput(
+      numDays: 1,
+      numSlots: 1,
+      units: [unit('u', 'K1', 'T1')],
+      softConstraints: const [
+        SoftEarliestSlot(resourceId: 'T1', earliestSlot: 1, label: 'x'),
+      ],
+    ));
+    expect(result.feasible, isTrue);
+    expect(result.placements['u'], const SlotCoord(0, 0), reason: 'soft never forbids');
+  });
+
+  test('SoftLatestSlot/SoftEarliestSlot with no resource steer every unit', () {
+    // Two units, distinct teachers/classes → free to share slot 1 (the cheap
+    // one under both boundaries); the whole-school scope must reach both.
+    final result = TimetableSolver().solve(SolverInput(
+      numDays: 1,
+      numSlots: 3,
+      units: [unit('a', 'K1', 'T1'), unit('b', 'K2', 'T2')],
+      softConstraints: const [
+        SoftLatestSlot(latestSlot: 1, label: 'l'),
+        SoftEarliestSlot(earliestSlot: 1, label: 'e'),
+      ],
+    ));
+    expect(result.feasible, isTrue);
+    expect(result.placements['a']!.slot, 1);
+    expect(result.placements['b']!.slot, 1);
+  });
+
   test('infeasible problem stays infeasible under an objective', () {
     // Two same-teacher units, one slot → no valid plan regardless of cost.
     final result = TimetableSolver().solve(SolverInput(

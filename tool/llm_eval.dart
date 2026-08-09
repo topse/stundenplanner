@@ -190,6 +190,28 @@ const ruleCases = [
     ],
   ]),
   RuleCase(
+    'fruehester-slot',
+    'Die Klasse EIT hat montags keinen Unterricht vor der 3. Stunde',
+    [
+      [
+        EarliestSlotSpec(resourceId: 'k-eit', earliestSlot: 2, days: {0}),
+      ],
+      [
+        ForbidSlotSpec(resourceId: 'k-eit', slots: {0, 1}, days: {0}),
+      ],
+    ],
+  ),
+  RuleCase(
+    'letzter-slot-ab-formulierung',
+    'Am Freitag keinen Unterricht ab der 7. Stunde',
+    [
+      // No named class/teacher → whole school (resourceId omitted = null).
+      [
+        LatestSlotSpec(latestSlot: 5, days: {4}),
+      ],
+    ],
+  ),
+  RuleCase(
     'keine-freistunden-klasse',
     'Klasse EIT soll keine Freistunden haben',
     [

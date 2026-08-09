@@ -507,17 +507,18 @@ class SoftOnlyDays extends SoftConstraint {
 }
 
 /// Soft `LatestSlot`: penalise a [resourceId] unit after [latestSlot] (on [days],
-/// null = every day).
+/// null = every day). [resourceId] `null` = whole school (every unit).
 class SoftLatestSlot extends SoftConstraint {
   const SoftLatestSlot({
-    required this.resourceId,
+    this.resourceId,
     required this.latestSlot,
     this.days,
     required this.label,
     this.weight = 1,
   });
 
-  final String resourceId;
+  /// `null` = whole school.
+  final String? resourceId;
   final int latestSlot;
   final Set<int>? days;
   final int weight;
@@ -528,7 +529,7 @@ class SoftLatestSlot extends SoftConstraint {
   @override
   int costFor(PlacementUnit unit, SlotCoord coord,
           Map<String, SlotCoord> a, Map<String, PlacementUnit> u) =>
-      _involves(unit, resourceId) &&
+      (resourceId == null || _involves(unit, resourceId!)) &&
               (days == null || days!.contains(coord.day)) &&
               coord.slot > latestSlot
           ? weight
@@ -539,7 +540,47 @@ class SoftLatestSlot extends SoftConstraint {
   int upperBound(int numDays, int numSlots, Map<String, PlacementUnit> u) {
     final lateSlots = numSlots - 1 - latestSlot;
     final late = (lateSlots < 0 ? 0 : lateSlots) * (days?.length ?? numDays);
-    return weight * _atMost(_involvedCount(u, resourceId), late);
+    final n = resourceId == null ? u.length : _involvedCount(u, resourceId!);
+    return weight * _atMost(n, late);
+  }
+}
+
+/// Soft `EarliestSlot`: penalise a [resourceId] unit before [earliestSlot] (on
+/// [days], null = every day). [resourceId] `null` = whole school (every unit).
+class SoftEarliestSlot extends SoftConstraint {
+  const SoftEarliestSlot({
+    this.resourceId,
+    required this.earliestSlot,
+    this.days,
+    required this.label,
+    this.weight = 1,
+  });
+
+  /// `null` = whole school.
+  final String? resourceId;
+  final int earliestSlot;
+  final Set<int>? days;
+  final int weight;
+
+  @override
+  final String label;
+
+  @override
+  int costFor(PlacementUnit unit, SlotCoord coord,
+          Map<String, SlotCoord> a, Map<String, PlacementUnit> u) =>
+      (resourceId == null || _involves(unit, resourceId!)) &&
+              (days == null || days!.contains(coord.day)) &&
+              coord.slot < earliestSlot
+          ? weight
+          : 0;
+
+  /// Ceiling: one lesson per too-early coord, capped by the in-scope count.
+  @override
+  int upperBound(int numDays, int numSlots, Map<String, PlacementUnit> u) {
+    final earlySlots = earliestSlot < numSlots ? earliestSlot : numSlots;
+    final early = (earlySlots < 0 ? 0 : earlySlots) * (days?.length ?? numDays);
+    final n = resourceId == null ? u.length : _involvedCount(u, resourceId!);
+    return weight * _atMost(n, early);
   }
 }
 

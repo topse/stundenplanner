@@ -223,6 +223,7 @@ sealed class ConstraintSpec {
   static const consecutive = 'consecutive';
   static const onlyDays = 'onlyDays';
   static const latestSlot = 'latestSlot';
+  static const earliestSlot = 'earliestSlot';
   static const roomAvailability = 'roomAvailability';
   static const maxGapsPerDay = 'maxGapsPerDay';
   static const doppelstunden = 'doppelstunden';
@@ -248,6 +249,7 @@ sealed class ConstraintSpec {
     consecutive,
     onlyDays,
     latestSlot,
+    earliestSlot,
     roomAvailability,
     maxGapsPerDay,
     doppelstunden,
@@ -272,6 +274,7 @@ sealed class ConstraintSpec {
     maxPerDay,
     onlyDays,
     latestSlot,
+    earliestSlot,
     roomAvailability,
     // Hard = every fixed stunde is pinned to its slot (a per-unit domain
     // filter → monotone); Weich = a heavily-weighted KeepAtSlot (sound soft
@@ -620,17 +623,21 @@ class OnlyDaysSpec extends ConstraintSpec {
 
 /// Hard: a resource (teacher / class) is not scheduled **after** [latestSlot]
 /// (0-based, inclusive) — optionally only on [days] (null = every day). Clean
-/// form of "Frau X nicht später als die 4. Stunde dienstags".
+/// form of "Frau X nicht später als die 4. Stunde dienstags". [resourceId]
+/// `null` = **whole school** (every teacher and every class — the slot is
+/// blocked outright, the school-wide default), e.g. "Freitags ab der 7.
+/// Stunde kein Unterricht".
 class LatestSlotSpec extends ConstraintSpec {
   const LatestSlotSpec({
-    required this.resourceId,
+    this.resourceId,
     required this.latestSlot,
     this.days,
     this.soft = false,
     this.weight = 1,
   });
 
-  final String resourceId;
+  /// `null` = whole school.
+  final String? resourceId;
   final int latestSlot;
   final Set<int>? days;
 
@@ -644,7 +651,7 @@ class LatestSlotSpec extends ConstraintSpec {
   @override
   Map<String, dynamic> toJson() => {
         'type': type,
-        'resource': resourceId,
+        if (resourceId != null) 'resource': resourceId,
         'latestSlot': latestSlot,
         if (days != null) 'days': (days!.toList()..sort()),
         if (soft) 'soft': true,
@@ -656,7 +663,55 @@ class LatestSlotSpec extends ConstraintSpec {
     final daysPart = days == null
         ? ''
         : '${(days!.toList()..sort()).map(_dayLabel).join('/')} ';
-    return '${catalog.resourceName(resourceId)}: ${soft ? 'möglichst ' : ''}${daysPart}höchstens bis zur ${latestSlot + 1}. Stunde';
+    final who = resourceId == null ? 'Ganze Schule' : catalog.resourceName(resourceId!);
+    return '$who: ${soft ? 'möglichst ' : ''}${daysPart}höchstens bis zur ${latestSlot + 1}. Stunde';
+  }
+}
+
+/// Hard: a resource (teacher / class) is not scheduled **before** [earliestSlot]
+/// (0-based, inclusive) — optionally only on [days] (null = every day). Clean
+/// form of "Frau X nicht vor der 3. Stunde dienstags". [resourceId] `null` =
+/// **whole school** (every teacher and every class — the slot is blocked
+/// outright, the school-wide default), e.g. "Dienstags vor der 3. Stunde kein
+/// Unterricht". Symmetric counterpart of [LatestSlotSpec].
+class EarliestSlotSpec extends ConstraintSpec {
+  const EarliestSlotSpec({
+    this.resourceId,
+    required this.earliestSlot,
+    this.days,
+    this.soft = false,
+    this.weight = 1,
+  });
+
+  /// `null` = whole school.
+  final String? resourceId;
+  final int earliestSlot;
+  final Set<int>? days;
+
+  @override
+  final bool soft;
+  final int weight;
+
+  @override
+  String get type => ConstraintSpec.earliestSlot;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'type': type,
+        if (resourceId != null) 'resource': resourceId,
+        'earliestSlot': earliestSlot,
+        if (days != null) 'days': (days!.toList()..sort()),
+        if (soft) 'soft': true,
+        if (soft) 'weight': weight,
+      };
+
+  @override
+  String label(EntityCatalog catalog) {
+    final daysPart = days == null
+        ? ''
+        : '${(days!.toList()..sort()).map(_dayLabel).join('/')} ';
+    final who = resourceId == null ? 'Ganze Schule' : catalog.resourceName(resourceId!);
+    return '$who: ${soft ? 'möglichst ' : ''}${daysPart}frühestens ab der ${earliestSlot + 1}. Stunde';
   }
 }
 
@@ -1052,11 +1107,23 @@ ConstraintSpec? constraintSpecFromJson(Map<String, dynamic> map) {
       if (r == null || d == null || d.isEmpty) return null;
       return OnlyDaysSpec(resourceId: r, days: d, soft: soft, weight: weight);
     case ConstraintSpec.latestSlot:
-      final r = str(map['resource']);
       final l = integer(map['latestSlot']);
-      if (r == null || l == null) return null;
+      if (l == null) return null;
       return LatestSlotSpec(
-          resourceId: r, latestSlot: l, days: ints(map['days']), soft: soft, weight: weight);
+          resourceId: str(map['resource']),
+          latestSlot: l,
+          days: ints(map['days']),
+          soft: soft,
+          weight: weight);
+    case ConstraintSpec.earliestSlot:
+      final e = integer(map['earliestSlot']);
+      if (e == null) return null;
+      return EarliestSlotSpec(
+          resourceId: str(map['resource']),
+          earliestSlot: e,
+          days: ints(map['days']),
+          soft: soft,
+          weight: weight);
     case ConstraintSpec.roomAvailability:
       final room = str(map['room']);
       final d = ints(map['days']);

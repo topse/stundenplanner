@@ -97,7 +97,9 @@ class ConstraintTranslator {
       }
       // Deterministic backstop: refuse unknown time slang ("3. Block") in
       // day/slot rules regardless of the model, so refusal is 100% reliable.
-      if (shape == _Shape.slot || shape == _Shape.latest) {
+      if (shape == _Shape.slot ||
+          shape == _Shape.latest ||
+          shape == _Shape.earliest) {
         final term = _unknownTimeTerm(rule.text);
         if (term != null) {
           unsupported.add('Zeitangabe nicht interpretierbar: "$term"');
@@ -173,6 +175,8 @@ class ConstraintTranslator {
         (dayExtractionSystemPrompt, dayExtractionJsonSchema(), 'day', false),
       _Shape.latest => (latestExtractionSystemPrompt,
           latestExtractionJsonSchema(), 'latest', true),
+      _Shape.earliest => (earliestExtractionSystemPrompt,
+          earliestExtractionJsonSchema(), 'earliest', true),
       _Shape.count => (countExtractionSystemPrompt, countExtractionJsonSchema(),
           'count', false),
       _Shape.target => (targetExtractionSystemPrompt,
@@ -290,8 +294,9 @@ class ConstraintTranslator {
           }
         }
       case ConstraintSpec.latestSlot:
-        final id = resolve(catalog.matchingResourceIds);
-        if (id == null || id.isEmpty) return;
+        // No/generic target → whole school (id == '').
+        final id = resolve(catalog.matchingResourceIds, allowAll: true);
+        if (id == null) return;
         // Extractor emits the 1-based Stunde; convert to a 0-based slot here.
         final latestStunde = p['latestStunde'];
         final ls = latestStunde is int ? latestStunde - 1 : null;
@@ -304,8 +309,29 @@ class ConstraintTranslator {
               ..sort());
         raw.add({
           'type': 'latestSlot',
-          'resource': id,
+          if (id.isNotEmpty) 'resource': id,
           'latestSlot': ls,
+          if (days.isNotEmpty) 'days': days,
+          if (soft) 'soft': true,
+        });
+      case ConstraintSpec.earliestSlot:
+        // No/generic target → whole school (id == '').
+        final id = resolve(catalog.matchingResourceIds, allowAll: true);
+        if (id == null) return;
+        // Extractor emits the 1-based Stunde; convert to a 0-based slot here.
+        final earliestStunde = p['earliestStunde'];
+        final es = earliestStunde is int ? earliestStunde - 1 : null;
+        if (es == null || !catalog.slotInRange(es)) {
+          unsupported.add('earliestSlot: außerhalb des Zeitrasters');
+          return;
+        }
+        final days =
+            (_intList(p['days']).where(catalog.dayInRange).toSet().toList()
+              ..sort());
+        raw.add({
+          'type': 'earliestSlot',
+          if (id.isNotEmpty) 'resource': id,
+          'earliestSlot': es,
           if (days.isNotEmpty) 'days': days,
           if (soft) 'soft': true,
         });
@@ -585,7 +611,7 @@ List<({int day, List<int> stunden})> _entries(Object? v) {
 /// The extractor "shape" a constraint type is routed to (Stage 2). Types sharing
 /// a shape (forbidSlot/roomAvailability → slot; dayOff/onlyDays/avoidDay → day)
 /// reuse one focused extractor prompt+schema.
-enum _Shape { slot, day, latest, count, target, block }
+enum _Shape { slot, day, latest, earliest, count, target, block }
 
 const _typeShape = <String, _Shape>{
   ConstraintSpec.forbidSlot: _Shape.slot,
@@ -594,6 +620,7 @@ const _typeShape = <String, _Shape>{
   ConstraintSpec.onlyDays: _Shape.day,
   ConstraintSpec.avoidDay: _Shape.day,
   ConstraintSpec.latestSlot: _Shape.latest,
+  ConstraintSpec.earliestSlot: _Shape.earliest,
   ConstraintSpec.maxPerDay: _Shape.count,
   ConstraintSpec.minPerDay: _Shape.count,
   ConstraintSpec.maxGapsPerDay: _Shape.count,

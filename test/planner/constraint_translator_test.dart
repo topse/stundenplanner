@@ -246,7 +246,61 @@ void main() {
       final result = await ConstraintTranslator(provider).translate(
           nlText: 'Müller höchstens bis zur 4. Stunde', catalog: catalog);
       final spec = result.specs.single as LatestSlotSpec;
+      expect(spec.resourceId, 'T1');
       expect(spec.latestSlot, 3, reason: '4. Stunde → slot 3');
+    });
+
+    test('latest extractor with an empty target → whole-school (resourceId null)',
+        () async {
+      final provider = ScriptedProvider(
+        bySchema: _script(
+          type: 'latestSlot',
+          text: 'Am Freitag keinen Unterricht ab der 7. Stunde',
+          extractorSchema: 'latest',
+          extractorJson: {'target': '', 'latestStunde': 6, 'days': [4]},
+        ),
+      );
+      final result = await ConstraintTranslator(provider).translate(
+          nlText: 'Am Freitag keinen Unterricht ab der 7. Stunde', catalog: catalog);
+      final spec = result.specs.single as LatestSlotSpec;
+      expect(spec.resourceId, isNull);
+      expect(spec.latestSlot, 5, reason: '7. Stunde nicht mehr → bis zur 6. → slot 5');
+      expect(spec.days, {4});
+    });
+
+    test('earliest extractor emits 1-based Stunde; code does the −1', () async {
+      final provider = ScriptedProvider(
+        bySchema: _script(
+          type: 'earliestSlot',
+          text: 'Müller frühestens ab der 3. Stunde',
+          extractorSchema: 'earliest',
+          extractorJson: {'target': 'Müller', 'earliestStunde': 3, 'days': []},
+        ),
+      );
+      final result = await ConstraintTranslator(provider).translate(
+          nlText: 'Müller frühestens ab der 3. Stunde', catalog: catalog);
+      final spec = result.specs.single as EarliestSlotSpec;
+      expect(spec.resourceId, 'T1');
+      expect(spec.earliestSlot, 2, reason: '3. Stunde → slot 2');
+    });
+
+    test(
+        'earliest extractor with an empty target → whole-school (resourceId null)',
+        () async {
+      final provider = ScriptedProvider(
+        bySchema: _script(
+          type: 'earliestSlot',
+          text: 'Dienstags kein Unterricht vor der 3. Stunde',
+          extractorSchema: 'earliest',
+          extractorJson: {'target': '', 'earliestStunde': 3, 'days': [1]},
+        ),
+      );
+      final result = await ConstraintTranslator(provider).translate(
+          nlText: 'Dienstags kein Unterricht vor der 3. Stunde', catalog: catalog);
+      final spec = result.specs.single as EarliestSlotSpec;
+      expect(spec.resourceId, isNull);
+      expect(spec.earliestSlot, 2, reason: '3. Stunde → slot 2');
+      expect(spec.days, {1});
     });
 
     test('generic "eine Klasse" → for-all minPerDay (no class field)', () async {

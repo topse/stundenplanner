@@ -195,6 +195,23 @@ CompiledConstraints compileConstraintSpecs(
             label: spec.label(catalog),
           ));
         }
+      case EarliestSlotSpec():
+        if (spec.soft) {
+          soft.add(SoftEarliestSlot(
+            resourceId: spec.resourceId,
+            earliestSlot: spec.earliestSlot,
+            days: spec.days,
+            weight: spec.weight,
+            label: spec.label(catalog),
+          ));
+        } else {
+          hard.add(EarliestSlot(
+            resourceId: spec.resourceId,
+            earliestSlot: spec.earliestSlot,
+            days: spec.days,
+            label: spec.label(catalog),
+          ));
+        }
       case RoomAvailabilitySpec():
         break; // unioned per room above
       case MaxGapsPerDaySpec():
